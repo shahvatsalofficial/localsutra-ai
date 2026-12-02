@@ -18,12 +18,30 @@
 
 A workflow file is not proof that it ran. Check the Actions tab for the real results.
 
+## Security and quality workflows
+| Workflow | Checks |
+|---|---|
+| CodeQL | JavaScript and workflow files, weekly and on every pull request |
+| Security | dependency review on pull requests, zizmor workflow analysis |
+| Quality | actionlint, coverage floors, regenerated tests, fuzz, audit and docs, npm package contents |
+| OpenSSF Scorecard | repository supply-chain practices |
+
+Every action is pinned to a commit SHA, and tests fail if that changes.
+
 ## Release process
-1. Update version in `package.json` and `packages/core/version.mjs` (a test enforces equality), `CITATION.cff`, `CHANGELOG.md`.
-2. `npm test`, `npm run proof`, `npm run audit`.
-3. Commit, push, wait for CI.
-4. Tag `vX.Y.Z`. The Release workflow re-runs tests, checks the tag matches, skips if the version already exists on npm, otherwise publishes with provenance (npm trusted publishing/OIDC).
-5. Human sign-off recorded in the release notes.
+The full steps live in `docs/RELEASE_CHECKLIST.md` and are the same for every tool and person.
+
+| Step | Action | Who |
+|---|---|---|
+| 1 | Write the changelog section, then `npm run release:prep -- X.Y.Z` | anyone |
+| 2 | Review diff, tests, audit verdict and pack contents | anyone |
+| 3 | Branch, pull request, CI green | anyone |
+| 4 | Merge, tag `vX.Y.Z`, GitHub release | owner approval |
+| 5 | Release workflow publishes to npm with provenance (trusted publishing) | automatic |
+| 6 | Verify npm and the site, update `CONTEXT.md` | anyone |
+
+## Working with several AI tools
+Claude Code, Cursor and Antigravity share one rule file (`AGENTS.md`) and one state file (`CONTEXT.md`). Each tool has a short pointer file only. Rules: one writer per working folder, one branch per task (`claude/`, `cursor/`, `antigravity/`), no discarding work another tool left, and a log line before stopping. A test fails if the pointer files grow their own rules or the version in `CONTEXT.md` drifts.
 
 ## Rollback
 Publish a new patch version; `npm deprecate` the bad one. Never unpublish after others may depend on it.

@@ -1,5 +1,7 @@
 ---
-description: LocalSutra AI evidence-first local-AI engineering
-alwaysApply: false
+description: LocalSutra AI shared project rules
+alwaysApply: true
 ---
-Read AGENTS.md and `skills/localsutra-prime/SKILL.md`. No unauthorized runtime/network/service/model changes. Declare measured versus estimated. Test before claiming support.
+All rules are shared with other tools. Do not add rules here.
+
+Before any work, read `AGENTS.md`, then `CONTEXT.md`, at the repository root. Branch names start with `cursor/`. Update `CONTEXT.md` before you stop.

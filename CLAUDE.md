@@ -1,2 +1,8 @@
-# Claude Code Orchestration
-Read `AGENTS.md`, `docs/CLAUDE_MASTER_BUILD_PROMPT.md`, `docs/STATUS.md` and the portable `skills/localsutra-prime/SKILL.md`. Inspect existing repository before modifying. Run `npm test` and `npm run demo` before extending. Use specialists in `.claude/agents/` selectively, based on your host's documented tools; do not assume skills are auto-installed or 20 models are running. Never make unapproved network calls or global installs. Build the next verified capability and report evidence.
+# Claude Code entry point
+
+All rules are shared with other tools. Do not add rules here.
+
+@AGENTS.md
+@CONTEXT.md
+
+Claude-specific: role definitions in `.claude/agents/` belong to the product. Use them only if your host supports them; do not assume skills are installed or that several agents are running.
