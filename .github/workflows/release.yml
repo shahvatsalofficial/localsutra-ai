@@ -20,6 +20,7 @@ jobs:
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
       - run: npm test
       - name: Safety audit must not be blocked
         run: node packages/cli/index.mjs audit --out "$RUNNER_TEMP/audit"
@@ -31,9 +32,9 @@ jobs:
         run: |
           V=$(node -p "require('./package.json').version")
           if npm view "localsutra-ai@${V}" version >/dev/null 2>&1; then echo "already=true" >> "$GITHUB_OUTPUT"; echo "localsutra-ai@${V} is already published; nothing to do."; else echo "already=false" >> "$GITHUB_OUTPUT"; fi
-      - name: Use npm with trusted-publishing (OIDC) support
+      - name: Bundled npm must support trusted publishing (11.5.1 or newer)
         if: steps.published.outputs.already == 'false'
-        run: npm install -g npm@11.13.0
+        run: node -e 'const [a,b,c]=require("child_process").execSync("npm --version").toString().trim().split(".").map(Number);if(a<11||(a===11&&(b<5||(b===5&&c<1))))process.exit(1)'
       - name: Publish to npm (trusted publishing, no stored token)
         if: steps.published.outputs.already == 'false'
         run: npm publish --provenance --access public

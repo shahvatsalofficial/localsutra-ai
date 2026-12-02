@@ -14,8 +14,9 @@ if (!/^\d+\.\d+\.\d+$/.test(next ?? '')) die('give a version like 1.2.3');
 const current = JSON.parse(read('package.json')).version;
 const key = v => v.split('.').map(n => n.padStart(6, '0')).join('.');
 if (key(next) <= key(current)) die(`${next} is not newer than ${current}`);
-const heading = read('CHANGELOG.md').match(new RegExp(`^## ${next.replaceAll('.', '\\.')} - (\\d{4}-\\d{2}-\\d{2})`, 'm'));
-if (!heading) die(`add "## ${next} - YYYY-MM-DD" to CHANGELOG.md first`);
+const prefix = `## ${next} - `;
+const date = read('CHANGELOG.md').split(/\r?\n/).find(l => l.startsWith(prefix))?.slice(prefix.length).trim();
+if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) die(`add "## ${next} - YYYY-MM-DD" to CHANGELOG.md first`);
 
 // Compute every edit before writing any, so a missing pattern changes nothing.
 const edits = [
@@ -23,7 +24,7 @@ const edits = [
   ['packages/core/version.mjs', /VERSION = '[^']+'/, `VERSION = '${next}'`],
   ['.claude-plugin/plugin.json', /"version": "[^"]+"/, `"version": "${next}"`],
   ['CITATION.cff', /^version: .+$/m, `version: ${next}`],
-  ['CITATION.cff', /^date-released: .+$/m, `date-released: ${heading[1]}`],
+  ['CITATION.cff', /^date-released: .+$/m, `date-released: ${date}`],
   ['CONTEXT.md', /^\| Version on `main` \| [^|]+\|/m, `| Version on \`main\` | ${next} |`]
 ];
 const files = new Map();
