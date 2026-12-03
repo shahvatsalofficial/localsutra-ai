@@ -20,7 +20,7 @@ const auditSample = readJ(path.join(PROJECT, 'docs/proof/audit-sample/audit-repo
 const sum = (o, suffix) => Object.entries(o).filter(([k]) => k.endsWith(suffix)).reduce((a, [, v]) => a + v, 0);
 const V = {VERSION, TESTS: env.tests, PASS: env.pass, FAIL: env.fail, SKIPPED: env.skipped, NODE: env.node, PLATFORM: env.platform, RECORDED: env.recordedAt, DATE: env.recordedAt.slice(0, 10), FUZZ: sum(fuzz, 'Cases'), CRASHED: sum(fuzz, 'Unexpected'), CHECKS: auditSample.assurance.total, CHECKSPASS: auditSample.assurance.passed, VERDICT: auditSample.verdict};
 const sub = t => t.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in V ? String(V[k]) : m));
-const slug = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ---------- real CLI runs for the scenarios ----------
 const CLI = path.join(PROJECT, 'packages/cli/index.mjs');

@@ -28,6 +28,7 @@ Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in 
 
 Newest first. One line per work session: date, tool, what changed, what was not verified.
 
+- 2026-12-03, Claude Code: fixed three high CodeQL alerts (bounded file reads through one handle; docs slug). Not released to npm.
 - 2026-12-03, Claude Code: owner approved merging pull request 1.
 - 2026-12-03, Claude Code: owner approved; repository security settings turned on; dependency review now passes. Branch protection unchanged.
 - 2026-12-02, Claude Code: CodeQL, Security, Quality and Scorecard workflows; actions pinned by SHA; coverage floors. Pull request open; owner decides merge and repository security settings.

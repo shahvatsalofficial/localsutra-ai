@@ -1,16 +1,14 @@
 import http from 'node:http';
 import {timingSafeEqual} from 'node:crypto';
-import {readFile, lstat} from 'node:fs/promises';
-import {assert, verifySeal} from '../core/util.mjs';
+import {assert, verifySeal, readBounded} from '../core/util.mjs';
 
 // Read-only report API. Binds 127.0.0.1 only, requires a bearer token, serves one sealed report.
 export async function startServer({reportFile, token, port = 0} = {}) {
   assert(typeof token === 'string' && token.length >= 24, 'A strong 24+ character token required');
   assert(Number.isInteger(port) && port >= 0 && port <= 65535, 'Invalid port');
-  const st = await lstat(reportFile);
-  assert(st.isFile() && !st.isSymbolicLink() && st.size < 3_000_000, 'Report must be a bounded regular file');
+  const text = await readBounded(reportFile, 2_999_999, 'Report must be a bounded regular file');
   let report;
-  try { report = JSON.parse(await readFile(reportFile, 'utf8')); } catch { throw new Error('Report is not valid JSON'); }
+  try { report = JSON.parse(text); } catch { throw new Error('Report is not valid JSON'); }
   assert(typeof report?.schema === 'string' && report.schema.startsWith('localsutra.') && verifySeal(report), 'Not a valid sealed LocalSutra report');
   const expected = Buffer.from(`Bearer ${token}`);
   const body = JSON.stringify(report);
