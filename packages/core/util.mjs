@@ -1,5 +1,6 @@
 import {createHash, timingSafeEqual} from 'node:crypto';
-import {readFile, lstat, mkdir, writeFile} from 'node:fs/promises';
+import {open, lstat, mkdir, writeFile} from 'node:fs/promises';
+import {constants} from 'node:fs';
 import {dirname, resolve} from 'node:path';
 
 export function assert(ok, msg) { if (!ok) throw new Error(msg); }
@@ -33,10 +34,31 @@ export function verifySeal(x) {
   return timingSafeEqual(Buffer.from(hash(canonical(bare))), Buffer.from(expected));
 }
 
+// Opens first, then checks and reads through that one handle, so the file cannot be swapped between check and use.
+export async function readBounded(file, max, message = 'Input must be a bounded regular file') {
+  // O_NOFOLLOW refuses a link and O_NONBLOCK stops a pipe from hanging the open. Both are absent on Windows.
+  const flags = constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0);
+  let handle;
+  try { handle = await open(file, flags); } catch (e) { if (e.code === 'ENOENT') throw e; throw new Error(message); }
+  try {
+    const opened = await handle.stat({bigint: true}), named = await lstat(file, {bigint: true});
+    assert(opened.isFile() && !named.isSymbolicLink() && opened.ino === named.ino && opened.dev === named.dev && opened.size <= BigInt(max), message);
+    // Read one byte past the limit so a file that grows after the size check is still refused.
+    const buffer = Buffer.alloc(Number(opened.size) + 1);
+    let length = 0;
+    while (length < buffer.length) {
+      const {bytesRead} = await handle.read(buffer, length, buffer.length - length, length);
+      if (!bytesRead) break;
+      length += bytesRead;
+    }
+    assert(length <= Number(opened.size), message);
+    return buffer.toString('utf8', 0, length);
+  } finally { await handle.close(); }
+}
+
 export async function loadJSON(file, max = 1000000) {
-  const st = await lstat(file);
-  assert(st.isFile() && !st.isSymbolicLink() && st.size <= max, 'Input must be a bounded regular file');
-  try { return JSON.parse(await readFile(file, 'utf8')); } catch { throw new Error('Input is not valid JSON'); }
+  const text = await readBounded(file, max);
+  try { return JSON.parse(text); } catch { throw new Error('Input is not valid JSON'); }
 }
 
 export async function saveJSON(file, x) {

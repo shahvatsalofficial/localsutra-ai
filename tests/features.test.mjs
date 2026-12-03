@@ -12,7 +12,8 @@ import {benchmark, compare} from '../packages/core/bench.mjs';
 import {privacyAudit} from '../packages/core/privacy.mjs';
 import {installSkills, IDE_DIRS} from '../packages/core/install.mjs';
 import {runAudit} from '../packages/core/audit.mjs';
-import {seal, verifySeal, canonical, redact, markdownSafe, safeUrl} from '../packages/core/util.mjs';
+import {seal, verifySeal, canonical, redact, markdownSafe, safeUrl, readBounded, loadJSON} from '../packages/core/util.mjs';
+import {trySymlink} from './helpers.mjs';
 import {formats} from '../packages/reporting/index.mjs';
 import {parse} from '../packages/cli/index.mjs';
 import {VERSION} from '../packages/core/version.mjs';
@@ -304,4 +305,31 @@ test('every report the audit produces satisfies the published envelope schema', 
     assert.equal(r.evidence.algorithm, 'sha256');
     assert.match(r.evidence.sha256, shaRe);
   }
+});
+
+test('readBounded: reads within the limit, refuses oversize, directories and missing files', async () => {
+  const d = await mkdtemp(path.join(os.tmpdir(), 'ls-read-'));
+  try {
+    const f = path.join(d, 'a.json');
+    await writeFile(f, '{"a":1}');
+    assert.equal(await readBounded(f, 7), '{"a":1}');
+    await assert.rejects(() => readBounded(f, 6), /bounded regular file/);
+    await assert.rejects(() => readBounded(d, 100), /bounded regular file/);
+    await assert.rejects(() => readBounded(path.join(d, 'none'), 100), {code: 'ENOENT'});
+    assert.deepEqual(await loadJSON(f), {a: 1});
+    await writeFile(f, 'not json');
+    await assert.rejects(() => loadJSON(f), /not valid JSON/);
+    await writeFile(f, '');
+    assert.equal(await readBounded(f, 10), '');
+  } finally { await rm(d, {recursive: true, force: true}); }
+});
+
+test('readBounded refuses a symlinked file', async t => {
+  const d = await mkdtemp(path.join(os.tmpdir(), 'ls-link-'));
+  try {
+    const real = path.join(d, 'real.json'), link = path.join(d, 'link.json');
+    await writeFile(real, '{}');
+    if (!trySymlink(t, real, link, 'file')) return;
+    await assert.rejects(() => readBounded(link, 100), /bounded regular file/);
+  } finally { await rm(d, {recursive: true, force: true}); }
 });
