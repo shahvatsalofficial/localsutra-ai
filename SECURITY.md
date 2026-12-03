@@ -13,5 +13,8 @@ Out of scope: vulnerabilities in Ollama, llama.cpp, NVIDIA drivers, Node.js or y
 ## Current controls
 Loopback-only URL validation (no credentials, path, query, redirect, `localhost`, public or `0.0.0.0` hosts); fetch with `redirect: "error"`, timeouts and a 256 KB response cap; bounded runs, iterations, catalog and JSON size; create-only report writes; segment-by-segment symlink refusal in the installer; fixed-argv, shell-free `nvidia-smi` call with strict output parsing; secret redaction; HTML/Markdown escaping; bearer-token (24+ chars, constant-time compare) read-only report server on `127.0.0.1`; no prompt or response text stored.
 
+## Automated checks
+CodeQL, dependency review, zizmor, actionlint, coverage floors, a committed-token scan and OpenSSF Scorecard run in GitHub Actions. Actions are pinned to commit SHAs. See `docs/QUALITY_GATES.md`.
+
 ## Known limits
 No independent third-party security review has been done. Runtime egress and telemetry of Ollama/llama.cpp are not monitored. A SHA-256 seal is integrity, not a signature. No SBOM or signed release artifacts yet (npm provenance is used when published from CI). See `docs/THREAT_MODEL.md`.

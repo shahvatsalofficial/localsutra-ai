@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- New workflows: CodeQL, Security (dependency review, zizmor), Quality (actionlint, coverage floors, evidence regeneration, package contents), OpenSSF Scorecard.
+- All actions pinned to commit SHAs; checkouts drop credentials; release runs the audit before publishing and no longer asks for `contents: write`; the publishing job uses the bundled npm (no extra install, no cache) and Pages write scopes sit only on the deploy job.
+- Shared `AGENTS.md` and `CONTEXT.md` for Claude Code, Cursor and Antigravity, with short tool pointer files.
+- `npm run release:prep -- X.Y.Z`; release checklist rewritten; drift tests in `tests/agents.test.mjs`.
+
 ## 0.2.2 - 2026-11-25
 ### Changed
 - Documentation site rebuilt: landing page, light theme by default with a dark toggle, phone and desktop layouts, sidebar and on-page contents, sitemap, robots.txt and structured data.

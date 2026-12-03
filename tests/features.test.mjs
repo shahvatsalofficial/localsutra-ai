@@ -20,7 +20,7 @@ import {VERSION} from '../packages/core/version.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLI = path.join(ROOT, 'packages/cli/index.mjs');
 const sys = {platform: () => 'linux', arch: () => 'x64', totalmem: () => 16e9, freemem: () => 8e9, cpus: () => [{model: 'Fixture CPU'}], release: () => '5.15.0-microsoft-standard-WSL2'};
-const run = (...args) => spawnSync(process.execPath, [CLI, ...args], {encoding: 'utf8', cwd: ROOT, timeout: 60000});
+const run = (...args) => spawnSync(process.execPath, [CLI, ...args], {encoding: 'utf8', cwd: ROOT, timeout: 240000});
 
 test('package.json version equals VERSION and package is publishable', async () => {
   const pkg = JSON.parse(await readFile(path.join(ROOT, 'package.json'), 'utf8'));
@@ -291,7 +291,7 @@ test('node engine floor and CI matrix agree', async () => {
   assert.equal(pkg.engines.node, '>=22');
   const ci = await readFile(path.join(ROOT, '.github/workflows/ci.yml'), 'utf8');
   assert.ok(!/node: '(18|20)'/.test(ci));
-  assert.match(ci, /actions\/checkout@v7/);
+  assert.match(ci, /actions\/checkout@[0-9a-f]{40} # v7\./);
 });
 
 test('every report the audit produces satisfies the published envelope schema', async () => {

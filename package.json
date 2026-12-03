@@ -15,7 +15,9 @@
     "audit": "node packages/cli/index.mjs audit --out examples/audit --force",
     "pack:check": "npm pack --dry-run",
     "proof": "node scripts/proof.mjs",
+    "coverage": "node scripts/run-tests.mjs --experimental-test-coverage --test-coverage-exclude=tests/** --test-coverage-lines=90 --test-coverage-branches=82 --test-coverage-functions=90",
     "docs": "node documents/build.mjs",
+    "release:prep": "node scripts/release-prep.mjs",
     "help": "node packages/cli/index.mjs help"
   },
   "homepage": "https://shahvatsalofficial.github.io/localsutra-ai/",

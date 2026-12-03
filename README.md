@@ -3,6 +3,10 @@
 > **Know your hardware. Choose your model. Keep AI local.**
 
 [![CI](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/codeql.yml)
+[![Quality](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/quality.yml/badge.svg)](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/quality.yml)
+[![Security](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/security.yml/badge.svg)](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/security.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shahvatsalofficial/localsutra-ai/badge)](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/localsutra-ai)
 [![npm](https://img.shields.io/npm/v/localsutra-ai)](https://www.npmjs.com/package/localsutra-ai)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 ![Dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
@@ -61,7 +65,7 @@ The formula is `weights x 1.35 + overhead + KV cache`. The 1.35 headroom and the
 
 | Evidence | Where |
 |---|---|
-| 126 automated tests, 0 failed, 0 skipped on the recorded run | [`docs/proof/test-run.tap`](docs/proof/test-run.tap) |
+| Automated test run: counts of passed, failed and skipped tests | [`docs/proof/test-run.tap`](docs/proof/test-run.tap) |
 | 9,500 seeded hostile inputs, 0 unexpected crashes | [`docs/proof/fuzz-results.json`](docs/proof/fuzz-results.json) |
 | A real audit report (HTML, Markdown, JSON) | [`docs/proof/audit-sample/`](docs/proof/audit-sample/) |
 | Raw CLI transcripts | [`docs/proof/`](docs/proof/) |
@@ -93,7 +97,7 @@ Skills are instructions for your coding agent, not running processes. The CLI wo
 
 ## Documentation
 
-Read it online: **[Docs site](https://shahvatsalofficial.github.io/localsutra-ai/)** with [real-world scenarios](https://shahvatsalofficial.github.io/localsutra-ai/14-real-world-scenarios.html) and [how it works](https://shahvatsalofficial.github.io/localsutra-ai/15-how-it-works.html). Markdown sources are in [`documents/md/`](documents/md/); rebuild with `npm run docs`. Repository docs: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/STATUS.md`](docs/STATUS.md), [`docs/AUDIT_REPORTS.md`](docs/AUDIT_REPORTS.md), [`docs/EVIDENCE_MODEL.md`](docs/EVIDENCE_MODEL.md), [`ROADMAP.md`](ROADMAP.md).
+Read it online: **[Docs site](https://shahvatsalofficial.github.io/localsutra-ai/)** with [real-world scenarios](https://shahvatsalofficial.github.io/localsutra-ai/14-real-world-scenarios.html) and [how it works](https://shahvatsalofficial.github.io/localsutra-ai/15-how-it-works.html). Markdown sources are in [`documents/md/`](documents/md/); rebuild with `npm run docs`. Repository docs: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/STATUS.md`](docs/STATUS.md), [`docs/AUDIT_REPORTS.md`](docs/AUDIT_REPORTS.md), [`docs/QUALITY_GATES.md`](docs/QUALITY_GATES.md), [`docs/EVIDENCE_MODEL.md`](docs/EVIDENCE_MODEL.md), [`ROADMAP.md`](ROADMAP.md).
 
 ## FAQ
 
