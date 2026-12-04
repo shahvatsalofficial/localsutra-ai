@@ -1,7 +1,7 @@
 {
   "schema": "localsutra.audit.v1",
-  "toolVersion": "0.2.2",
-  "recordedAt": "2026-11-25T14:39:36.003Z",
+  "toolVersion": "0.2.3",
+  "recordedAt": "2026-12-04T04:50:49.568Z",
   "verdict": "APPROVED_WITH_EVIDENCE",
   "verdictRule": "BLOCKED_UNSAFE if any safety-gate check fails; REVIEW_REQUIRED if every check passed but some were skipped on this host; APPROVED_WITH_EVIDENCE if all ran and passed. Even then this is evidence for a human reviewer, not certification, and live model inference is always listed as not tested.",
   "environment": {
@@ -293,7 +293,7 @@
     },
     {
       "capability": "Synthetic CPU benchmark (not AI)",
-      "result": "5 runs, median 0.22 ms, stdev 0.16 ms"
+      "result": "5 runs, median 0.53 ms, stdev 0.18 ms"
     },
     {
       "capability": "Privacy boundary",
@@ -341,14 +341,14 @@
     "Independent third-party security review, signed releases and SBOM (planned)"
   ],
   "artifacts": {
-    "artifacts/hardware-profile.json": "a0fa9868e5f0077fca842c2a150fc991964cfed57c84b0f496fb2b9a0a396f9b",
+    "artifacts/hardware-profile.json": "10dac591623014004926d94a38271af747691079c01bd69c13d9667a23ac4c8f",
     "artifacts/model-fit-report.json": "9baa46edf34e88432bcc2529c023ae041482ce8c0676eb65e41f1325fcbf7bee",
-    "artifacts/runtime-diagnostics.json": "43acd710c7f0561b82fa7e3c5a2239b07ce12f19afa05f4d5e7f9e27b782083d",
-    "artifacts/benchmark-results.json": "36d3faf4461da3d7cae344b21817c3648519805187fbdc4e6e46acf7fc3242b0",
+    "artifacts/runtime-diagnostics.json": "8b138b5a50319c3e42f800b54f91ab7519c8cdc73fd010240f97866e0423da8f",
+    "artifacts/benchmark-results.json": "053ded5aae9bd21cd76b480f197f54bd18e8cee0c3d9c9a54f7798bc99b9a578",
     "artifacts/privacy-check.json": "8b82ddb5b7c038c11e2db9e80992b1480eaa47e2a6af58163b3369103d9931b3"
   },
   "evidence": {
     "algorithm": "sha256",
-    "sha256": "0605ecae3c40e78b11f45d85f4c7381d87db2724d3a4b6a9cdf97c576852774b"
+    "sha256": "3e009a1e2de45aacee04f908726f55ed7816a2a4773ebaf0dacf609364564b01"
   }
 }

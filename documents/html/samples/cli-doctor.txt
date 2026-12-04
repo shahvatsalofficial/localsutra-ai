@@ -11,8 +11,8 @@ $ localsutra doctor
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 565514240,
-    "systemMemoryBytesEstimate": 33201967104,
+    "freeRamBytes": 5578547200,
+    "systemMemoryBytesEstimate": 28188934144,
     "gpu": {
       "status": "unknown",
       "reason": "No supported GPU probe found (only nvidia-smi is implemented)."
@@ -23,7 +23,7 @@ $ localsutra doctor
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 160942514176,
+      "freeBytes": 157486088192,
       "scope": "working directory volume"
     },
     "tools": {
@@ -42,6 +42,6 @@ $ localsutra doctor
   ],
   "evidence": {
     "algorithm": "sha256",
-    "sha256": "c896d78b62c1112092609bd2d8cfc7be51f16b4d45f8b6f6c33fe8d48b847745"
+    "sha256": "3d93acd3ddf6bdbc885c0219a831aaf8e635097b8d108b14e19b618897c3576a"
   }
 }

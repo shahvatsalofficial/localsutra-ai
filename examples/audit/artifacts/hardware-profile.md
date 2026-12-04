@@ -1,13 +1,13 @@
 # LocalSutra AI — Hardware Profile
 
 **Schema:** localsutra.hardware.v1  
-**Integrity:** SHA-256 seal verified (8fd1b8e5f0a6e540…)  
+**Integrity:** SHA-256 seal verified (83ad5524b563c20f…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 **OS / architecture:** win32/x64  
 **CPU:** Intel(R) Core(TM) Ultra 7 155U (14 logical)  
-**RAM total / free:** 33.77 GB / 0.35 GB  
-**Free disk (working volume):** 160.94 GB  
+**RAM total / free:** 33.77 GB / 2.10 GB  
+**Free disk (working volume):** 157.51 GB  
 **GPU:** unknown: No supported GPU probe found (only nvidia-smi is implemented).  
 **NPU:** unknown: No portable NPU probe is implemented  
 
@@ -29,4 +29,4 @@
 - No model has been executed by this command
 
 ---
-LocalSutra AI 0.2.2 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.2.3 · created by Vatsal Shah · Apache-2.0
