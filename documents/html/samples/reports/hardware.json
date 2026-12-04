@@ -8,8 +8,8 @@
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 232755200,
-    "systemMemoryBytesEstimate": 33534726144,
+    "freeRamBytes": 1623379968,
+    "systemMemoryBytesEstimate": 32144101376,
     "gpu": {
       "status": "unknown",
       "reason": "No supported GPU probe found (only nvidia-smi is implemented)."
@@ -20,7 +20,7 @@
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 160943316992,
+      "freeBytes": 157505728512,
       "scope": "working directory volume"
     },
     "tools": {
@@ -39,6 +39,6 @@
   ],
   "evidence": {
     "algorithm": "sha256",
-    "sha256": "8e0f02138cbdce7404bc8dd7882602b0d075c795273ccb582dff59ea59de23da"
+    "sha256": "d0e99739be6097bf7cb9c60ebeea94d497613e3378750d50cc4a3ccfdb002c69"
   }
 }

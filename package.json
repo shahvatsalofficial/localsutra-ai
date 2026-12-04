@@ -1,6 +1,6 @@
 {
   "name": "localsutra-ai",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "LocalSutra AI: offline-first local AI readiness CLI. Hardware profile, model-fit estimates, Ollama/llama.cpp loopback diagnostics, honest benchmarks and an independent audit report (MD, HTML, JSON), plus 25 portable Agent Skills. No API keys, no cloud, zero dependencies.",
   "author": {"name": "Vatsal Shah", "url": "https://github.com/shahvatsalofficial"},
   "license": "Apache-2.0",

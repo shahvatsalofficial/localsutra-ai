@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.3 - 2026-12-04
 - Fixed three CodeQL findings: `verify`, `fit`, `compare` and `serve` now open a file once and check and read through that handle (no check-then-read race); documentation anchor slugs no longer use partial tag stripping.
 - New workflows: CodeQL, Security (dependency review, zizmor), Quality (actionlint, coverage floors, evidence regeneration, package contents), OpenSSF Scorecard.
 - All actions pinned to commit SHAs; checkouts drop credentials; release runs the audit before publishing and no longer asks for `contents: write`; the publishing job uses the bundled npm (no extra install, no cache) and Pages write scopes sit only on the deploy job.
