@@ -4,8 +4,10 @@ title = "LocalSutra"
 useDefault = true
 
 [[allowlists]]
-description = "Fake tokens live in tests, proof, examples and generated pages on purpose"
+description = "Fake tokens live in tests, proof, examples, the audit samples, and generated pages on purpose"
+condition = "OR"
 paths = [
+  '''packages/core/audit\.mjs''',
   '''(^|/)tests/''',
   '''(^|/)docs/proof/''',
   '''(^|/)examples/''',

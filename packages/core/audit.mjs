@@ -108,7 +108,7 @@ async function assurance(tmp) {
   await add('E01', 'Tampered report fails the integrity seal', 'verify=false', async () => { const x = structuredClone(hw); x.profile.ramBytes = 1; return {ok: verifySeal(hw) && !verifySeal(x), observed: `original=${verifySeal(hw)}; tampered=${verifySeal(x)}`}; });
   await add('E02', 'Seal survives a JSON round-trip', 'verify=true', async () => ({ok: verifySeal(JSON.parse(JSON.stringify(fitModel(model, hw)))), observed: 'round-trip verified'}));
   await add('E03', 'Secret patterns are redacted from text', 'no token in output', async () => {
-    const samples = ['hf_' + 'a'.repeat(24), 'AIza' + 'a'.repeat(35), 'xoxb-1234567890-abcdefghij', 'sk_live_' + 'a'.repeat(20), 'glpat-' + 'a'.repeat(20), 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.signature12', 'postgres://user:pass@localhost/db', 'AccountKey=' + 'a'.repeat(24), 'aws_secret_access_key = wJalrXUtnFEMI/K7MDENG', 'sk-abcdefghijklmnopqrstuv'];
+    const samples = ['hf_' + 'a'.repeat(24), 'AIza' + 'a'.repeat(35), 'xoxb-1234567890-abcdefghij', 'sk_live_' + 'a'.repeat(20), 'glpat-' + 'a'.repeat(20), 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.signature12', 'postgres://user:pass@localhost/db', 'AccountKey=' + 'a'.repeat(24), 'aws_secret_access_key = ' + 'a'.repeat(24), 'sk-abcdefghijklmnopqrstuv'];
     const out = samples.map(redact).join(' ') + ' ' + redact('token expires in 7 days');
     const leaked = samples.some(sample => out.includes(sample));
     return {ok: !leaked && out.includes('token expires in 7 days') && out.includes('[REDACTED:huggingface]'), observed: leaked ? 'secret leaked' : 'redacted'};

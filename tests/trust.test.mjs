@@ -53,7 +53,7 @@ test('secret labels cover the reviewed samples and leave ordinary prose', () => 
     ['eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.signature12', 'jwt'],
     ['postgres://user:pass@localhost/db', 'database-url'],
     ['AccountKey=' + 'e'.repeat(24), 'azure'],
-    ['aws_secret_access_key = wJalrXUtnFEMI/K7MDENG', 'aws-secret'],
+    ['aws_secret_access_key = ' + 'a'.repeat(24), 'aws-secret'],
     ['sk-' + 'f'.repeat(20), 'openai']
   ];
   for (const [sample, label] of samples) {
