@@ -19,14 +19,12 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Refuse anything except a tag whose commit is on main
-        env:
-          TOKEN: ${{ github.token }}
         run: |
           if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
             echo "Release runs only from a version tag."
             exit 1
           fi
-          git -c http.extraheader="AUTHORIZATION: bearer ${TOKEN}" fetch --no-tags origin main
+          git fetch --no-tags --depth=500 origin main
           git merge-base --is-ancestor "${GITHUB_SHA}" FETCH_HEAD
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
