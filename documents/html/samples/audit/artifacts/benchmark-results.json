@@ -12,12 +12,12 @@
   "statistics": {
     "wallMs": {
       "samples": 5,
-      "mean": 0.43145999999999995,
-      "median": 0.5251,
-      "p95": 0.5812,
-      "min": 0.1873,
-      "max": 0.5812,
-      "stdev": 0.1768849428300781
+      "mean": 1.81784,
+      "median": 0.3685,
+      "p95": 7.8552,
+      "min": 0.2206,
+      "max": 7.8552,
+      "stdev": 3.375805190321266
     },
     "cpuUserMs": {
       "samples": 5,
@@ -30,48 +30,48 @@
     },
     "rssBytes": {
       "samples": 5,
-      "mean": 70043238.4,
-      "median": 70078464,
-      "p95": 70082560,
-      "min": 69926912,
-      "max": 70082560,
-      "stdev": 66841.39900391074
+      "mean": 68112384,
+      "median": 68112384,
+      "p95": 68112384,
+      "min": 68112384,
+      "max": 68112384,
+      "stdev": 0
     }
   },
   "samples": [
     {
-      "wallMs": 0.5629,
+      "wallMs": 7.8552,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 69926912,
+      "processRssBytes": 68112384,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.5812,
+      "wallMs": 0.3945,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 70045696,
+      "processRssBytes": 68112384,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.5251,
+      "wallMs": 0.3685,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 70078464,
+      "processRssBytes": 68112384,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3008,
+      "wallMs": 0.2206,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 70082560,
+      "processRssBytes": 68112384,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.1873,
+      "wallMs": 0.2504,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 70082560,
+      "processRssBytes": 68112384,
       "checksum": 35980960
     }
   ],
@@ -82,8 +82,10 @@
     "No power, energy or model quality measured",
     "Small sample counts give wide uncertainty; see stdev"
   ],
+  "canonicalVersion": 1,
   "evidence": {
     "algorithm": "sha256",
-    "sha256": "0162e43c58d85a39d781bb837a12ddbcf776b95093c61f5696b41cf0777d5b4c"
+    "canonicalVersion": 1,
+    "sha256": "2632d9959dae0efac14573f6ce91203661ab4ba245221a680080339f21e0faa9"
   }
 }

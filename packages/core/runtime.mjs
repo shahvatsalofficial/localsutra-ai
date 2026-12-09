@@ -4,9 +4,9 @@ const PORTS = {ollama: 11434, llama: 8080};
 const PATHS = {ollama: '/api/tags', llama: '/health'};
 const MAX_PROBE_BYTES = 262144;
 
-export function runtimeEndpoint(kind, base) {
+export function runtimeEndpoint(kind, base, {allowPort = false} = {}) {
   assert(PORTS[kind], 'Runtime must be ollama or llama');
-  const u = safeUrl(base ?? `http://127.0.0.1:${PORTS[kind]}/`);
+  const u = safeUrl(base ?? `http://127.0.0.1:${PORTS[kind]}/`, {allowPort});
   return new URL(PATHS[kind], u).href;
 }
 
@@ -41,8 +41,17 @@ export function classifyFailure(e) {
   return 'error';
 }
 
-export async function probeRuntime(kind, {endpoint, fetchFn = fetch, timeoutMs = 2500} = {}) {
-  const target = runtimeEndpoint(kind, endpoint);
+const SAFE_DETAIL = {
+  timeout: 'request timed out',
+  redirect_refused: 'redirect refused',
+  response_too_large: 'response too large',
+  invalid_payload: 'response was not the expected JSON shape',
+  unreachable: 'loopback service unreachable',
+  error: 'loopback check failed'
+};
+
+export async function probeRuntime(kind, {endpoint, fetchFn = fetch, timeoutMs = 2500, allowPort = false} = {}) {
+  const target = runtimeEndpoint(kind, endpoint, {allowPort});
   number(timeoutMs, 'timeoutMs', 100, 10000);
   let status = 'unavailable', detail = 'Unable to reach loopback service', failureCode = 'unreachable', models = [], httpStatus = null;
   try {
@@ -65,7 +74,7 @@ export async function probeRuntime(kind, {endpoint, fetchFn = fetch, timeoutMs =
     } else { status = 'not_ready'; failureCode = 'http_error'; detail = `Runtime returned HTTP ${res.status}`; }
   } catch (e) {
     failureCode = classifyFailure(e);
-    detail = `Loopback check failed (${failureCode}): ${redact(e?.name === 'TimeoutError' ? 'request timed out' : e?.message).slice(0, 160)}`;
+    detail = `Loopback check failed (${failureCode}): ${SAFE_DETAIL[failureCode] ?? SAFE_DETAIL.error}`;
   }
   return seal({
     schema: 'localsutra.runtime.v1', runtime: kind, endpoint: target, networkScope: 'loopback_get_only', status, failureCode, httpStatus, detail, models,
@@ -73,12 +82,12 @@ export async function probeRuntime(kind, {endpoint, fetchFn = fetch, timeoutMs =
   });
 }
 
-export async function inferOllama({model, prompt = 'LocalSutra benchmark: respond with one word.', runs = 2, endpoint, fetchFn = fetch, timeoutMs = 30000} = {}) {
+export async function inferOllama({model, prompt = 'LocalSutra benchmark: respond with one word.', runs = 2, endpoint, fetchFn = fetch, timeoutMs = 30000, allowPort = false} = {}) {
   assert(typeof model === 'string' && model.trim() && model.length <= 120 && !/[\r\n]/.test(model), 'Installed model ID required');
   assert(typeof prompt === 'string' && prompt.length <= 2000, 'Prompt too long');
   number(runs, 'runs', 1, 5);
   number(timeoutMs, 'timeoutMs', 200, 120000);
-  const url = new URL('/api/generate', safeUrl(endpoint ?? 'http://127.0.0.1:11434/')).href;
+  const url = new URL('/api/generate', safeUrl(endpoint ?? 'http://127.0.0.1:11434/', {allowPort})).href;
   const samples = [];
   for (let i = 0; i < runs; i++) {
     const started = process.hrtime.bigint(), rssBefore = process.memoryUsage().rss;

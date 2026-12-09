@@ -52,8 +52,10 @@
     "This audit does not establish compliance or end-to-end encryption",
     "Hardware profile, model list and file names can be sensitive: review reports before sharing"
   ],
+  "canonicalVersion": 1,
   "evidence": {
     "algorithm": "sha256",
-    "sha256": "209bd2ec2b2395945e600b565047f04d034bc5ba2f03c5b0f821b82cf4bad881"
+    "canonicalVersion": 1,
+    "sha256": "30a6e00c100d846c6182a706b299bc92103d665c89d69bbad171cceb70a8452b"
   }
 }

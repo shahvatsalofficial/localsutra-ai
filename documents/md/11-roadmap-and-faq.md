@@ -10,7 +10,7 @@
 | 1.0 | planned | independent security review, per-IDE native activation matrix, externally reproduced demo |
 
 ## FAQ
-**Can my computer run a 7B model?** Run `localsutra fit`. If it says `possibly_fits`, memory looks plausible. Load it in Ollama to find out for real.
+**Can my computer run a 7B model?** Run `localsutra fit`. `fits_comfortably` and `tight` mean memory looks plausible. Without `kvBytesPerToken` the result is `unknown`. Load it in Ollama to find out for real.
 
 **Why does GPU say unknown?** Only NVIDIA via `nvidia-smi` is implemented. Unknown means not determined.
 

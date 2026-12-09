@@ -1,0 +1,8 @@
+/* LocalSutra AI brand tokens v1.0. Use these in README badges, GitHub Pages and HTML reports. */
+:root{--ls-indigo:#2B3A9E;--ls-violet:#4F55D6;--ls-sky:#C4D2FF;--ls-glow:#9DB0FF;--ls-ink:#14161F;--ls-paper:#F7F8FC;--ls-deep:#0E1120;--ls-fog:#EDEFF9;
+--bg:var(--ls-paper);--text:var(--ls-ink);--accent:var(--ls-indigo);--panel:#fff;--line:#DDE1F0;--mark-grad:linear-gradient(135deg,#2B3A9E,#4F55D6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--ls-deep);--text:var(--ls-fog);--accent:var(--ls-glow);--panel:#171B33;--line:#2A3060;color-scheme:dark}}
+:root[data-theme="light"]{--bg:var(--ls-paper);--text:var(--ls-ink);--accent:var(--ls-indigo);--panel:#fff;--line:#DDE1F0}
+:root[data-theme="dark"]{--bg:var(--ls-deep);--text:var(--ls-fog);--accent:var(--ls-glow);--panel:#171B33;--line:#2A3060;color-scheme:dark}
+/* Mix theme: dark header, summary and code panels over a light reading area */
+:root[data-theme="mix"]{--bg:var(--ls-paper);--text:var(--ls-ink);--accent:var(--ls-indigo);--panel:#fff;--line:#DDE1F0;--hero-bg:var(--ls-deep);--hero-text:var(--ls-fog);--hero-accent:var(--ls-glow)}

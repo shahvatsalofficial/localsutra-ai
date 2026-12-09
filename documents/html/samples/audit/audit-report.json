@@ -1,7 +1,7 @@
 {
   "schema": "localsutra.audit.v1",
-  "toolVersion": "0.2.3",
-  "recordedAt": "2026-12-04T04:50:49.568Z",
+  "toolVersion": "0.2.4",
+  "recordedAt": "2026-12-09T19:39:31.578Z",
   "verdict": "APPROVED_WITH_EVIDENCE",
   "verdictRule": "BLOCKED_UNSAFE if any safety-gate check fails; REVIEW_REQUIRED if every check passed but some were skipped on this host; APPROVED_WITH_EVIDENCE if all ran and passed. Even then this is evidence for a human reviewer, not certification, and live model inference is always listed as not tested.",
   "environment": {
@@ -12,8 +12,8 @@
     "wsl": false
   },
   "assurance": {
-    "total": 37,
-    "passed": 37,
+    "total": 44,
+    "passed": 44,
     "failed": 0,
     "skipped": 0,
     "checks": [
@@ -104,8 +104,8 @@
       {
         "id": "C02",
         "title": "90B model on a 8 GB free-RAM host is not marked fitting",
-        "expected": "likely_insufficient_ram",
-        "observed": "likely_insufficient_ram",
+        "expected": "does_not_fit",
+        "observed": "does_not_fit",
         "result": "pass"
       },
       {
@@ -168,7 +168,7 @@
         "id": "E03",
         "title": "Secret patterns are redacted from text",
         "expected": "no token in output",
-        "observed": "[REDACTED] API_KEY=[REDACTED] [REDACTED] [REDACTED]",
+        "observed": "redacted",
         "result": "pass"
       },
       {
@@ -275,6 +275,55 @@
         "expected": "error",
         "observed": "rejected: Input must be a bounded regular file",
         "result": "pass"
+      },
+      {
+        "id": "A08",
+        "title": "Unknown ports are refused and probe errors never echo response bytes",
+        "expected": "refused; no body text",
+        "observed": "refused=true; detail=Loopback check failed (invalid_payload): response was not the expected JSON shape",
+        "result": "pass"
+      },
+      {
+        "id": "C05",
+        "title": "An edited hardware profile is refused",
+        "expected": "error",
+        "observed": "rejected: Edited or unsealed hardware profile refused. The seal covers the file contents, ",
+        "result": "pass"
+      },
+      {
+        "id": "C06",
+        "title": "A fit without a KV cache is unknown, never green",
+        "expected": "unknown",
+        "observed": "unknown",
+        "result": "pass"
+      },
+      {
+        "id": "E06",
+        "title": "A multi-byte seal never throws",
+        "expected": "verify=false",
+        "observed": "threw=false; result=false",
+        "result": "pass"
+      },
+      {
+        "id": "E07",
+        "title": "NaN cannot be sealed",
+        "expected": "throws",
+        "observed": "rejected: Non-finite number cannot be sealed",
+        "result": "pass"
+      },
+      {
+        "id": "I03",
+        "title": "Placeholder token is refused and a foreign Host gets 421",
+        "expected": "refused; 421",
+        "observed": "placeholder=rejected: Placeholder token refused. Run serve --init-token to create one.; host=421",
+        "result": "pass"
+      },
+      {
+        "id": "J04",
+        "title": "Deep JSON is refused before it can exhaust memory",
+        "expected": "error",
+        "observed": "rejected: JSON nesting is too deep",
+        "result": "pass"
       }
     ]
   },
@@ -285,7 +334,7 @@
     },
     {
       "capability": "Model fit (fixture host, 8 GB free RAM, synthetic catalog)",
-      "result": "2 of 3 possibly fit; heuristic only"
+      "result": "undefined of 3 possibly fit; heuristic only"
     },
     {
       "capability": "Runtime probe (mock loopback Ollama, not a real runtime)",
@@ -293,7 +342,7 @@
     },
     {
       "capability": "Synthetic CPU benchmark (not AI)",
-      "result": "5 runs, median 0.53 ms, stdev 0.18 ms"
+      "result": "5 runs, median 0.37 ms, stdev 3.38 ms"
     },
     {
       "capability": "Privacy boundary",
@@ -340,15 +389,17 @@
     "Results on other operating systems than the host named above; see the CI matrix for those",
     "Independent third-party security review, signed releases and SBOM (planned)"
   ],
+  "canonicalVersion": 1,
   "artifacts": {
-    "artifacts/hardware-profile.json": "10dac591623014004926d94a38271af747691079c01bd69c13d9667a23ac4c8f",
-    "artifacts/model-fit-report.json": "9baa46edf34e88432bcc2529c023ae041482ce8c0676eb65e41f1325fcbf7bee",
-    "artifacts/runtime-diagnostics.json": "8b138b5a50319c3e42f800b54f91ab7519c8cdc73fd010240f97866e0423da8f",
-    "artifacts/benchmark-results.json": "053ded5aae9bd21cd76b480f197f54bd18e8cee0c3d9c9a54f7798bc99b9a578",
-    "artifacts/privacy-check.json": "8b82ddb5b7c038c11e2db9e80992b1480eaa47e2a6af58163b3369103d9931b3"
+    "artifacts/hardware-profile.json": "9742a7699c718d688d29711c61d09ea58aa1e1afeec54bf561629e04cd08f9ef",
+    "artifacts/model-fit-report.json": "8598860fc03070defb14d8a91a6f053f936fa1736691ae01962679df9c49a7dd",
+    "artifacts/runtime-diagnostics.json": "02278711c4c4833269cb15316d11dc71fd1ad6ed6cc73c329746a3fa188e4f85",
+    "artifacts/benchmark-results.json": "f6e1f98e619f16f75ec1783a38b29f40dd988ac4473d136eaa72cde7c8b21517",
+    "artifacts/privacy-check.json": "1fa52c673672c9bb5f925d2e1ee93fa14d1fa816a34561361bfe9d4afbedad4b"
   },
   "evidence": {
     "algorithm": "sha256",
-    "sha256": "3e009a1e2de45aacee04f908726f55ed7816a2a4773ebaf0dacf609364564b01"
+    "canonicalVersion": 1,
+    "sha256": "98677e0dc738e8afc274dd2db84f565ea0b871a341cb41ce3f1fddff45472806"
   }
 }

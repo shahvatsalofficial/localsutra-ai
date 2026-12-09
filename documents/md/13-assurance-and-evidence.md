@@ -21,7 +21,7 @@ node packages/cli/index.mjs verify --report examples/audit/audit-report.json
 |---|---|---|
 | Tests pass | [test-run.tap](test-results/test-run.tap): {{PASS}} passed, {{FAIL}} failed, {{SKIPPED}} skipped | `npm test` |
 | Hostile inputs handled | [fuzz-results.json](test-results/fuzz-results.json): {{FUZZ}} cases, {{CRASHED}} unexpected crashes | `npm run proof` |
-| Safety gates work | [audit report](samples/audit/audit-report.html): 37 checks with expected vs observed | `npm run audit` |
+| Safety gates work | [audit report](samples/audit/audit-report.html): 44 checks with expected vs observed | `npm run audit` |
 | Files unchanged | [SHA256SUMS.txt](test-results/SHA256SUMS.txt) | `sha256sum -c` style comparison |
 | Runs on 3 OS families | GitHub Actions matrix | Actions tab (not asserted here) |
 | No dependencies | `package.json` | `npm ls --all` |

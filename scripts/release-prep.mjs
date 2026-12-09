@@ -36,7 +36,7 @@ for (const [file, pattern, value] of edits) {
 for (const [file, text] of files) fs.writeFileSync(path.join(root, file), text);
 
 // docs runs before proof because the tests inside proof check that the built site has the new version.
-for (const args of [['scripts/demo.mjs'], ['packages/cli/index.mjs', 'audit', '--out', 'examples/audit', '--force'], ['documents/build.mjs'], ['scripts/proof.mjs'], ['documents/build.mjs'], ['scripts/run-tests.mjs']]) {
+for (const args of [['scripts/sbom.mjs'], ['scripts/demo.mjs'], ['packages/cli/index.mjs', 'audit', '--out', 'examples/audit', '--force'], ['documents/build.mjs'], ['scripts/proof.mjs'], ['documents/build.mjs'], ['scripts/run-tests.mjs']]) {
   console.log(`> node ${args.join(' ')}`);
   const r = spawnSync(process.execPath, args, {cwd: root, stdio: 'inherit'});
   if (r.status !== 0) die(`step failed: ${args[0]}`);

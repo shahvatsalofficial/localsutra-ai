@@ -8,8 +8,9 @@
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 5789769728,
-    "systemMemoryBytesEstimate": 27977711616,
+    "freeRamBytes": 3727376384,
+    "memorySource": "os.freemem",
+    "systemMemoryBytesEstimate": 30040104960,
     "gpu": {
       "status": "unknown",
       "reason": "No supported GPU probe found (only nvidia-smi is implemented)."
@@ -20,7 +21,7 @@
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 157505802240,
+      "freeBytes": 155564089344,
       "scope": "working directory volume"
     },
     "tools": {
@@ -34,11 +35,14 @@
     "Node reports host properties, not the capability of a different target device",
     "GPU detection covers NVIDIA via nvidia-smi only; AMD, Intel, Apple and NPUs are reported unknown, not absent",
     "No virtualisation restriction detected",
+    "Available memory prefers MemAvailable, vm_stat or Windows free physical memory, then falls back to os.freemem. Swap is not counted. A 0.5 GB reserve is applied only in fit.",
     "A tool found on PATH is not proof it is installed correctly or can run a model",
     "No model has been executed by this command"
   ],
+  "canonicalVersion": 1,
   "evidence": {
     "algorithm": "sha256",
-    "sha256": "8d19997d0ba43edf75b570fdacca7b4ef173e012b2f7c704144d612b12c94704"
+    "canonicalVersion": 1,
+    "sha256": "68edd4b468aad0b3814ffe13192be6f5bbceca981bf6045622ec68c6c8d5e97f"
   }
 }

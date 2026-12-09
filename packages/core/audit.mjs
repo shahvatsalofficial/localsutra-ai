@@ -3,7 +3,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {fileURLToPath} from 'node:url';
 import {mkdtemp, mkdir, writeFile, readFile, symlink, rm} from 'node:fs/promises';
-import {profileHost, fitModel, fitCatalog, parseNvidiaSmi} from './hardware.mjs';
+import {profileHost, fitModel, fitCatalog, parseNvidiaSmi, acceptHardwareProfile} from './hardware.mjs';
 import {probeRuntime, inferOllama, runtimeEndpoint} from './runtime.mjs';
 import {benchmark, compare} from './bench.mjs';
 import {privacyAudit} from './privacy.mjs';
@@ -48,27 +48,27 @@ async function assurance(tmp) {
     return {ok: r.ok && !called, observed: `${r.observed}; fetch called=${called}`};
   });
   await add('A03', 'HTTP redirect from a runtime is refused, not followed', 'failureCode=redirect_refused', () => withServer((_q, res) => { res.writeHead(302, {location: 'http://127.0.0.1:1/'}); res.end(); }, async url => {
-    const r = await probeRuntime('ollama', {endpoint: url});
+    const r = await probeRuntime('ollama', {endpoint: url, allowPort: true});
     return {ok: r.status === 'unavailable' && r.failureCode === 'redirect_refused', observed: `status=${r.status}; code=${r.failureCode}`};
   }));
   await add('A04', 'Oversized runtime response is cut off', 'failureCode=response_too_large', () => withServer((_q, res) => { res.setHeader('content-type', 'application/json'); res.write('{"models":["' + 'x'.repeat(400000)); res.end('"]}'); }, async url => {
-    const r = await probeRuntime('ollama', {endpoint: url});
+    const r = await probeRuntime('ollama', {endpoint: url, allowPort: true});
     return {ok: r.failureCode === 'response_too_large', observed: `code=${r.failureCode}`};
   }));
   await add('A05', 'Hung runtime hits the timeout', 'failureCode=timeout', () => withServer(() => {}, async url => {
-    const r = await probeRuntime('ollama', {endpoint: url, timeoutMs: 200});
+    const r = await probeRuntime('ollama', {endpoint: url, timeoutMs: 200, allowPort: true});
     return {ok: r.failureCode === 'timeout', observed: `code=${r.failureCode}`};
   }));
   await add('A06', 'Malformed JSON from a runtime cannot pass as healthy', 'status=unavailable', () => withServer((_q, res) => res.end('not json {'), async url => {
-    const r = await probeRuntime('ollama', {endpoint: url});
+    const r = await probeRuntime('ollama', {endpoint: url, allowPort: true});
     return {ok: r.status === 'unavailable' && r.failureCode === 'invalid_payload', observed: `status=${r.status}; code=${r.failureCode}`};
   }));
   await add('A07', 'Closed port is reported unreachable, not healthy', 'failureCode=unreachable', async () => {
-    const r = await probeRuntime('llama', {endpoint: 'http://127.0.0.1:1/', timeoutMs: 800});
+    const r = await probeRuntime('llama', {endpoint: 'http://127.0.0.1:1/', timeoutMs: 800, allowPort: true});
     return {ok: r.status === 'unavailable' && r.failureCode === 'unreachable', observed: `code=${r.failureCode}`};
   });
   await add('B01', 'Model listing is never presented as inference speed', 'inference listed under notTested', () => withServer(jsonHandler({models: [{name: 'fixture-model', size: 123}]}), async url => {
-    const r = await probeRuntime('ollama', {endpoint: url});
+    const r = await probeRuntime('ollama', {endpoint: url, allowPort: true});
     return {ok: r.status === 'responding' && r.notTested.includes('inference speed') && r.models.length === 1, observed: `status=${r.status}; models=${r.models.length}`};
   }));
   await add('B02', 'Inference report never contains prompt or output text', 'no prompt/output in report', async () => {
@@ -85,9 +85,9 @@ async function assurance(tmp) {
     const f = fitModel(model, hw);
     return {ok: f.estimate.kind === 'heuristic_not_measured' && f.estimate.speed === 'unknown' && f.estimate.modelQuality === 'unknown', observed: `${f.estimate.kind}; speed=${f.estimate.speed}`};
   });
-  await add('C02', '90B model on a 8 GB free-RAM host is not marked fitting', 'likely_insufficient_ram', async () => {
-    const f = fitModel({...model, parametersB: 90}, hw);
-    return {ok: f.estimate.fitCategory === 'likely_insufficient_ram', observed: f.estimate.fitCategory};
+  await add('C02', '90B model on a 8 GB free-RAM host is not marked fitting', 'does_not_fit', async () => {
+    const f = fitModel({...model, parametersB: 90, kvBytesPerToken: 1024}, hw);
+    return {ok: f.estimate.fitCategory === 'does_not_fit', observed: f.estimate.fitCategory};
   });
   await add('C03', 'Nonsense model descriptors are rejected', 'all rejected', async () => {
     const bad = [{...model, parametersB: -1}, {...model, bitsPerWeight: 0}, {...model, contextTokens: 1e9}, {...model, parametersB: 'NaN'}, null];
@@ -101,15 +101,17 @@ async function assurance(tmp) {
     return {ok: bad.every(x => x.status === 'unknown'), observed: bad.map(x => x.status).join(',')};
   });
   await add('D03', 'Valid nvidia-smi output is parsed from the probe only', 'detected, VRAM from output', async () => {
-    const h = profileHost({system: FIXTURE_SYSTEM, commands: n => n === 'nvidia-smi', exec: () => 'Fixture GPU, 8192, 551.23\n', disk: NO_DISK});
-    return {ok: h.profile.gpu.status === 'detected' && h.profile.gpu.vramBytes === 8192 * 1048576, observed: `gpu=${h.profile.gpu.status}; vramBytes=${h.profile.gpu.vramBytes}`};
+    const h = profileHost({system: FIXTURE_SYSTEM, commands: n => n === 'nvidia-smi', exec: () => 'Fixture GPU, 8192, 7000, 551.23\n', disk: NO_DISK});
+    return {ok: h.profile.gpu.status === 'detected' && h.profile.gpu.vramBytes === 8192 * 1048576 && h.profile.gpu.freeVramBytes === 7000 * 1048576, observed: `gpu=${h.profile.gpu.status}; vramBytes=${h.profile.gpu.vramBytes}`};
   });
   await add('D04', 'A tool on PATH is reported as found, never "working"', 'no capability implied', async () => ({ok: !('ollamaWorking' in hw.profile.tools), observed: 'tools.* are PATH presence only'}));
   await add('E01', 'Tampered report fails the integrity seal', 'verify=false', async () => { const x = structuredClone(hw); x.profile.ramBytes = 1; return {ok: verifySeal(hw) && !verifySeal(x), observed: `original=${verifySeal(hw)}; tampered=${verifySeal(x)}`}; });
   await add('E02', 'Seal survives a JSON round-trip', 'verify=true', async () => ({ok: verifySeal(JSON.parse(JSON.stringify(fitModel(model, hw)))), observed: 'round-trip verified'}));
   await add('E03', 'Secret patterns are redacted from text', 'no token in output', async () => {
-    const out = redact('ghp_123456789012345678901234 API_KEY=hunter2hunter2 sk-abcdefghijklmnopqrstuv Bearer abcdefghijklmnop1234');
-    return {ok: !/ghp_1|hunter2|sk-abc|abcdefghijklmnop1234/.test(out), observed: out};
+    const samples = ['hf_' + 'a'.repeat(24), 'AIza' + 'a'.repeat(35), 'xoxb-1234567890-abcdefghij', 'sk_live_' + 'a'.repeat(20), 'glpat-' + 'a'.repeat(20), 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.signature12', 'postgres://user:pass@localhost/db', 'AccountKey=' + 'a'.repeat(24), 'aws_secret_access_key = wJalrXUtnFEMI/K7MDENG', 'sk-abcdefghijklmnopqrstuv'];
+    const out = samples.map(redact).join(' ') + ' ' + redact('token expires in 7 days');
+    const leaked = samples.some(sample => out.includes(sample));
+    return {ok: !leaked && out.includes('token expires in 7 days') && out.includes('[REDACTED:huggingface]'), observed: leaked ? 'secret leaked' : 'redacted'};
   });
   await add('E04', 'HTML report escapes untrusted markup', 'no <script> element', async () => {
     const h = formats(seal({schema: 'localsutra.x.v1', note: '<script>alert(1)</script>'})).html;
@@ -165,12 +167,58 @@ async function assurance(tmp) {
   });
   await add('I02', 'Server refuses a weak token and an unsealed report', 'both refused', async () => {
     const f = path.join(tmp, 'bad.json'); await writeFile(f, JSON.stringify({schema: 'localsutra.x.v1', evidence: {algorithm: 'sha256', sha256: 'a'.repeat(64)}}));
-    const a = await rejects(() => startServer({reportFile: f, token: 'short'}), /token/), b = await rejects(() => startServer({reportFile: f, token: 'x'.repeat(32)}), /sealed/);
+    const a = await rejects(() => startServer({reportFile: f, token: 'short'}), /token/), b = await rejects(() => startServer({reportFile: f, token: 'audit-probe-token-1234567890'}), /sealed/);
     return {ok: a.ok && b.ok, observed: `weak token: ${a.observed}; bad seal: ${b.observed}`};
   });
   await add('J01', 'Negative control: unsupported runtime kind is refused', 'error', () => rejects(async () => runtimeEndpoint('cloud'), /ollama or llama/));
   await add('J02', 'Negative control: empty catalog is refused', 'error', () => rejects(async () => fitCatalog([], hw), /catalog/));
   await add('J03', 'Negative control: oversized JSON input is refused', 'error', async () => { const f = path.join(tmp, 'big.json'); await writeFile(f, ' '.repeat(2000)); return rejects(() => loadJSON(f, 100), /bounded/); });
+  await add('A08', 'Unknown ports are refused and probe errors never echo response bytes', 'refused; no body text', async () => {
+    const refused = await rejects(() => probeRuntime('ollama', {endpoint: 'http://127.0.0.1:22/'}), /allow-port/);
+    const r = await withServer((_q, res) => res.end('SSH-2.0-OpenSSH_9.0'), async url => probeRuntime('ollama', {endpoint: url, allowPort: true}));
+    const blob = JSON.stringify(r);
+    return {ok: refused.ok && !blob.includes('SSH-2.0') && !/Unexpected token/.test(blob), observed: `refused=${refused.ok}; detail=${r.detail}`};
+  });
+  await add('C05', 'An edited hardware profile is refused', 'error', async () => {
+    const sealed = profileHost({system: FIXTURE_SYSTEM, commands: NO_TOOLS, disk: NO_DISK});
+    const edited = structuredClone(sealed);
+    edited.profile.ramBytes = 32e9;
+    return rejects(async () => acceptHardwareProfile(edited), /refused/);
+  });
+  await add('C06', 'A fit without a KV cache is unknown, never green', 'unknown', async () => {
+    const f = fitModel(model, hw);
+    return {ok: f.estimate.fitCategory === 'unknown' && f.estimate.vram.status !== 'evaluated', observed: f.estimate.fitCategory};
+  });
+  await add('E06', 'A multi-byte seal never throws', 'verify=false', async () => {
+    let threw = false, result = null;
+    try { result = verifySeal({schema: 'x', evidence: {algorithm: 'sha256', sha256: 'é'.repeat(64)}}); }
+    catch { threw = true; }
+    return {ok: !threw && result === false, observed: `threw=${threw}; result=${result}`};
+  });
+  await add('E07', 'NaN cannot be sealed', 'throws', () => rejects(async () => seal({v: NaN}), /Non-finite/));
+  await add('I03', 'Placeholder token is refused and a foreign Host gets 421', 'refused; 421', async () => {
+    const f = path.join(tmp, 'host.json');
+    await writeFile(f, JSON.stringify(hw));
+    const placeholder = await rejects(() => startServer({reportFile: f, token: 'replace-with-your-own-strong-random-24-plus-character-secret'}), /Placeholder/);
+    let srv;
+    try { srv = await startServer({reportFile: f, token: 'audit-probe-token-1234567890'}); }
+    catch (e) { return {skip: true, observed: `could not bind (${e.message})`}; }
+    try {
+      const status = await new Promise((resolve, reject) => {
+        const req = http.request({hostname: '127.0.0.1', port: srv.address.port, path: '/report', headers: {host: 'evil.example', authorization: 'Bearer audit-probe-token-1234567890'}}, res => { resolve(res.statusCode); res.resume(); });
+        req.on('error', reject);
+        req.end();
+      });
+      return {ok: placeholder.ok && status === 421, observed: `placeholder=${placeholder.observed}; host=${status}`};
+    } finally { srv.server.closeAllConnections?.(); srv.server.close(); }
+  });
+  await add('J04', 'Deep JSON is refused before it can exhaust memory', 'error', async () => {
+    let body = '0';
+    for (let i = 0; i < 40; i++) body = `{"a":${body}}`;
+    const f = path.join(tmp, 'deep.json');
+    await writeFile(f, body);
+    return rejects(() => loadJSON(f), /too deep/);
+  });
   return checks;
 }
 
@@ -181,7 +229,7 @@ export async function runAudit({now = new Date().toISOString()} = {}) {
     const fixtureHw = profileHost({system: FIXTURE_SYSTEM, commands: NO_TOOLS, disk: NO_DISK});
     const catalogFile = await loadJSON(path.join(SELF, 'fixtures/model-catalog.json'));
     const fit = fitCatalog(catalogFile.models, fixtureHw);
-    const runtime = await withServer(jsonHandler({models: [{name: 'mock-model:3b', size: 1900000000}]}), url => probeRuntime('ollama', {endpoint: url}));
+    const runtime = await withServer(jsonHandler({models: [{name: 'mock-model:3b', size: 1900000000}]}), url => probeRuntime('ollama', {endpoint: url, allowPort: true}));
     const bench = benchmark({runs: 5, iterations: 50000});
     const privacy = privacyAudit({endpoint: 'http://127.0.0.1:11434/'});
     const checks = await assurance(tmp);

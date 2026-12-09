@@ -6,9 +6,13 @@ $ localsutra install-skills --project C:\Users\VATSAL~1\AppData\Local\Temp --ide
   "project": "C:\\Users\\Vatsal Shah\\AppData\\Local\\Temp",
   "target": ".claude/skills",
   "dryRun": true,
+  "update": false,
   "planned": 25,
   "written": 0,
   "skipped": 0,
+  "updated": 0,
+  "edited": 0,
+  "editedNames": [],
   "files": [
     ".claude/skills/localsutra-benchmark-lab/SKILL.md",
     ".claude/skills/localsutra-compatibility-bridge/SKILL.md",

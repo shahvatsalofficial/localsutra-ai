@@ -36,7 +36,7 @@ user / IDE agent --argv--> CLI --> core --> node:os, statfs, nvidia-smi    (meas
 argv &rarr; `runtimeEndpoint` (policy check) &rarr; `fetch` with `redirect: error`, timeout &rarr; bounded body read (256 KB) &rarr; JSON parse and shape check &rarr; sealed report with a stable failure code.
 
 ## Data flow for `audit`
-Create temp dir &rarr; run 37 checks (each in try/catch, recorded as pass/fail/skipped) &rarr; build samples from fixture host and mock loopback runtime &rarr; compute verdict &rarr; seal &rarr; write JSON, Markdown, HTML and per-artifact reports &rarr; delete temp dir.
+Create temp dir, then run 44 checks (each in try/catch, recorded as pass/fail/skipped), then build samples from a fixture host and a mock loopback runtime, then compute the verdict, seal, and write JSON, Markdown, HTML and per-artifact reports, then delete the temp dir.
 
 ## Quality attributes
 | Attribute | How |

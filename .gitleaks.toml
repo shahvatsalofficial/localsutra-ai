@@ -1,0 +1,14 @@
+title = "LocalSutra"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Fake tokens live in tests, proof, examples and generated pages on purpose"
+paths = [
+  '''(^|/)tests/''',
+  '''(^|/)docs/proof/''',
+  '''(^|/)examples/''',
+  '''(^|/)documents/html/''',
+  '''(^|/)brand/''',
+]

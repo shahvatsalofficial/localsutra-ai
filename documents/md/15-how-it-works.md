@@ -23,9 +23,13 @@ LocalSutra answers four questions in order, and each answer carries a label that
 ## How a fit estimate is made
 
 ```text
-weights   = parameters x bits per weight / 8
-required  = weights x 1.35 + fixed overhead + KV cache (if supplied)
-verdict   = free RAM >= required ?  possibly_fits : likely_insufficient_ram
+weights  = parameters x bits per weight / 8
+likely   = weights x 1.35 + fixed overhead + KV cache (if supplied)
+usable   = free RAM - 0.5 GB
+verdict  = missing KV ? unknown
+         : usable >= worst ? fits_comfortably
+         : usable >= likely ? tight
+         : does_not_fit
 ```
 
 The 1.35 headroom and the overhead are assumptions, printed in every report. Download size is not resident memory, and a bigger context window grows the KV cache.

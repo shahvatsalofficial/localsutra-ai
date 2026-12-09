@@ -2,855 +2,969 @@ TAP version 13
 # Subtest: every tool entry file points to the shared rules and context and stays short
 ok 1 - every tool entry file points to the shared rules and context and stays short
   ---
-  duration_ms: 4.7392
+  duration_ms: 3.5611
   type: 'test'
   ...
 # Subtest: AGENTS.md only names npm scripts that exist and files that exist
 ok 2 - AGENTS.md only names npm scripts that exist and files that exist
   ---
-  duration_ms: 4.4444
+  duration_ms: 3.0554
   type: 'test'
   ...
 # Subtest: CONTEXT.md version row matches the code
 ok 3 - CONTEXT.md version row matches the code
   ---
-  duration_ms: 0.8729
+  duration_ms: 0.6953
   type: 'test'
   ...
 # Subtest: release:prep refuses bad, old or unlogged versions and changes nothing
 ok 4 - release:prep refuses bad, old or unlogged versions and changes nothing
   ---
-  duration_ms: 5792.325
+  duration_ms: 6624.7839
   type: 'test'
   ...
 # Subtest: hardware profile is sealed and exposes measured source
 ok 5 - hardware profile is sealed and exposes measured source
   ---
-  duration_ms: 3.4225
+  duration_ms: 4.1186
   type: 'test'
   ...
 # Subtest: hardware profile does not infer GPU from architecture
 ok 6 - hardware profile does not infer GPU from architecture
   ---
-  duration_ms: 0.3311
+  duration_ms: 0.3417
   type: 'test'
   ...
 # Subtest: hardware doctor safely handles missing CPU list
 ok 7 - hardware doctor safely handles missing CPU list
   ---
-  duration_ms: 0.8544
+  duration_ms: 0.9702
   type: 'test'
   ...
 # Subtest: missing runtime binaries are not reported installed
 ok 8 - missing runtime binaries are not reported installed
   ---
-  duration_ms: 0.2545
+  duration_ms: 0.2556
   type: 'test'
   ...
 # Subtest: model fit heuristic is clearly marked
 ok 9 - model fit heuristic is clearly marked
   ---
-  duration_ms: 2.3367
+  duration_ms: 1.3766
   type: 'test'
   ...
-# Subtest: small model maybe fits but does not guarantee
-ok 10 - small model maybe fits but does not guarantee
+# Subtest: missing KV cache is never a green fit
+ok 10 - missing KV cache is never a green fit
   ---
-  duration_ms: 0.6191
+  duration_ms: 0.4961
   type: 'test'
   ...
-# Subtest: large model insufficient RAM
-ok 11 - large model insufficient RAM
+# Subtest: small model with KV can fit comfortably and still is not a guarantee
+ok 11 - small model with KV can fit comfortably and still is not a guarantee
   ---
-  duration_ms: 0.5346
+  duration_ms: 0.4715
+  type: 'test'
+  ...
+# Subtest: large model with KV does not fit
+ok 12 - large model with KV does not fit
+  ---
+  duration_ms: 0.4854
   type: 'test'
   ...
 # Subtest: explicit KV cache is included
-ok 12 - explicit KV cache is included
+ok 13 - explicit KV cache is included
   ---
-  duration_ms: 0.4248
+  duration_ms: 0.5281
   type: 'test'
   ...
 # Subtest: missing KV cache remains unknown
-ok 13 - missing KV cache remains unknown
+ok 14 - missing KV cache remains unknown
   ---
-  duration_ms: 0.3814
+  duration_ms: 0.601
   type: 'test'
   ...
 # Subtest: model with negative parameters is rejected
-ok 14 - model with negative parameters is rejected
+ok 15 - model with negative parameters is rejected
   ---
-  duration_ms: 0.6905
+  duration_ms: 0.6724
   type: 'test'
   ...
 # Subtest: model with invalid bits is rejected
-ok 15 - model with invalid bits is rejected
+ok 16 - model with invalid bits is rejected
   ---
-  duration_ms: 0.2223
+  duration_ms: 0.2553
   type: 'test'
   ...
 # Subtest: unbounded context rejected
-ok 16 - unbounded context rejected
+ok 17 - unbounded context rejected
   ---
-  duration_ms: 0.1697
+  duration_ms: 0.1797
   type: 'test'
   ...
 # Subtest: unknown free RAM rejected
-ok 17 - unknown free RAM rejected
+ok 18 - unknown free RAM rejected
   ---
-  duration_ms: 0.1898
+  duration_ms: 0.2083
   type: 'test'
   ...
 # Subtest: catalog limit enforced
-ok 18 - catalog limit enforced
+ok 19 - catalog limit enforced
   ---
-  duration_ms: 0.3188
+  duration_ms: 0.4436
   type: 'test'
   ...
 # Subtest: catalog seals results
-ok 19 - catalog seals results
+ok 20 - catalog seals results
   ---
-  duration_ms: 0.5364
+  duration_ms: 0.8874
   type: 'test'
   ...
 # Subtest: numeric validation rejects NaN
-ok 20 - numeric validation rejects NaN
+ok 21 - numeric validation rejects NaN
   ---
-  duration_ms: 0.1547
+  duration_ms: 0.2029
   type: 'test'
   ...
 # Subtest: numeric validation rejects outside range
-ok 21 - numeric validation rejects outside range
+ok 22 - numeric validation rejects outside range
   ---
-  duration_ms: 0.1185
+  duration_ms: 0.1658
   type: 'test'
   ...
 # Subtest: summary includes actual count
-ok 22 - summary includes actual count
+ok 23 - summary includes actual count
   ---
-  duration_ms: 0.8845
+  duration_ms: 0.8982
   type: 'test'
   ...
 # Subtest: summary median accurate
-ok 23 - summary median accurate
+ok 24 - summary median accurate
   ---
-  duration_ms: 0.1508
+  duration_ms: 0.1887
   type: 'test'
   ...
 # Subtest: empty summary rejected
-ok 24 - empty summary rejected
+ok 25 - empty summary rejected
   ---
-  duration_ms: 0.1362
+  duration_ms: 0.3619
   type: 'test'
   ...
 # Subtest: evidence seal validates
-ok 25 - evidence seal validates
+ok 26 - evidence seal validates
   ---
-  duration_ms: 0.1977
+  duration_ms: 0.566
   type: 'test'
   ...
 # Subtest: tampered report seal fails
-ok 26 - tampered report seal fails
+ok 27 - tampered report seal fails
   ---
-  duration_ms: 0.1438
+  duration_ms: 0.3599
   type: 'test'
   ...
 # Subtest: report missing seal fails
-ok 27 - report missing seal fails
+ok 28 - report missing seal fails
   ---
-  duration_ms: 0.1503
+  duration_ms: 0.1632
   type: 'test'
   ...
 # Subtest: canonical seal stable under key reorder
-ok 28 - canonical seal stable under key reorder
+ok 29 - canonical seal stable under key reorder
   ---
-  duration_ms: 0.1395
+  duration_ms: 0.246
   type: 'test'
   ...
 # Subtest: password/secret redaction
-ok 29 - password/secret redaction
+ok 30 - password/secret redaction
   ---
-  duration_ms: 0.7766
+  duration_ms: 0.2473
   type: 'test'
   ...
 # Subtest: allowed IPv4 loopback
-ok 30 - allowed IPv4 loopback
+ok 31 - allowed IPv4 loopback
   ---
-  duration_ms: 0.3423
+  duration_ms: 0.4079
   type: 'test'
   ...
 # Subtest: allowed IPv6 loopback
-ok 31 - allowed IPv6 loopback
+ok 32 - allowed IPv6 loopback
   ---
-  duration_ms: 0.2806
+  duration_ms: 0.1725
   type: 'test'
   ...
 # Subtest: remote/unsafe endpoint blocked: https://127.0.0.1:11434/
-ok 32 - remote/unsafe endpoint blocked: https://127.0.0.1:11434/
+ok 33 - remote/unsafe endpoint blocked: https://127.0.0.1:11434/
   ---
-  duration_ms: 0.2144
+  duration_ms: 0.2189
   type: 'test'
   ...
 # Subtest: remote/unsafe endpoint blocked: http://example.com:11434/
-ok 33 - remote/unsafe endpoint blocked: http://example.com:11434/
+ok 34 - remote/unsafe endpoint blocked: http://example.com:11434/
   ---
-  duration_ms: 2.6383
+  duration_ms: 0.168
   type: 'test'
   ...
 # Subtest: remote/unsafe endpoint blocked: http://127.0.0.2:11434/
-ok 34 - remote/unsafe endpoint blocked: http://127.0.0.2:11434/
+ok 35 - remote/unsafe endpoint blocked: http://127.0.0.2:11434/
   ---
-  duration_ms: 0.2606
+  duration_ms: 0.3872
   type: 'test'
   ...
 # Subtest: remote/unsafe endpoint blocked: http://169.254.169.254/
-ok 35 - remote/unsafe endpoint blocked: http://169.254.169.254/
+ok 36 - remote/unsafe endpoint blocked: http://169.254.169.254/
   ---
-  duration_ms: 0.4549
+  duration_ms: 0.2516
   type: 'test'
   ...
 # Subtest: remote/unsafe endpoint blocked: http://user:pass@127.0.0.1/
-ok 36 - remote/unsafe endpoint blocked: http://user:pass@127.0.0.1/
+ok 37 - remote/unsafe endpoint blocked: http://user:pass@127.0.0.1/
   ---
-  duration_ms: 0.3517
+  duration_ms: 0.294
   type: 'test'
   ...
 # Subtest: remote/unsafe endpoint blocked: http://127.0.0.1:11434/a
-ok 37 - remote/unsafe endpoint blocked: http://127.0.0.1:11434/a
+ok 38 - remote/unsafe endpoint blocked: http://127.0.0.1:11434/a
   ---
-  duration_ms: 0.2177
+  duration_ms: 0.1718
   type: 'test'
   ...
 # Subtest: remote/unsafe endpoint blocked: http://127.0.0.1/?a=1
-ok 38 - remote/unsafe endpoint blocked: http://127.0.0.1/?a=1
+ok 39 - remote/unsafe endpoint blocked: http://127.0.0.1/?a=1
   ---
-  duration_ms: 0.1682
+  duration_ms: 0.1406
   type: 'test'
   ...
 # Subtest: remote/unsafe endpoint blocked: http://localhost:11434/a
-ok 39 - remote/unsafe endpoint blocked: http://localhost:11434/a
+ok 40 - remote/unsafe endpoint blocked: http://localhost:11434/a
   ---
-  duration_ms: 0.1419
+  duration_ms: 0.1531
   type: 'test'
   ...
 # Subtest: runtime endpoint maps Ollama tags
-ok 40 - runtime endpoint maps Ollama tags
+ok 41 - runtime endpoint maps Ollama tags
   ---
-  duration_ms: 0.4241
+  duration_ms: 0.4736
   type: 'test'
   ...
 # Subtest: runtime endpoint maps llama health
-ok 41 - runtime endpoint maps llama health
+ok 42 - runtime endpoint maps llama health
   ---
-  duration_ms: 0.2357
+  duration_ms: 0.2351
   type: 'test'
   ...
 # Subtest: invalid runtime refused
-ok 42 - invalid runtime refused
+ok 43 - invalid runtime refused
   ---
-  duration_ms: 0.4026
+  duration_ms: 0.393
   type: 'test'
   ...
 # Subtest: Ollama probe succeeds against fake response
-ok 43 - Ollama probe succeeds against fake response
+ok 44 - Ollama probe succeeds against fake response
   ---
-  duration_ms: 9.9436
+  duration_ms: 9.0394
   type: 'test'
   ...
 # Subtest: Ollama probe does not equate model listing to inference
-ok 44 - Ollama probe does not equate model listing to inference
+ok 45 - Ollama probe does not equate model listing to inference
   ---
-  duration_ms: 1.2927
+  duration_ms: 1.3395
   type: 'test'
   ...
 # Subtest: llama probe health ready
-ok 45 - llama probe health ready
+ok 46 - llama probe health ready
   ---
-  duration_ms: 1.073
+  duration_ms: 1.2389
   type: 'test'
   ...
 # Subtest: llama probe loading
-ok 46 - llama probe loading
+ok 47 - llama probe loading
   ---
-  duration_ms: 0.9001
+  duration_ms: 1.0893
   type: 'test'
   ...
 # Subtest: Ollama malformed body cannot pass
-ok 47 - Ollama malformed body cannot pass
+ok 48 - Ollama malformed body cannot pass
   ---
-  duration_ms: 1.4942
+  duration_ms: 1.4899
   type: 'test'
   ...
 # Subtest: unreachable loopback reported missing
-ok 48 - unreachable loopback reported missing
+ok 49 - unreachable loopback reported missing
   ---
-  duration_ms: 0.9742
+  duration_ms: 1.0072
   type: 'test'
   ...
 # Subtest: redirect is never opted into
-ok 49 - redirect is never opted into
+ok 50 - redirect is never opted into
   ---
-  duration_ms: 1.0364
+  duration_ms: 1.1134
   type: 'test'
   ...
 # Subtest: remote Ollama probe blocked before any fetch
-ok 50 - remote Ollama probe blocked before any fetch
+ok 51 - remote Ollama probe blocked before any fetch
   ---
-  duration_ms: 0.6199
+  duration_ms: 0.6174
   type: 'test'
   ...
 # Subtest: oversized payload refused
-ok 51 - oversized payload refused
+ok 52 - oversized payload refused
   ---
-  duration_ms: 2.5535
+  duration_ms: 2.3739
   type: 'test'
   ...
 # Subtest: infer Ollama uses local opts and excludes prompts from report
-ok 52 - infer Ollama uses local opts and excludes prompts from report
+ok 53 - infer Ollama uses local opts and excludes prompts from report
   ---
-  duration_ms: 2.8089
+  duration_ms: 3.2561
   type: 'test'
   ...
 # Subtest: inference rejects remote endpoint
-ok 53 - inference rejects remote endpoint
+ok 54 - inference rejects remote endpoint
   ---
-  duration_ms: 0.4262
+  duration_ms: 0.7847
   type: 'test'
   ...
 # Subtest: inference requires installed model name
-ok 54 - inference requires installed model name
+ok 55 - inference requires installed model name
   ---
-  duration_ms: 0.1863
+  duration_ms: 0.3259
   type: 'test'
   ...
 # Subtest: inference runs bounded
-ok 55 - inference runs bounded
+ok 56 - inference runs bounded
   ---
-  duration_ms: 0.2231
+  duration_ms: 0.2821
   type: 'test'
   ...
 # Subtest: inference prompt bounded
-ok 56 - inference prompt bounded
+ok 57 - inference prompt bounded
   ---
-  duration_ms: 0.1893
+  duration_ms: 0.409
   type: 'test'
   ...
 # Subtest: failed inference does not generate fake samples
-ok 57 - failed inference does not generate fake samples
+ok 58 - failed inference does not generate fake samples
   ---
-  duration_ms: 0.9737
+  duration_ms: 1.5575
   type: 'test'
   ...
 # Subtest: synthetic benchmark has real timing samples
-ok 58 - synthetic benchmark has real timing samples
+ok 59 - synthetic benchmark has real timing samples
   ---
-  duration_ms: 1.8653
+  duration_ms: 2.2514
   type: 'test'
   ...
 # Subtest: benchmark work deterministic
-ok 59 - benchmark work deterministic
+ok 60 - benchmark work deterministic
   ---
-  duration_ms: 1.7516
+  duration_ms: 6.9909
   type: 'test'
   ...
 # Subtest: benchmark runs bounded
-ok 60 - benchmark runs bounded
+ok 61 - benchmark runs bounded
   ---
-  duration_ms: 0.3396
+  duration_ms: 0.3661
   type: 'test'
   ...
 # Subtest: benchmark workload bounded
-ok 61 - benchmark workload bounded
+ok 62 - benchmark workload bounded
   ---
-  duration_ms: 0.2348
+  duration_ms: 0.2296
   type: 'test'
   ...
 # Subtest: comparability requires same workload
-ok 62 - comparability requires same workload
+ok 63 - comparability requires same workload
   ---
-  duration_ms: 3.6187
+  duration_ms: 1.0808
   type: 'test'
   ...
 # Subtest: comparison of same work labeled caveated
-ok 63 - comparison of same work labeled caveated
+ok 64 - comparison of same work labeled caveated
   ---
-  duration_ms: 0.768
+  duration_ms: 0.7433
   type: 'test'
   ...
 # Subtest: privacy audit does not claim runtime egress safe
-ok 64 - privacy audit does not claim runtime egress safe
+ok 65 - privacy audit does not claim runtime egress safe
   ---
-  duration_ms: 0.3726
+  duration_ms: 0.4445
   type: 'test'
   ...
 # Subtest: privacy rejects remote endpoint
-ok 65 - privacy rejects remote endpoint
+ok 66 - privacy rejects remote endpoint
   ---
-  duration_ms: 0.3087
+  duration_ms: 0.3447
   type: 'test'
   ...
 # Subtest: privacy allows loopback without network request
-ok 66 - privacy allows loopback without network request
+ok 67 - privacy allows loopback without network request
   ---
-  duration_ms: 0.2638
+  duration_ms: 0.2734
   type: 'test'
   ...
 # Subtest: HTML report escapes unsafe content
-ok 67 - HTML report escapes unsafe content
+ok 68 - HTML report escapes unsafe content
   ---
-  duration_ms: 3.4468
+  duration_ms: 3.3166
   type: 'test'
   ...
 # Subtest: Report provides three formats
-ok 68 - Report provides three formats
+ok 69 - Report provides three formats
   ---
-  duration_ms: 2.0846
+  duration_ms: 3.8146
   type: 'test'
   ...
 # Subtest: loadJSON requires regular file
-ok 69 - loadJSON requires regular file
+ok 70 - loadJSON requires regular file
   ---
-  duration_ms: 3659.5533
+  duration_ms: 6167.7522
   type: 'test'
   ...
 # Subtest: bounded JSON import rejects giant file
-ok 70 - bounded JSON import rejects giant file
+ok 71 - bounded JSON import rejects giant file
   ---
-  duration_ms: 46.5796
+  duration_ms: 43.1291
   type: 'test'
   ...
 # Subtest: project-local skills install: claude
-ok 71 - project-local skills install: claude
+ok 72 - project-local skills install: claude
   ---
-  duration_ms: 481.0513
+  duration_ms: 784.3267
   type: 'test'
   ...
 # Subtest: project-local skills install: cursor
-ok 72 - project-local skills install: cursor
+ok 73 - project-local skills install: cursor
   ---
-  duration_ms: 493.2391
+  duration_ms: 695.1647
   type: 'test'
   ...
 # Subtest: project-local skills install: codex
-ok 73 - project-local skills install: codex
+ok 74 - project-local skills install: codex
   ---
-  duration_ms: 275.5019
+  duration_ms: 936.0501
   type: 'test'
   ...
 # Subtest: project-local skills install: gemini
-ok 74 - project-local skills install: gemini
+ok 75 - project-local skills install: gemini
   ---
-  duration_ms: 380.2991
+  duration_ms: 1561.1545
   type: 'test'
   ...
 # Subtest: project-local skills install: copilot
-ok 75 - project-local skills install: copilot
+ok 76 - project-local skills install: copilot
   ---
-  duration_ms: 402.7617
+  duration_ms: 1030.8337
   type: 'test'
   ...
 # Subtest: project-local skills install: opencode
-ok 76 - project-local skills install: opencode
+ok 77 - project-local skills install: opencode
   ---
-  duration_ms: 850.9824
+  duration_ms: 1330.9524
   type: 'test'
   ...
 # Subtest: installer rejects invalid IDE
-ok 77 - installer rejects invalid IDE
+ok 78 - installer rejects invalid IDE
   ---
-  duration_ms: 0.7038
+  duration_ms: 0.5546
   type: 'test'
   ...
 # Subtest: installer refuses symlink project root
-ok 78 - installer refuses symlink project root
+ok 79 - installer refuses symlink project root
   ---
-  duration_ms: 28.7739
+  duration_ms: 9.5627
   type: 'test'
   ...
 # Subtest: installer refuses to overwrite existing skill file
-ok 79 - installer refuses to overwrite existing skill file
+ok 80 - installer refuses to overwrite existing skill file
   ---
-  duration_ms: 711.5949
+  duration_ms: 1739.8463
   type: 'test'
   ...
 # Subtest: server requires a token
-ok 80 - server requires a token
+ok 81 - server requires a token
   ---
-  duration_ms: 0.9556
+  duration_ms: 1.1143
   type: 'test'
   ...
 # Subtest: server rejects non-report files
-ok 81 - server rejects non-report files
+ok 82 - server rejects non-report files
   ---
-  duration_ms: 6.8309
+  duration_ms: 6.053
   type: 'test'
   ...
 # Subtest: server bearer-protected on loopback, no writes
-ok 82 - server bearer-protected on loopback, no writes
+ok 83 - server bearer-protected on loopback, no writes
   ---
-  duration_ms: 212.8635
+  duration_ms: 280.1832
   type: 'test'
   ...
 # Subtest: manifest includes 20 roles and 25 skills
-ok 83 - manifest includes 20 roles and 25 skills
+ok 84 - manifest includes 20 roles and 25 skills
   ---
-  duration_ms: 3.1946
+  duration_ms: 1.8927
   type: 'test'
   ...
 # Subtest: eight workflows and ten rule docs
-ok 84 - eight workflows and ten rule docs
+ok 85 - eight workflows and ten rule docs
   ---
-  duration_ms: 1.5503
+  duration_ms: 1.2911
   type: 'test'
   ...
 # Subtest: installer refuses nested project symlink escape
-ok 85 - installer refuses nested project symlink escape
+ok 86 - installer refuses nested project symlink escape
   ---
-  duration_ms: 175.9317
+  duration_ms: 61.0545
   type: 'test'
   ...
 # Subtest: server rejects tampered sealed report
-ok 86 - server rejects tampered sealed report
+ok 87 - server rejects tampered sealed report
   ---
-  duration_ms: 34.1023
+  duration_ms: 32.1362
   type: 'test'
   ...
 # Subtest: actual loopback Ollama probe against mock service
-ok 87 - actual loopback Ollama probe against mock service
+ok 88 - actual loopback Ollama probe against mock service
   ---
-  duration_ms: 17.081
+  duration_ms: 23.8674
   type: 'test'
   ...
 # Subtest: actual loopback llama health against mock service
-ok 88 - actual loopback llama health against mock service
+ok 89 - actual loopback llama health against mock service
   ---
-  duration_ms: 11.8553
+  duration_ms: 29.9158
+  type: 'test'
+  ...
+# Subtest: audit check count in the docs matches the audit source
+ok 90 - audit check count in the docs matches the audit source
+  ---
+  duration_ms: 2.9741
+  type: 'test'
+  ...
+# Subtest: retired fit label and Node 20 claim stay out of the sources
+ok 91 - retired fit label and Node 20 claim stay out of the sources
+  ---
+  duration_ms: 12.6494
   type: 'test'
   ...
 # Subtest: docs site has the expected pages
-ok 89 - docs site has the expected pages
+ok 92 - docs site has the expected pages
   ---
-  duration_ms: 3.6512
+  duration_ms: 1.6515
   type: 'test'
   ...
 # Subtest: every page: light by default, theme toggle, responsive, current version, nothing unresolved
-ok 90 - every page: light by default, theme toggle, responsive, current version, nothing unresolved
+ok 93 - every page: light by default, theme toggle, responsive, current version, nothing unresolved
   ---
-  duration_ms: 8.5448
+  duration_ms: 5.4684
   type: 'test'
   ...
 # Subtest: every internal link and anchor resolves
-ok 91 - every internal link and anchor resolves
+ok 94 - every internal link and anchor resolves
   ---
-  duration_ms: 122.0289
+  duration_ms: 121.7637
   type: 'test'
   ...
 # Subtest: scenario page shows real output and states that no real model was run
-ok 92 - scenario page shows real output and states that no real model was run
+ok 95 - scenario page shows real output and states that no real model was run
   ---
-  duration_ms: 0.9202
+  duration_ms: 1.1046
   type: 'test'
   ...
 # Subtest: package.json version equals VERSION and package is publishable
-ok 93 - package.json version equals VERSION and package is publishable
+ok 96 - package.json version equals VERSION and package is publishable
   ---
-  duration_ms: 19.886
+  duration_ms: 19.4054
   type: 'test'
   ...
 # Subtest: every skill folder has frontmatter whose name equals the folder and is listed in the manifest
-ok 94 - every skill folder has frontmatter whose name equals the folder and is listed in the manifest
+ok 97 - every skill folder has frontmatter whose name equals the folder and is listed in the manifest
   ---
-  duration_ms: 24.6327
+  duration_ms: 30.9655
   type: 'test'
   ...
 # Subtest: WSL is detected from the kernel release string, not guessed
-ok 95 - WSL is detected from the kernel release string, not guessed
+ok 98 - WSL is detected from the kernel release string, not guessed
   ---
-  duration_ms: 2.3592
+  duration_ms: 4.1842
   type: 'test'
   ...
 # Subtest: unreadable disk reports unknown, never zero
-ok 96 - unreadable disk reports unknown, never zero
+ok 99 - unreadable disk reports unknown, never zero
   ---
-  duration_ms: 0.6897
+  duration_ms: 0.7862
   type: 'test'
   ...
 # Subtest: nvidia-smi parser: valid multi-GPU output
-ok 97 - nvidia-smi parser: valid multi-GPU output
+ok 100 - nvidia-smi parser: valid multi-GPU output
   ---
-  duration_ms: 1.2339
+  duration_ms: 1.2694
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: null
-ok 98 - nvidia-smi parser rejects: null
+ok 101 - nvidia-smi parser rejects: null
   ---
-  duration_ms: 0.268
+  duration_ms: 0.2782
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: ""
-ok 99 - nvidia-smi parser rejects: ""
+ok 102 - nvidia-smi parser rejects: ""
   ---
-  duration_ms: 0.4659
+  duration_ms: 0.159
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "   "
-ok 100 - nvidia-smi parser rejects: "   "
+ok 103 - nvidia-smi parser rejects: "   "
   ---
-  duration_ms: 0.2122
+  duration_ms: 0.1789
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "Failed to initialize NVML"
-ok 101 - nvidia-smi parser rejects: "Failed to initialize NVML"
+ok 104 - nvidia-smi parser rejects: "Failed to initialize NVML"
   ---
-  duration_ms: 0.5534
+  duration_ms: 0.2055
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "a,b,c"
-ok 102 - nvidia-smi parser rejects: "a,b,c"
+ok 105 - nvidia-smi parser rejects: "a,b,c"
   ---
-  duration_ms: 1.0388
+  duration_ms: 0.3268
   type: 'test'
   ...
-# Subtest: nvidia-smi parser rejects: "GPU, 8192"
-ok 103 - nvidia-smi parser rejects: "GPU, 8192"
+# Subtest: nvidia-smi parser rejects: "GPU, 8192, 1"
+ok 106 - nvidia-smi parser rejects: "GPU, 8192, 1"
   ---
-  duration_ms: 0.2265
+  duration_ms: 0.1945
   type: 'test'
   ...
-# Subtest: nvidia-smi parser rejects: "GPU, 8192, 1.0, extra"
-ok 104 - nvidia-smi parser rejects: "GPU, 8192, 1.0, extra"
+# Subtest: nvidia-smi parser rejects: "GPU, 8192, 1, extra, more"
+ok 107 - nvidia-smi parser rejects: "GPU, 8192, 1, extra, more"
   ---
-  duration_ms: 0.2518
+  duration_ms: 0.1709
   type: 'test'
   ...
-# Subtest: nvidia-smi parser rejects: "<img src=x>, 8192, 1.0"
-ok 105 - nvidia-smi parser rejects: "<img src=x>, 8192, 1.0"
+# Subtest: nvidia-smi parser rejects: "<img src=x>, 8192, 7000, 1.0"
+ok 108 - nvidia-smi parser rejects: "<img src=x>, 8192, 7000, 1.0"
   ---
-  duration_ms: 0.2268
+  duration_ms: 0.1622
   type: 'test'
   ...
-# Subtest: nvidia-smi parser rejects: "GPU, -5, 1.0"
-ok 106 - nvidia-smi parser rejects: "GPU, -5, 1.0"
+# Subtest: nvidia-smi parser rejects: "GPU, -5, 1, 1.0"
+ok 109 - nvidia-smi parser rejects: "GPU, -5, 1, 1.0"
   ---
-  duration_ms: 0.1897
+  duration_ms: 0.1565
   type: 'test'
   ...
-# Subtest: nvidia-smi parser rejects: "GPU, 8192, $(whoami)"
-ok 107 - nvidia-smi parser rejects: "GPU, 8192, $(whoami)"
+# Subtest: nvidia-smi parser rejects: "GPU, 8192, 1, $(whoami)"
+ok 110 - nvidia-smi parser rejects: "GPU, 8192, 1, $(whoami)"
   ---
-  duration_ms: 0.1997
+  duration_ms: 0.1408
   type: 'test'
   ...
 # Subtest: VRAM fit is evaluated only when a GPU was really detected
-ok 108 - VRAM fit is evaluated only when a GPU was really detected
+ok 111 - VRAM fit is evaluated only when a GPU was really detected
   ---
-  duration_ms: 3.0492
+  duration_ms: 24.6223
   type: 'test'
   ...
 # Subtest: model descriptor strings are sanitised
-ok 109 - model descriptor strings are sanitised
+ok 112 - model descriptor strings are sanitised
   ---
-  duration_ms: 1.1546
+  duration_ms: 4.2841
   type: 'test'
   ...
 # Subtest: failure classification covers each code
-ok 110 - failure classification covers each code
+ok 113 - failure classification covers each code
   ---
-  duration_ms: 1.5002
+  duration_ms: 1.5518
   type: 'test'
   ...
 # Subtest: probe against a real loopback server that redirects, times out and sends junk
-ok 111 - probe against a real loopback server that redirects, times out and sends junk
+ok 114 - probe against a real loopback server that redirects, times out and sends junk
   ---
-  duration_ms: 287.6676
+  duration_ms: 433.962
   type: 'test'
   ...
 # Subtest: installer dry-run lists files and writes nothing; plan covers 25 skills
-ok 112 - installer dry-run lists files and writes nothing; plan covers 25 skills
+ok 115 - installer dry-run lists files and writes nothing; plan covers 25 skills
   ---
-  duration_ms: 39.0687
+  duration_ms: 149.8981
   type: 'test'
   ...
 # Subtest: installer rejects prototype-key IDE names
-ok 113 - installer rejects prototype-key IDE names
+ok 116 - installer rejects prototype-key IDE names
   ---
-  duration_ms: 1.0242
+  duration_ms: 1.0985
   type: 'test'
   ...
 # Subtest: installed skills are byte-identical to canonical sources
-ok 114 - installed skills are byte-identical to canonical sources
+ok 117 - installed skills are byte-identical to canonical sources
   ---
-  duration_ms: 354.2887
+  duration_ms: 469.3067
   type: 'test'
   ...
 # Subtest: canonical() ignores undefined members so seals survive JSON round-trip
-ok 115 - canonical() ignores undefined members so seals survive JSON round-trip
+ok 118 - canonical() ignores undefined members so seals survive JSON round-trip
   ---
-  duration_ms: 0.9256
+  duration_ms: 0.9136
   type: 'test'
   ...
 # Subtest: redaction covers common token shapes
-ok 116 - redaction covers common token shapes
+ok 119 - redaction covers common token shapes
   ---
-  duration_ms: 0.3153
+  duration_ms: 0.2884
   type: 'test'
   ...
 # Subtest: markdownSafe escapes pipes, strips controls and bidi overrides
-ok 117 - markdownSafe escapes pipes, strips controls and bidi overrides
+ok 120 - markdownSafe escapes pipes, strips controls and bidi overrides
   ---
-  duration_ms: 0.4148
+  duration_ms: 0.3368
   type: 'test'
   ...
 # Subtest: IPv6 and obfuscated loopback forms that must be refused
-ok 118 - IPv6 and obfuscated loopback forms that must be refused
+ok 121 - IPv6 and obfuscated loopback forms that must be refused
   ---
-  duration_ms: 0.588
+  duration_ms: 1.022
   type: 'test'
   ...
 # Subtest: CLI argument parser: booleans, duplicates, missing values
-ok 119 - CLI argument parser: booleans, duplicates, missing values
+ok 122 - CLI argument parser: booleans, duplicates, missing values
   ---
-  duration_ms: 1.3532
+  duration_ms: 0.9636
   type: 'test'
   ...
 # Subtest: every report schema renders valid JSON, Markdown and HTML without raw markup
-ok 120 - every report schema renders valid JSON, Markdown and HTML without raw markup
+ok 123 - every report schema renders valid JSON, Markdown and HTML without raw markup
   ---
-  duration_ms: 3133.6376
+  duration_ms: 9861.5639
   type: 'test'
   ...
 # Subtest: audit: all assurance checks pass, verdict is consistent, live inference stays not-run
-ok 121 - audit: all assurance checks pass, verdict is consistent, live inference stays not-run
+ok 124 - audit: all assurance checks pass, verdict is consistent, live inference stays not-run
   ---
-  duration_ms: 3367.019
+  duration_ms: 8880.8372
   type: 'test'
   ...
 # Subtest: audit negative control: a broken safety gate makes the verdict BLOCKED_UNSAFE
-ok 122 - audit negative control: a broken safety gate makes the verdict BLOCKED_UNSAFE
+ok 125 - audit negative control: a broken safety gate makes the verdict BLOCKED_UNSAFE
   ---
-  duration_ms: 2390.3069
+  duration_ms: 20441.3276
   type: 'test'
   ...
 # Subtest: CLI: --version, help, unknown command, bad option
-ok 123 - CLI: --version, help, unknown command, bad option
+ok 126 - CLI: --version, help, unknown command, bad option
   ---
-  duration_ms: 4044.4901
+  duration_ms: 25995.9628
   type: 'test'
   ...
 # Subtest: CLI: audit writes JSON, MD and HTML, refuses overwrite, honours --force, verify detects tamper
-ok 124 - CLI: audit writes JSON, MD and HTML, refuses overwrite, honours --force, verify detects tamper
+ok 127 - CLI: audit writes JSON, MD and HTML, refuses overwrite, honours --force, verify detects tamper
   ---
-  duration_ms: 11828.6619
+  duration_ms: 35274.6385
   type: 'test'
   ...
 # Subtest: CLI: doctor, fit, probe, benchmark, privacy run offline and respect --format
-ok 125 - CLI: doctor, fit, probe, benchmark, privacy run offline and respect --format
+ok 128 - CLI: doctor, fit, probe, benchmark, privacy run offline and respect --format
   ---
-  duration_ms: 6325.9502
+  duration_ms: 27923.9023
   type: 'test'
   ...
 # Subtest: CLI: install-skills --dry-run works and does not touch disk
-ok 126 - CLI: install-skills --dry-run works and does not touch disk
+ok 129 - CLI: install-skills --dry-run works and does not touch disk
   ---
-  duration_ms: 774.207
+  duration_ms: 1948.5254
   type: 'test'
   ...
 # Subtest: seeded fuzz: hostile catalog and model values never crash with a non-Error
-ok 127 - seeded fuzz: hostile catalog and model values never crash with a non-Error
+ok 130 - seeded fuzz: hostile catalog and model values never crash with a non-Error
   ---
-  duration_ms: 28.0225
+  duration_ms: 78.8263
   type: 'test'
   ...
 # Subtest: canonical is deterministic across key order and nesting
-ok 128 - canonical is deterministic across key order and nesting
+ok 131 - canonical is deterministic across key order and nesting
   ---
-  duration_ms: 0.1936
+  duration_ms: 0.9195
   type: 'test'
   ...
 # Subtest: privacy audit inventory states prompts and responses are not stored
-ok 129 - privacy audit inventory states prompts and responses are not stored
+ok 132 - privacy audit inventory states prompts and responses are not stored
   ---
-  duration_ms: 0.241
+  duration_ms: 5.9883
   type: 'test'
   ...
 # Subtest: fitCatalog summary adds up
-ok 130 - fitCatalog summary adds up
+ok 133 - fitCatalog summary adds up
   ---
-  duration_ms: 0.3569
+  duration_ms: 0.7943
   type: 'test'
   ...
 # Subtest: version is identical in package.json, version.mjs, plugin manifest, CITATION.cff and CHANGELOG
-ok 131 - version is identical in package.json, version.mjs, plugin manifest, CITATION.cff and CHANGELOG
+ok 134 - version is identical in package.json, version.mjs, plugin manifest, CITATION.cff and CHANGELOG
   ---
-  duration_ms: 4.0671
+  duration_ms: 26.4562
   type: 'test'
   ...
 # Subtest: no placeholder or unreachable metadata URLs remain in published manifests
-ok 132 - no placeholder or unreachable metadata URLs remain in published manifests
+ok 135 - no placeholder or unreachable metadata URLs remain in published manifests
   ---
-  duration_ms: 3.4555
+  duration_ms: 19.2646
   type: 'test'
   ...
 # Subtest: node engine floor and CI matrix agree
-ok 133 - node engine floor and CI matrix agree
+ok 136 - node engine floor and CI matrix agree
   ---
-  duration_ms: 2.0117
+  duration_ms: 20.2781
   type: 'test'
   ...
 # Subtest: every report the audit produces satisfies the published envelope schema
-ok 134 - every report the audit produces satisfies the published envelope schema
+ok 137 - every report the audit produces satisfies the published envelope schema
   ---
-  duration_ms: 1356.5903
+  duration_ms: 8386.0385
   type: 'test'
   ...
 # Subtest: readBounded: reads within the limit, refuses oversize, directories and missing files
-ok 135 - readBounded: reads within the limit, refuses oversize, directories and missing files
+ok 138 - readBounded: reads within the limit, refuses oversize, directories and missing files
   ---
-  duration_ms: 17.1342
+  duration_ms: 106.2791
   type: 'test'
   ...
 # Subtest: readBounded refuses a symlinked file
-ok 136 - readBounded refuses a symlinked file # SKIP symlink creation not permitted here (EPERM)
+ok 139 - readBounded refuses a symlinked file # SKIP symlink creation not permitted here (EPERM)
   ---
-  duration_ms: 8.2482
+  duration_ms: 16.2042
+  type: 'test'
+  ...
+# Subtest: multi-byte seal returns false and never throws
+ok 140 - multi-byte seal returns false and never throws
+  ---
+  duration_ms: 2.2622
+  type: 'test'
+  ...
+# Subtest: NaN and Infinity cannot share a seal with null
+ok 141 - NaN and Infinity cannot share a seal with null
+  ---
+  duration_ms: 1.9936
+  type: 'test'
+  ...
+# Subtest: edited hardware profile is refused unless trust is explicit
+ok 142 - edited hardware profile is refused unless trust is explicit
+  ---
+  duration_ms: 3.2051
+  type: 'test'
+  ...
+# Subtest: secret labels cover the reviewed samples and leave ordinary prose
+ok 143 - secret labels cover the reviewed samples and leave ordinary prose
+  ---
+  duration_ms: 1.1829
+  type: 'test'
+  ...
+# Subtest: placeholder and low-entropy tokens are refused
+ok 144 - placeholder and low-entropy tokens are refused
+  ---
+  duration_ms: 40.5589
+  type: 'test'
+  ...
+# Subtest: foreign Host header is 421 and the token length does not change the status
+ok 145 - foreign Host header is 421 and the token length does not change the status
+  ---
+  duration_ms: 118.5267
+  type: 'test'
+  ...
+# Subtest: a failed report write leaves no new file
+ok 146 - a failed report write leaves no new file
+  ---
+  duration_ms: 100.0265
+  type: 'test'
+  ...
+# Subtest: unknown ports need --allow-port and privileged ports are marked
+ok 147 - unknown ports need --allow-port and privileged ports are marked
+  ---
+  duration_ms: 1.0192
+  type: 'test'
+  ...
+# Subtest: deep, huge and prototype JSON is refused
+ok 148 - deep, huge and prototype JSON is refused
+  ---
+  duration_ms: 12.4366
+  type: 'test'
+  ...
+# Subtest: memory parsers accept recorded Linux and macOS fixtures
+ok 149 - memory parsers accept recorded Linux and macOS fixtures
+  ---
+  duration_ms: 1.5851
+  type: 'test'
+  ...
+# Subtest: skill update replaces untouched files and uninstall removes only those
+ok 150 - skill update replaces untouched files and uninstall removes only those
+  ---
+  duration_ms: 845.9625
+  type: 'test'
+  ...
+# Subtest: unknown options hint, equals form works, and --json errors are objects
+ok 151 - unknown options hint, equals form works, and --json errors are objects
+  ---
+  duration_ms: 1416.2164
+  type: 'test'
+  ...
+# Subtest: fit without KV is unknown and a sealed profile records its source
+ok 152 - fit without KV is unknown and a sealed profile records its source
+  ---
+  duration_ms: 2.0572
+  type: 'test'
+  ...
+# Subtest: help no longer claims 40+ checks
+ok 153 - help no longer claims 40+ checks
+  ---
+  duration_ms: 2060.442
+  type: 'test'
+  ...
+# Subtest: ten thousand hostile evidence blocks never throw
+ok 154 - ten thousand hostile evidence blocks never throw
+  ---
+  duration_ms: 130.5911
+  type: 'test'
+  ...
+# Subtest: main is exported for library callers
+ok 155 - main is exported for library callers
+  ---
+  duration_ms: 1.343
   type: 'test'
   ...
 # Subtest: the expected workflows exist
-ok 137 - the expected workflows exist
+ok 156 - the expected workflows exist
   ---
-  duration_ms: 1.8657
+  duration_ms: 1.4568
   type: 'test'
   ...
 # Subtest: every action is pinned to a full commit SHA with a version comment
-ok 138 - every action is pinned to a full commit SHA with a version comment
+ok 157 - every action is pinned to a full commit SHA with a version comment
   ---
-  duration_ms: 3.1394
+  duration_ms: 2.4686
   type: 'test'
   ...
 # Subtest: every workflow sets top-level read-only contents and never uses risky triggers or write-all
-ok 139 - every workflow sets top-level read-only contents and never uses risky triggers or write-all
+ok 158 - every workflow sets top-level read-only contents and never uses risky triggers or write-all
   ---
-  duration_ms: 0.7037
+  duration_ms: 0.4808
   type: 'test'
   ...
 # Subtest: every checkout drops its credentials
-ok 140 - every checkout drops its credentials
+ok 159 - every checkout drops its credentials
   ---
-  duration_ms: 0.5944
+  duration_ms: 0.3736
   type: 'test'
   ...
 # Subtest: release workflow still verifies before publishing and stores no npm token
-ok 141 - release workflow still verifies before publishing and stores no npm token
+ok 160 - release workflow still verifies before publishing and stores no npm token
   ---
-  duration_ms: 0.4905
+  duration_ms: 0.3076
   type: 'test'
   ...
-1..141
-# tests 141
+1..160
+# tests 160
 # suites 0
-# pass 140
+# pass 159
 # fail 0
 # cancelled 0
 # skipped 1
 # todo 0
-# duration_ms 38518.9995
+# duration_ms 147412.5709

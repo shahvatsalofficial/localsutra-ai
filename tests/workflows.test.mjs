@@ -10,7 +10,7 @@ const DIR = path.join(ROOT, '.github/workflows');
 const flows = Object.fromEntries(fs.readdirSync(DIR).filter(f => f.endsWith('.yml')).map(f => [f, fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r/g, '')]));
 
 test('the expected workflows exist', () => {
-  for (const f of ['ci.yml', 'codeql.yml', 'pages.yml', 'quality.yml', 'release.yml', 'scorecard.yml', 'security.yml']) assert.ok(flows[f], f);
+  for (const f of ['ci.yml', 'codeql.yml', 'gitleaks.yml', 'pages.yml', 'quality.yml', 'release.yml', 'scorecard.yml', 'security.yml']) assert.ok(flows[f], f);
 });
 
 test('every action is pinned to a full commit SHA with a version comment', () => {
@@ -40,5 +40,7 @@ test('release workflow still verifies before publishing and stores no npm token'
   const r = flows['release.yml'];
   assert.ok(r.indexOf('npm test') < r.indexOf('npm publish'));
   assert.ok(r.indexOf('audit') < r.indexOf('npm publish'));
+  assert.ok(r.includes('GITHUB_REF_TYPE'));
+  assert.ok(r.includes('merge-base --is-ancestor'));
   assert.ok(!/NPM_TOKEN|NODE_AUTH_TOKEN|secrets\./.test(r));
 });

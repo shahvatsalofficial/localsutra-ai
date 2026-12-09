@@ -1,7 +1,7 @@
 # LocalSutra AI — Privacy and Offline-Boundary Check
 
 **Schema:** localsutra.privacy.v1  
-**Integrity:** SHA-256 seal verified (209bd2ec2b239594…)  
+**Integrity:** SHA-256 seal verified (30a6e00c100d846c…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 > **Verdict: ENDPOINT_ALLOWED** — Only an explicit loopback endpoint is permitted; no network request was performed by this audit.
@@ -34,4 +34,4 @@
 - Hardware profile, model list and file names can be sensitive: review reports before sharing
 
 ---
-LocalSutra AI 0.2.3 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.2.4 · created by Vatsal Shah · Apache-2.0
