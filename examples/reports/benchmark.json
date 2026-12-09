@@ -12,66 +12,66 @@
   "statistics": {
     "wallMs": {
       "samples": 5,
-      "mean": 0.62924,
-      "median": 0.4484,
-      "p95": 1.3422,
-      "min": 0.3077,
-      "max": 1.3422,
-      "stdev": 0.43363257834254104
+      "mean": 0.5193999999999999,
+      "median": 0.4181,
+      "p95": 0.8422,
+      "min": 0.3267,
+      "max": 0.8422,
+      "stdev": 0.21448428846887593
     },
     "cpuUserMs": {
       "samples": 5,
-      "mean": 0,
+      "mean": 3,
       "median": 0,
-      "p95": 0,
+      "p95": 15,
       "min": 0,
-      "max": 0,
-      "stdev": 0
+      "max": 15,
+      "stdev": 6.708203932499369
     },
     "rssBytes": {
       "samples": 5,
-      "mean": 69825331.2,
-      "median": 69844992,
-      "p95": 69844992,
-      "min": 69746688,
-      "max": 69844992,
-      "stdev": 43962.885292027866
+      "mean": 67892838.4,
+      "median": 67899392,
+      "p95": 67899392,
+      "min": 67866624,
+      "max": 67899392,
+      "stdev": 14654.29509734262
     }
   },
   "samples": [
     {
-      "wallMs": 1.3422,
+      "wallMs": 0.8422,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 69746688,
+      "processRssBytes": 67866624,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.7308,
+      "wallMs": 0.6315,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 69844992,
+      "processRssBytes": 67899392,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3077,
-      "cpuUserMs": 0,
+      "wallMs": 0.4181,
+      "cpuUserMs": 15,
       "cpuSystemMs": 0,
-      "processRssBytes": 69844992,
+      "processRssBytes": 67899392,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3171,
+      "wallMs": 0.3267,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 69844992,
+      "processRssBytes": 67899392,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.4484,
+      "wallMs": 0.3785,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 69844992,
+      "processRssBytes": 67899392,
       "checksum": 35980960
     }
   ],
@@ -82,8 +82,10 @@
     "No power, energy or model quality measured",
     "Small sample counts give wide uncertainty; see stdev"
   ],
+  "canonicalVersion": 1,
   "evidence": {
     "algorithm": "sha256",
-    "sha256": "dd81b4d9cc1134242f5f4b8d96933f8955eea9a21c32876261f9acce91df84a8"
+    "canonicalVersion": 1,
+    "sha256": "390e109faa26148096d8fcdca52f90fe4b495b5cb2b52c466faa07782b2f6a13"
   }
 }

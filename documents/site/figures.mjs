@@ -1,5 +1,8 @@
 // LocalSutra-specific figures. Colours come from CSS variables, so they follow the light/dark theme.
+import {readFileSync} from 'node:fs';
 import {esc, ICONS} from './diagrams.mjs';
+const MARK = readFileSync(new URL('../../brand/svg/logo-mark.svg', import.meta.url), 'utf8');
+const FAVICON_SVG = readFileSync(new URL('../../brand/svg/favicon.svg', import.meta.url), 'utf8');
 
 Object.assign(ICONS, {
   cpu: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/><rect x="10" y="10" width="4" height="4" rx=".6"/>',
@@ -12,10 +15,13 @@ Object.assign(ICONS, {
   wifi: '<path d="M2 9a15 15 0 0 1 20 0M5 12.500a10 10 0 0 1 14 0M8.500 16a5 5 0 0 1 7 0"/><path d="M12 19.500h.01"/><path d="M4 4l16 16"/>'
 });
 
-const TILE = id => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#22a06b"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#${id})"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9.500" y="9.500" width="13" height="13" rx="3"/><path d="M13.500 5.500v4M18.500 5.500v4M13.500 22.500v4M18.500 22.500v4M5.500 13.500h4M5.500 18.500h4M22.500 13.500h4M22.500 18.500h4"/><path d="M13.500 16.200l1.800 1.800 3.400-3.600"/></g>`;
 let uid = 0;
-export const logo = (size = 30) => `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">${TILE('lg' + (++uid))}</svg>`;
-export const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${TILE('g')}</svg>`);
+export const logo = (size = 30) => {
+  const id = 'lg' + (++uid);
+  const inner = MARK.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replaceAll('id="mc"', `id="${id}"`).replaceAll('url(#mc)', `url(#${id})`);
+  return `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 64 64" role="img" aria-label="LocalSutra AI">${inner}</svg>`;
+};
+export const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(FAVICON_SVG);
 
 /** Architecture layers. */
 export function layers() {
@@ -57,7 +63,9 @@ export function memchart(models, freeGB, label) {
     const w = m.weights * 1.35 - m.weights, base = m.weights;
     const segs = [['w', 0, base, 'Weights'], ['h', base, w, 'Runtime headroom (35%)'], ['o', base + w, m.overhead, 'Fixed overhead'], ['k', base + w + m.overhead, m.kv || 0, 'KV cache']]
       .map(([c, from, len, t]) => [c, Math.min(from, max), Math.max(0, Math.min(from + len, max) - Math.min(from, max)), t, len]).filter(s => s[2] > 0);
-    return `<div class="mem-row"><div class="nm">${esc(m.id)}<small>${m.paramsB}B at ${m.bits}-bit</small></div><div class="mem-track" role="img" aria-label="${esc(m.id)} needs about ${m.required.toFixed(1)} GB; ${freeGB.toFixed(1)} GB free">${segs.map(s => `<span class="mem-seg ${s[0]}" style="left:${pct(s[1])}%;width:${pct(s[2])}%" title="${s[3]}: ${s[4].toFixed(2)} GB"></span>`).join('')}${m.required > max ? '<span class="mem-over" aria-hidden="true">off the chart &#9654;</span>' : ''}<span class="mem-limit" style="left:${pct(freeGB)}%">${i === 0 ? `<span>${freeGB.toFixed(1)} GB free</span>` : ''}</span></div><div class="mem-val">${m.required.toFixed(2)} GB<br><span class="pill ${m.fits ? 'ok' : 'bad'}">${m.fits ? 'possibly fits' : 'too large'}</span></div></div>`;
+    const category = m.category || (m.fits ? 'fits_comfortably' : 'does_not_fit');
+    const pill = category === 'does_not_fit' ? 'bad' : category === 'fits_comfortably' ? 'ok' : 'warn';
+    return `<div class="mem-row"><div class="nm">${esc(m.id)}<small>${m.paramsB}B at ${m.bits}-bit</small></div><div class="mem-track" role="img" aria-label="${esc(m.id)} needs about ${m.required.toFixed(1)} GB; ${freeGB.toFixed(1)} GB free">${segs.map(s => `<span class="mem-seg ${s[0]}" style="left:${pct(s[1])}%;width:${pct(s[2])}%" title="${s[3]}: ${s[4].toFixed(2)} GB"></span>`).join('')}${m.required > max ? '<span class="mem-over" aria-hidden="true">off the chart &#9654;</span>' : ''}<span class="mem-limit" style="left:${pct(freeGB)}%">${i === 0 ? `<span>${freeGB.toFixed(1)} GB free</span>` : ''}</span></div><div class="mem-val">${m.required.toFixed(2)} GB<br><span class="pill ${pill}">${esc(category)}</span></div></div>`;
   }).join('');
   return `<figure class="mem"><h4>${esc(label)}</h4><p class="sub">Estimated memory need versus free RAM (dashed line). Computed by <code>localsutra fit</code> when this site was built.</p>${rows}<div class="legend"><span><i style="background:var(--brand)"></i>Weights</span><span><i style="background:color-mix(in srgb,var(--brand) 55%,var(--bg))"></i>Headroom</span><span><i style="background:var(--brand-2)"></i>Overhead</span><span><i style="background:var(--warn)"></i>KV cache</span></div></figure>`;
 }

@@ -17,7 +17,7 @@ localsutra fit --catalog catalog.json --profile laptop-16gb.json --format md
 
 @@html:mem@@
 
-How to read it: the bar is the estimated memory need (weights plus 35% runtime headroom, fixed overhead and, when you supply it, KV cache). The dashed line is free RAM. A bar that ends before the line is `possibly_fits`. That means "memory looks plausible", never "it will run quickly".
+How to read it: the bar is the estimated memory need (weights plus 35% runtime headroom, fixed overhead and, when you supply it, KV cache). The dashed line is free RAM. A bar that ends before the line can be `fits_comfortably` or `tight`. That means "memory looks plausible", never "it will run quickly". A missing KV cache stays `unknown`.
 
 > **Takeaway:** the 1B and 3B models fit comfortably, the 7B 4-bit model is tight but plausible, and the 8-bit 7B, the 13B and the 70B models do not fit in 8 GB of free RAM. Close other programs to free memory before concluding anything.
 
@@ -93,7 +93,7 @@ Run 1 includes loading the model into memory (cold). Runs 2 to 4 are warm. Token
 
 The seal is a SHA-256 over the canonical JSON of the report. It detects a changed byte. It does **not** say who made the report: someone who edits a file can re-seal it, so treat a seal as tamper evidence, not a signature.
 
-> **Takeaway:** `verify` exits with code 1 on mismatch, so a CI job or a script can reject an edited report automatically.
+> **Takeaway:** `verify` exits with code 4 on mismatch, so a CI job or a script can reject an edited report automatically.
 
 ## 7. Attach the audit to every pull request
 

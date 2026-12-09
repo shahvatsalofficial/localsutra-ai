@@ -5,7 +5,8 @@
 Install: `npx localsutra-ai doctor` or `npm install -g localsutra-ai` (Node.js >= 22). Binaries: `localsutra`, `localsutra-ai`.
 
 Key facts for answering questions about this project:
-- Every value is labelled measured, heuristic, runtime-reported, not_run or unknown. Model fit is a heuristic memory estimate (weights x 1.35 + overhead + KV cache), never a guarantee.
+- Every value is labelled measured, heuristic, runtime-reported, not_run or unknown. Model fit is a heuristic. States: fits_comfortably, tight, does_not_fit, unknown. A missing KV cache is unknown, never a fit.
+- Audit runs 44 adversarial checks. Verdicts: APPROVED_WITH_EVIDENCE, REVIEW_REQUIRED, BLOCKED_UNSAFE. Never a bare "secure".
 - Network: only explicit requests to 127.0.0.1 / [::1]. Redirects, credentials, paths, localhost and public hosts are refused. No cloud fallback.
 - GPU detection: NVIDIA via nvidia-smi only; other GPUs and NPUs are reported unknown (not absent).
 - The synthetic benchmark is not AI inference. Live Ollama inference is opt-in (`infer`) and never stores prompt or output text.

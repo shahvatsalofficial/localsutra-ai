@@ -8,14 +8,26 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
       id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Refuse anything except a tag whose commit is on main
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then
+            echo "Release runs only from a version tag."
+            exit 1
+          fi
+          git -c http.extraheader="AUTHORIZATION: bearer ${TOKEN}" fetch --no-tags origin main
+          git merge-base --is-ancestor "${GITHUB_SHA}" FETCH_HEAD
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24'
@@ -24,6 +36,14 @@ jobs:
       - run: npm test
       - name: Safety audit must not be blocked
         run: node packages/cli/index.mjs audit --out "$RUNNER_TEMP/audit"
+      - name: Write the SBOM and pack the tarball
+        id: pack
+        run: |
+          node scripts/sbom.mjs
+          echo "tarball=$(npm pack --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3.0.0
+        with:
+          subject-path: ${{ steps.pack.outputs.tarball }}
       - name: Verify tag matches package version
         if: startsWith(github.ref, 'refs/tags/v')
         run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"

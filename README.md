@@ -1,5 +1,9 @@
 # LocalSutra AI
 
+<p align="center">
+  <img src="brand/svg/logo-horizontal-light.svg" alt="LocalSutra AI" width="420">
+</p>
+
 > **Know your hardware. Choose your model. Keep AI local.**
 
 [![CI](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/ci.yml)
@@ -18,7 +22,7 @@
 
 It needs **no API key, no account and no network** (the only network calls are explicit requests to a service on `127.0.0.1`). It has **zero npm dependencies**. Every result states whether it is *measured*, *estimated*, *reported by the runtime*, *not run* or *unknown*, so you never mistake a guess for a benchmark.
 
-It also ships **25 portable Agent Skills** (`SKILL.md`) for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and OpenCode, and an **independent audit command** that runs 37 adversarial checks against its own safety rules and writes the result as **HTML, Markdown and JSON**.
+It also ships **25 portable Agent Skills** (`SKILL.md`) for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and OpenCode, and an **independent audit command** that runs 44 adversarial checks against its own safety rules and writes the result as **HTML, Markdown and JSON**.
 
 ## Quick start
 
@@ -40,7 +44,7 @@ Install globally if you prefer: `npm install -g localsutra-ai`, then use `locals
 | `benchmark` | Synthetic CPU loop with median, p95, stdev | Explicitly **not AI inference** |
 | `compare --a --b` | Ratio of two benchmark reports, only if workload and platform match | Refuses unlike inputs |
 | `privacy` | Endpoint rule check and a data inventory (what is collected, where, retention) | Does **not** prove an external runtime has no egress |
-| `audit` | 37 adversarial checks, sample outputs, evidence tiers, a not-tested list | Verdict `APPROVED_WITH_EVIDENCE`, `REVIEW_REQUIRED` or `BLOCKED_UNSAFE` |
+| `audit` | 44 adversarial checks, sample outputs, evidence tiers, a not-tested list | Verdict `APPROVED_WITH_EVIDENCE`, `REVIEW_REQUIRED` or `BLOCKED_UNSAFE` |
 | `verify --report FILE` | Checks a report's SHA-256 seal | Detects change, **not** who made it |
 | `install-skills` | Copies the 25 skills into a project for six IDE layouts (`--dry-run` supported) | File placement verified; native activation is **not** claimed |
 | `serve` | Read-only `127.0.0.1` API for one sealed report, bearer-token protected | Not a production service |
@@ -49,24 +53,20 @@ All report commands accept `--out FILE` (writes `.json`, `.md` and `.html`; refu
 
 ## Example: will these models fit?
 
-```text
-$ localsutra fit --catalog fixtures/model-catalog.json --format md
-
-| Model         | Params | Bits | Weights GB | Required GB | Free RAM GB | RAM fit                 | VRAM          |
-|---------------|--------|------|-----------:|------------:|------------:|-------------------------|---------------|
-| EXAMPLE-3B-Q4 | 3B     | 4    | 1.50       | 3.13        | 6.28        | possibly_fits           | not_evaluated |
-| EXAMPLE-7B-Q4 | 7B     | 4    | 3.50       | 6.23        | 6.28        | possibly_fits           | not_evaluated |
-| EXAMPLE-8B-Q8 | 8B     | 8    | 8.00       | 12.80       | 6.28        | likely_insufficient_ram | not_evaluated |
+```bash
+npx localsutra-ai fit --catalog fixtures/model-catalog.json --format md
 ```
 
-The formula is `weights x 1.35 + overhead + KV cache`. The 1.35 headroom and the overhead are **assumptions**, printed in every report. The catalog descriptors are synthetic examples, not endorsed downloads.
+The transcript committed in this repository is [`docs/proof/cli-fit.txt`](docs/proof/cli-fit.txt). `npm run proof` writes it. Do not copy the numbers by hand: free RAM is whatever that run measured.
+
+`fits_comfortably` and `tight` are used only when the catalog supplies `kvBytesPerToken`. A missing KV cache is `unknown`, never a fit. `does_not_fit` means the likely estimate is above usable RAM (free memory minus a 0.5 GB reserve). None of these labels promises that the model will load or run. The catalog descriptors are synthetic examples, not endorsed downloads.
 
 ## Proof, not promises
 
 | Evidence | Where |
 |---|---|
 | Automated test run: counts of passed, failed and skipped tests | [`docs/proof/test-run.tap`](docs/proof/test-run.tap) |
-| 9,500 seeded hostile inputs, 0 unexpected crashes | [`docs/proof/fuzz-results.json`](docs/proof/fuzz-results.json) |
+| Seeded hostile inputs and crash count | [`docs/proof/fuzz-results.json`](docs/proof/fuzz-results.json) |
 | A real audit report (HTML, Markdown, JSON) | [`docs/proof/audit-sample/`](docs/proof/audit-sample/) |
 | Raw CLI transcripts | [`docs/proof/`](docs/proof/) |
 | SHA-256 of every proof file | [`docs/proof/SHA256SUMS.txt`](docs/proof/SHA256SUMS.txt) |
@@ -76,10 +76,10 @@ Reproduce everything yourself: `npm test`, `npm run proof`, `npm run audit`. The
 
 ## Safety model
 
-- **Loopback only.** Endpoints must be `http://127.0.0.1:PORT/` or `http://[::1]:PORT/`: no credentials, path, query, redirects, `localhost`, public hosts or `0.0.0.0`. Blocked endpoints never reach the network layer.
-- **Bounded.** Timeouts, a 256 KB response cap, run/iteration/catalog limits, 1 MB JSON import cap.
-- **Read-only by default.** No installs, downloads, driver changes, open ports or telemetry. `serve` binds `127.0.0.1` only and needs a 24+ character token.
-- **Create-only outputs.** Reports and installed skills never overwrite existing files; installers refuse symlinked paths.
+- **Loopback only.** Endpoints must be `http://127.0.0.1:PORT/` or `http://[::1]:PORT/`: no credentials, path, query, redirects, `localhost`, public hosts or `0.0.0.0`. Default ports are 11434, 8080, 1234, 8000, 5000, 7860 and 8188. Any other port needs `--allow-port`. Blocked endpoints never reach the network layer. Probe errors never copy response bytes into a report.
+- **Bounded.** Timeouts, a 256 KB response cap, run/iteration/catalog limits, a 1 MB default JSON cap (5 MB absolute), and caps on nesting, array length and string length.
+- **Read-only by default.** No installs, downloads, driver changes, open ports or telemetry. `serve` binds `127.0.0.1` only, refuses the placeholder token and a foreign `Host`, and needs a high-entropy token of 24 or more characters. Create one with `serve --init-token`.
+- **Atomic outputs.** Report files are written to temporary names and renamed together. A failure leaves no new file. `--force` replaces the set the same way. `install-skills --update` replaces only untouched skills. `uninstall-skills` removes only files that still match the manifest.
 - **No fabricated results.** No GPU is invented, no token/s without a runtime counter, no "private/secure/air-gapped" claim without external proof.
 
 Details: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md), [`SECURITY.md`](SECURITY.md), [`docs/LEGAL_AND_TRUST.md`](docs/LEGAL_AND_TRUST.md).
@@ -91,6 +91,8 @@ Details: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md), [`SECURITY.md`](SECURIT
 ```bash
 localsutra install-skills --project . --ide claude --dry-run   # preview
 localsutra install-skills --project . --ide claude              # claude | cursor | codex | gemini | copilot | opencode
+localsutra install-skills --project . --ide claude --update     # replace untouched skills, keep edited ones
+localsutra uninstall-skills --project . --ide claude
 ```
 
 Skills are instructions for your coding agent, not running processes. The CLI works without any agent. Native discovery inside each IDE is **not** verified by this project.
@@ -101,7 +103,7 @@ Read it online: **[Docs site](https://shahvatsalofficial.github.io/localsutra-ai
 
 ## FAQ
 
-**Can my computer run a 7B or 13B model?** `localsutra fit` gives an approximate memory answer with its assumptions shown. For a real answer, load the model in Ollama or llama.cpp, then use `infer`.
+**Can my computer run a 7B or 13B model?** `localsutra fit` gives an approximate memory answer with its assumptions shown. Without a KV-cache figure the result is `unknown`. For a real answer, load the model in Ollama or llama.cpp, then use `infer`.
 **Does it send my hardware profile anywhere?** No. There is no telemetry and no network access beyond the loopback requests you ask for.
 **Is this a benchmark leaderboard?** No. It will not rank models across unlike hardware, context lengths or quantizations.
 **Does it download models or install Ollama?** No. It never installs or pulls anything.

@@ -13,7 +13,7 @@ People who want to run AI locally for privacy, cost or learning face four guesse
 - **Hardware profile:** OS, CPU, RAM, free disk, WSL flag and NVIDIA GPU/VRAM when `nvidia-smi` exists. Everything else is reported *unknown*, never guessed.
 - **Model-fit estimate:** a transparent memory formula with printed assumptions. It never promises a model will run.
 - **Runtime probe and opt-in inference timing:** loopback only; prompt and output text are never stored.
-- **Independent audit:** 37 adversarial checks plus samples and a not-tested list, delivered as **HTML, Markdown and JSON**.
+- **Independent audit:** 44 adversarial checks plus samples and a not-tested list, delivered as **HTML, Markdown and JSON**.
 - **25 portable Agent Skills** for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and OpenCode.
 
 ## Why trust it

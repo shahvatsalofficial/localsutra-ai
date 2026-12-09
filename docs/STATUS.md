@@ -1,4 +1,4 @@
-# Status: verified, partial, planned (v0.2.0, 2026-11-16)
+# Status: verified, partial, planned (v0.2.4, 2026-12-10)
 
 Source of truth for verification: `npm test`, `npm run proof`, `npm run audit` and the GitHub Actions matrix. Numbers come from `docs/proof/` (regenerated, not hand-edited).
 
@@ -14,7 +14,7 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit` a
 | Report seal, `verify`, JSON/MD/HTML reports | unit, tamper tests, CLI end-to-end | Integrity, not signature |
 | Skill installer for 6 IDE layouts, `--dry-run` | idempotence, overwrite, symlink/junction tests | File placement only |
 | Read-only report server | auth, method, bind, tamper tests | Not production |
-| `audit` command (37 checks, HTML/MD/JSON) | CLI end-to-end | See `docs/AUDIT_REPORTS.md` |
+| `audit` command (44 checks, HTML/MD/JSON) | CLI end-to-end | See `docs/AUDIT_REPORTS.md` |
 
 ## Not implemented / not verified
 - Live inference against a real Ollama or llama.cpp model (live inference: not run).
@@ -22,7 +22,7 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit` a
 - Native skill discovery and invocation in Claude Code, Cursor, Codex, Gemini CLI, Copilot, OpenCode.
 - External-runtime network egress measurement; air-gap proof.
 - Power, energy, thermal metrics.
-- Model downloads, installers, license scanning, signed provenance, SBOM, signed releases.
+- Model downloads, installers, license scanning. `scripts/sbom.mjs` writes a CycloneDX file with an empty component list because the package has zero runtime dependencies. npm provenance is the Release workflow. This is not an OpenSSF Gold claim.
 - Independent third-party security review; accessibility audit with assistive technology.
 - Dashboard UI, authenticated multi-user service, MCP server.
 

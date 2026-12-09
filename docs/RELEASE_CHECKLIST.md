@@ -34,7 +34,7 @@ git push origin vX.Y.Z
 gh release create vX.Y.Z --title "LocalSutra AI X.Y.Z" --notes-from-tag
 ```
 
-Replace the notes with the changelog section. The tag starts the Release workflow: tests, tag/version match, skip if already on npm, else `npm publish` with provenance through npm trusted publishing (repository `shahvatsalofficial/localsutra-ai`, workflow `release.yml`). No npm token is stored.
+Replace the notes with the changelog section. Push the tag from `main`. The Release workflow refuses `workflow_dispatch` and refuses a tag whose commit is not on `main`. It then runs tests, checks the tag matches `package.json`, writes `sbom.cdx.json`, attests the packed tarball, and publishes with npm trusted publishing when that version is not already on npm (repository `shahvatsalofficial/localsutra-ai`, workflow `release.yml`). No npm token is stored.
 
 ## 5. Verify
 9. The Release run succeeded. npm may take a few minutes after that.

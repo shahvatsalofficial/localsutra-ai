@@ -11,8 +11,9 @@ $ localsutra doctor
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 5578547200,
-    "systemMemoryBytesEstimate": 28188934144,
+    "freeRamBytes": 4003508224,
+    "memorySource": "windows-free-physical",
+    "systemMemoryBytesEstimate": 29763973120,
     "gpu": {
       "status": "unknown",
       "reason": "No supported GPU probe found (only nvidia-smi is implemented)."
@@ -23,7 +24,7 @@ $ localsutra doctor
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 157486088192,
+      "freeBytes": 155564134400,
       "scope": "working directory volume"
     },
     "tools": {
@@ -37,11 +38,14 @@ $ localsutra doctor
     "Node reports host properties, not the capability of a different target device",
     "GPU detection covers NVIDIA via nvidia-smi only; AMD, Intel, Apple and NPUs are reported unknown, not absent",
     "No virtualisation restriction detected",
+    "Available memory prefers MemAvailable, vm_stat or Windows free physical memory, then falls back to os.freemem. Swap is not counted. A 0.5 GB reserve is applied only in fit.",
     "A tool found on PATH is not proof it is installed correctly or can run a model",
     "No model has been executed by this command"
   ],
+  "canonicalVersion": 1,
   "evidence": {
     "algorithm": "sha256",
-    "sha256": "3d93acd3ddf6bdbc885c0219a831aaf8e635097b8d108b14e19b618897c3576a"
+    "canonicalVersion": 1,
+    "sha256": "43780ecc7599eb7a96734584b6c0e335d638db1328d49f18b649480a2a4f3f2e"
   }
 }

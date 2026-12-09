@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4 - 2026-12-10
+- Trust fixes from the 0.2.2 review, shipped together: seal checks accept only 64 hex characters and return false instead of throwing; `canonical()` rejects NaN, Infinity and BigInt; hardware profiles from a file must match schema `localsutra.hardware.v1` and a valid seal unless `--trust-unsealed`; redaction covers Hugging Face, Google, Slack, Stripe, GitLab, JWT, database URLs and Azure account keys on every free-text field; the report server rejects the placeholder token, a foreign Host and repeated failures; report writes are atomic; runtime probes use an allow-list of ports and never copy response bytes into errors; `install-skills --update` and `uninstall-skills` follow a manifest and keep edited files; unknown flags fail with a suggestion; JSON imports reject prototype keys and extreme depth.
+- Fit states are `fits_comfortably`, `tight`, `does_not_fit` and `unknown`. A missing KV cache is `unknown`. VRAM uses free memory from `nvidia-smi` when that field is present. Usable RAM subtracts a 0.5 GB reserve and does not count swap.
+- Documentation facts (audit check count, fit labels, Node 22) are checked by `tests/docs-facts.test.mjs`. The 0.2.0 note below named `documents/LocalSutra-AI/`; the documentation sources live in `documents/md/`.
+- Brand lockup from the project brand kit is on the README and the docs site.
+- Supply chain: gitleaks workflow, CycloneDX SBOM with an empty component list, release refused unless the ref is a tag whose commit is on `main`, Pages rebuilds the site before upload. This release does not claim an OpenSSF Gold badge.
+
 ## 0.2.3 - 2026-12-04
 - Fixed three CodeQL findings: `verify`, `fit`, `compare` and `serve` now open a file once and check and read through that handle (no check-then-read race); documentation anchor slugs no longer use partial tag stripping.
 - New workflows: CodeQL, Security (dependency review, zizmor), Quality (actionlint, coverage floors, evidence regeneration, package contents), OpenSSF Scorecard.

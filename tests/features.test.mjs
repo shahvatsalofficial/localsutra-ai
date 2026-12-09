@@ -57,21 +57,21 @@ test('unreadable disk reports unknown, never zero', () => {
 });
 
 test('nvidia-smi parser: valid multi-GPU output', () => {
-  const g = parseNvidiaSmi('NVIDIA GeForce RTX 4090, 24564, 551.23\nNVIDIA A100-SXM4-40GB, 40960, 550.54.15\n');
+  const g = parseNvidiaSmi('NVIDIA GeForce RTX 4090, 24564, 20000, 551.23\nNVIDIA A100-SXM4-40GB, 40960, 1000, 550.54.15\n');
   assert.equal(g.status, 'detected');
   assert.equal(g.devices.length, 2);
   assert.equal(g.vramBytes, 40960 * 1048576);
 });
 
-for (const bad of [null, '', '   ', 'Failed to initialize NVML', 'a,b,c', 'GPU, 8192', 'GPU, 8192, 1.0, extra', '<img src=x>, 8192, 1.0', 'GPU, -5, 1.0', 'GPU, 8192, $(whoami)'])
+for (const bad of [null, '', '   ', 'Failed to initialize NVML', 'a,b,c', 'GPU, 8192, 1', 'GPU, 8192, 1, extra, more', '<img src=x>, 8192, 7000, 1.0', 'GPU, -5, 1, 1.0', 'GPU, 8192, 1, $(whoami)'])
   test(`nvidia-smi parser rejects: ${JSON.stringify(bad)}`, () => assert.equal(parseNvidiaSmi(bad).status, 'unknown'));
 
 test('VRAM fit is evaluated only when a GPU was really detected', () => {
   const noGpu = profileHost({system: sys, commands: () => false, disk: () => ({freeBytes: 1})});
-  const gpu = profileHost({system: sys, commands: n => n === 'nvidia-smi', exec: () => 'Fixture GPU, 8192, 551.23', disk: () => ({freeBytes: 1})});
-  const m = {id: 'x', parametersB: 7, bitsPerWeight: 4};
+  const gpu = profileHost({system: sys, commands: n => n === 'nvidia-smi', exec: () => 'Fixture GPU, 8192, 8000, 551.23', disk: () => ({freeBytes: 1})});
+  const m = {id: 'x', parametersB: 7, bitsPerWeight: 4, kvBytesPerToken: 1024};
   assert.equal(fitModel(m, noGpu).estimate.vram.status, 'not_evaluated');
-  assert.equal(fitModel(m, gpu).estimate.vram.category, 'possibly_fits_vram');
+  assert.equal(fitModel(m, gpu).estimate.vram.category, 'fits_vram');
   assert.equal(fitModel({...m, parametersB: 70}, gpu).estimate.vram.category, 'exceeds_single_gpu_vram');
 });
 
@@ -101,10 +101,10 @@ test('probe against a real loopback server that redirects, times out and sends j
   await new Promise(ok => server.listen(0, '127.0.0.1', ok));
   const endpoint = `http://127.0.0.1:${server.address().port}/`;
   try {
-    assert.equal((await probeRuntime('ollama', {endpoint})).failureCode, 'redirect_refused');
-    mode.v = 'junk'; assert.equal((await probeRuntime('ollama', {endpoint})).failureCode, 'invalid_payload');
-    mode.v = '503'; const r = await probeRuntime('ollama', {endpoint}); assert.equal(r.status, 'not_ready'); assert.equal(r.failureCode, 'http_error'); assert.equal(r.httpStatus, 503);
-    mode.v = 'hang'; assert.equal((await probeRuntime('ollama', {endpoint, timeoutMs: 150})).failureCode, 'timeout');
+    assert.equal((await probeRuntime('ollama', {endpoint, allowPort: true})).failureCode, 'redirect_refused');
+    mode.v = 'junk'; assert.equal((await probeRuntime('ollama', {endpoint, allowPort: true})).failureCode, 'invalid_payload');
+    mode.v = '503'; const r = await probeRuntime('ollama', {endpoint, allowPort: true}); assert.equal(r.status, 'not_ready'); assert.equal(r.failureCode, 'http_error'); assert.equal(r.httpStatus, 503);
+    mode.v = 'hang'; assert.equal((await probeRuntime('ollama', {endpoint, allowPort: true, timeoutMs: 150})).failureCode, 'timeout');
   } finally { server.closeAllConnections(); await new Promise(ok => server.close(ok)); }
 });
 
@@ -149,7 +149,8 @@ test('IPv6 and obfuscated loopback forms that must be refused', () => {
   for (const u of ['http://[::ffff:127.0.0.1]:1/', 'http://127.0.0.1.nip.io:1/', 'ftp://127.0.0.1/', 'http://[::1]:1/x', 'http://127.0.0.1:1/a/..%2f'])
     assert.throws(() => safeUrl(u), undefined, u);
   // WHATWG URL canonicalises these numeric spellings to 127.0.0.1; the request always uses the canonical href, so they are real loopback.
-  for (const u of ['http://0x7f.0.0.1:1/', 'http://2130706433:1/', 'http://127.1:1/']) assert.equal(safeUrl(u).hostname, '127.0.0.1', u);
+  for (const u of ['http://0x7f.0.0.1:11434/', 'http://2130706433:11434/', 'http://127.1:11434/']) assert.equal(safeUrl(u).hostname, '127.0.0.1', u);
+  assert.throws(() => safeUrl('http://127.0.0.1:22/'), /allow-port/);
 });
 
 test('CLI argument parser: booleans, duplicates, missing values', () => {
@@ -199,8 +200,9 @@ test('audit negative control: a broken safety gate makes the verdict BLOCKED_UNS
 test('CLI: --version, help, unknown command, bad option', () => {
   assert.match(run('--version').stdout, new RegExp(`LocalSutra AI ${VERSION.replaceAll('.', '\\.')}`));
   assert.match(run('help').stdout, /audit/);
-  const bad = run('nope'); assert.equal(bad.status, 1); assert.match(bad.stderr, /Unknown command/);
-  assert.equal(run('doctor', '--bogus').status, 1);
+  const bad = run('nope'); assert.equal(bad.status, 2); assert.match(bad.stderr, /Unknown command/);
+  assert.equal(run('doctor', '--bogus').status, 2);
+  assert.equal(run('benchmark', '--runs=2', '--iterations', '1000').status, 0);
 });
 
 test('CLI: audit writes JSON, MD and HTML, refuses overwrite, honours --force, verify detects tamper', async () => {
@@ -216,7 +218,7 @@ test('CLI: audit writes JSON, MD and HTML, refuses overwrite, honours --force, v
     const j = JSON.parse(await readFile(path.join(out, 'audit-report.json'), 'utf8')); j.verdict = 'APPROVED_WITH_EVIDENCE'; j.assurance.failed = 0;
     j.assurance.passed += 1;
     await writeFile(path.join(d, 'tampered.json'), JSON.stringify(j));
-    assert.equal(run('verify', '--report', path.join(d, 'tampered.json')).status, 1);
+    assert.equal(run('verify', '--report', path.join(d, 'tampered.json')).status, 4);
     const html = await readFile(path.join(out, 'audit-report.html'), 'utf8');
     assert.match(html, /Independent Audit Report/); assert.match(html, /Not tested/);
   } finally { await rm(d, {recursive: true, force: true}); }
@@ -225,11 +227,11 @@ test('CLI: audit writes JSON, MD and HTML, refuses overwrite, honours --force, v
 test('CLI: doctor, fit, probe, benchmark, privacy run offline and respect --format', async () => {
   assert.equal(run('doctor').status, 0);
   const fit = run('fit', '--catalog', 'fixtures/model-catalog.json', '--format', 'md'); assert.equal(fit.status, 0); assert.match(fit.stdout, /Model Fit Catalog/);
-  const probe = run('probe', '--runtime', 'llama', '--endpoint', 'http://127.0.0.1:1/', '--timeout', '300'); assert.equal(probe.status, 0); assert.equal(JSON.parse(probe.stdout).status, 'unavailable');
-  const blocked = run('probe', '--runtime', 'ollama', '--endpoint', 'http://example.com/'); assert.equal(blocked.status, 1);
+  const probe = run('probe', '--runtime', 'llama', '--endpoint', 'http://127.0.0.1:1/', '--allow-port', '--timeout', '300'); assert.equal(probe.status, 0, probe.stderr); assert.equal(JSON.parse(probe.stdout).status, 'unavailable');
+  const blocked = run('probe', '--runtime', 'ollama', '--endpoint', 'http://example.com/'); assert.equal(blocked.status, 3);
   assert.equal(run('benchmark', '--runs', '2', '--iterations', '2000').status, 0);
   assert.equal(JSON.parse(run('privacy', '--endpoint', 'https://x.example/').stdout).endpointAllowed, false);
-  assert.equal(run('fit', '--catalog', 'fixtures/model-catalog.json', '--format', 'pdf').status, 1);
+  assert.equal(run('fit', '--catalog', 'fixtures/model-catalog.json', '--format', 'pdf').status, 2);
 });
 
 test('CLI: install-skills --dry-run works and does not touch disk', async () => {
@@ -267,7 +269,7 @@ test('privacy audit inventory states prompts and responses are not stored', () =
 test('fitCatalog summary adds up', () => {
   const h = profileHost({system: sys, commands: () => false, disk: () => ({freeBytes: 1})});
   const c = fitCatalog([{id: 'a', parametersB: 1, bitsPerWeight: 4}, {id: 'b', parametersB: 400, bitsPerWeight: 16}], h);
-  assert.equal(c.summary.total, 2); assert.equal(c.summary.possiblyFits + c.summary.likelyInsufficient, 2);
+  assert.equal(c.summary.total, 2); assert.equal(c.summary.fitsComfortably + c.summary.tight + c.summary.doesNotFit + c.summary.unknown, 2);
 });
 
 test('version is identical in package.json, version.mjs, plugin manifest, CITATION.cff and CHANGELOG', async () => {

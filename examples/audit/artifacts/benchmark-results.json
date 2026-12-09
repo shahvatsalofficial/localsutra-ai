@@ -12,12 +12,12 @@
   "statistics": {
     "wallMs": {
       "samples": 5,
-      "mean": 0.61894,
-      "median": 0.5088,
-      "p95": 1.0406,
-      "min": 0.3068,
-      "max": 1.0406,
-      "stdev": 0.3311172571763664
+      "mean": 1.67022,
+      "median": 0.3374,
+      "p95": 7.0216,
+      "min": 0.3079,
+      "max": 7.0216,
+      "stdev": 2.9916041552986252
     },
     "cpuUserMs": {
       "samples": 5,
@@ -30,48 +30,48 @@
     },
     "rssBytes": {
       "samples": 5,
-      "mean": 70051430.4,
-      "median": 70074368,
-      "p95": 70074368,
-      "min": 69959680,
-      "max": 70074368,
-      "stdev": 51290.03284069918
+      "mean": 67944448,
+      "median": 67944448,
+      "p95": 67944448,
+      "min": 67944448,
+      "max": 67944448,
+      "stdev": 0
     }
   },
   "samples": [
     {
-      "wallMs": 1.0406,
+      "wallMs": 7.0216,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 69959680,
+      "processRssBytes": 67944448,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.8942,
+      "wallMs": 0.3684,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 70074368,
+      "processRssBytes": 67944448,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.5088,
+      "wallMs": 0.3079,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 70074368,
+      "processRssBytes": 67944448,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3443,
+      "wallMs": 0.3158,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 70074368,
+      "processRssBytes": 67944448,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3068,
+      "wallMs": 0.3374,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 70074368,
+      "processRssBytes": 67944448,
       "checksum": 35980960
     }
   ],
@@ -82,8 +82,10 @@
     "No power, energy or model quality measured",
     "Small sample counts give wide uncertainty; see stdev"
   ],
+  "canonicalVersion": 1,
   "evidence": {
     "algorithm": "sha256",
-    "sha256": "f6034eba0a36a4a24bccc028f2f5ade2a81609c4417eabeba938953cffe0f801"
+    "canonicalVersion": 1,
+    "sha256": "07d19aed051b58f5a34f991cd843cae2fa4bb97a3fa8c57b3a6ca3c6ab32f61d"
   }
 }

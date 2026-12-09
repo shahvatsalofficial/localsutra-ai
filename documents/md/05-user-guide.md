@@ -34,7 +34,7 @@ Create a catalog (see `fixtures/model-catalog.json`):
 ```bash
 localsutra fit --catalog catalog.json --format md
 ```
-Read `possibly_fits` as "memory looks plausible", never as "it will run". Provide `kvBytesPerToken` for a closer estimate. Check the runtime's own documentation too.
+Read `fits_comfortably` and `tight` as "memory looks plausible", never as "it will run". A missing `kvBytesPerToken` is `unknown`. Check the runtime's own documentation too.
 
 ## 3. Check a local runtime
 
@@ -71,7 +71,7 @@ Open `my-audit/audit-report.html`. Verdict meanings: `APPROVED_WITH_EVIDENCE`, `
 ```bash
 localsutra verify --report my-audit/audit-report.json
 ```
-Exit code 1 means the content changed after sealing.
+Exit code 4 means the content changed after sealing. Exit code 0 means the seal matches.
 
 ## 8. Use the skills with your coding agent
 ```bash

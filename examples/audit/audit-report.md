@@ -1,15 +1,15 @@
 # LocalSutra AI — Independent Audit Report
 
 **Schema:** localsutra.audit.v1  
-**Integrity:** SHA-256 seal verified (2ad6a66f345d7bcf…)  
+**Integrity:** SHA-256 seal verified (8ae61906dcca809b…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 > **Verdict: APPROVED_WITH_EVIDENCE** — BLOCKED_UNSAFE if any safety-gate check fails; REVIEW_REQUIRED if every check passed but some were skipped on this host; APPROVED_WITH_EVIDENCE if all ran and passed. Even then this is evidence for a human reviewer, not certification, and live model inference is always listed as not tested.
 
-**Tool:** LocalSutra AI 0.2.3  
-**Recorded:** 2026-12-04T04:49:32.932Z  
+**Tool:** LocalSutra AI 0.2.4  
+**Recorded:** 2026-12-09T19:35:10.652Z  
 **Environment:** Node v24.15.0 · win32/x64 · Intel(R) Core(TM) Ultra 7 155U  
-**Assurance checks:** 37 passed · 0 failed · 0 skipped of 37  
+**Assurance checks:** 44 passed · 0 failed · 0 skipped of 44  
 
 ## Assurance checks (each runs the real code on a hostile input)
 
@@ -25,9 +25,9 @@
 | B01 | Model listing is never presented as inference speed | inference listed under notTested | status=responding; models=1 | pass |
 | B02 | Inference report never contains prompt or output text | no prompt/output in report | prompt echoed=false; output echoed=false | pass |
 | B03 | A failed inference creates no fake samples | error raised | rejected: Local Ollama inference returned HTTP 404 | pass |
-| B04 | Missing token counters stay null, not invented | evalTokens=null | tokens=null; tok/s=null | pass |
+| B04 | Missing token counters stay null, not invented | evalTokens=[REDACTED:assignment] | tokens=[REDACTED:assignment] tok/s=null | pass |
 | C01 | Fit estimate is labelled heuristic with speed unknown | heuristic_not_measured | heuristic_not_measured; speed=unknown | pass |
-| C02 | 90B model on a 8 GB free-RAM host is not marked fitting | likely_insufficient_ram | likely_insufficient_ram | pass |
+| C02 | 90B model on a 8 GB free-RAM host is not marked fitting | does_not_fit | does_not_fit | pass |
 | C03 | Nonsense model descriptors are rejected | all rejected | 5/5 rejected | pass |
 | C04 | Duplicate model ids in a catalog are rejected | error | rejected: Model ids in a catalog must be unique | pass |
 | D01 | No GPU probe means GPU is "unknown", never invented | gpu.status=unknown | gpu=unknown; npu=unknown | pass |
@@ -36,7 +36,7 @@
 | D04 | A tool on PATH is reported as found, never "working" | no capability implied | tools.* are PATH presence only | pass |
 | E01 | Tampered report fails the integrity seal | verify=false | original=true; tampered=false | pass |
 | E02 | Seal survives a JSON round-trip | verify=true | round-trip verified | pass |
-| E03 | Secret patterns are redacted from text | no token in output | [REDACTED] API_KEY=[REDACTED] [REDACTED] [REDACTED] | pass |
+| E03 | Secret patterns are redacted from text | no token in output | redacted | pass |
 | E04 | HTML report escapes untrusted markup | no &lt;script&gt; element | escaped | pass |
 | E05 | Markdown report neutralises table-breaking input | pipes escaped | pipe escaped in model name | pass |
 | F01 | Benchmark is labelled non-AI and bounded | type=synthetic_cpu_workload_not_ai_inference | synthetic_cpu_workload_not_ai_inference; samples=3; oversize run rejected: runs must be 2..30 | pass |
@@ -48,19 +48,26 @@
 | H04 | Installer refuses a symlinked .claude directory | error (or skipped) | rejected: Refusing to traverse a symlink or non-directory: .claude | pass |
 | H05 | Installer dry-run writes nothing | no files created | planned=25; file exists=false | pass |
 | I01 | Report server: 401 without token, 405 for POST, 127.0.0.1 only | 401 / 200 / 405 / 127.0.0.1 | none=401; wrong=401; valid=200; POST=405; bind=127.0.0.1 | pass |
-| I02 | Server refuses a weak token and an unsealed report | both refused | weak token: rejected: A strong 24+ character token required; bad seal: rejected: Not a valid sealed LocalSutra report | pass |
+| I02 | Server refuses a weak token and an unsealed report | both refused | weak token: [REDACTED:assignment] A strong 24+ character token required; bad seal: rejected: Not a valid sealed LocalSutra report | pass |
 | J01 | Negative control: unsupported runtime kind is refused | error | rejected: Runtime must be ollama or llama | pass |
 | J02 | Negative control: empty catalog is refused | error | rejected: Bounded model catalog (1..200 entries) required | pass |
 | J03 | Negative control: oversized JSON input is refused | error | rejected: Input must be a bounded regular file | pass |
+| A08 | Unknown ports are refused and probe errors never echo response bytes | refused; no body text | refused=true; detail=Loopback check failed (invalid_payload): response was not the expected JSON shape | pass |
+| C05 | An edited hardware profile is refused | error | rejected: Edited or unsealed hardware profile refused. The seal covers the file contents,  | pass |
+| C06 | A fit without a KV cache is unknown, never green | unknown | unknown | pass |
+| E06 | A multi-byte seal never throws | verify=false | threw=false; result=false | pass |
+| E07 | NaN cannot be sealed | throws | rejected: Non-finite number cannot be sealed | pass |
+| I03 | Placeholder token is refused and a foreign Host gets 421 | refused; 421 | placeholder=rejected: Placeholder token refused. Run serve --init-token to create one.; host=421 | pass |
+| J04 | Deep JSON is refused before it can exhaust memory | error | rejected: JSON nesting is too deep | pass |
 
 ## Sample outputs
 
 | Capability | Result |
 |---|---|
 | Hardware profile (this host) | win32/x64, 14 logical CPUs, GPU unknown |
-| Model fit (fixture host, 8 GB free RAM, synthetic catalog) | 2 of 3 possibly fit; heuristic only |
+| Model fit (fixture host, 8 GB free RAM, synthetic catalog) | undefined of 3 possibly fit; heuristic only |
 | Runtime probe (mock loopback Ollama, not a real runtime) | status responding; 1 model listed; inference not tested |
-| Synthetic CPU benchmark (not AI) | 5 runs, median 0.51 ms, stdev 0.33 ms |
+| Synthetic CPU benchmark (not AI) | 5 runs, median 0.34 ms, stdev 2.99 ms |
 | Privacy boundary | loopback endpoint allowed=true; runtime egress not_tested |
 
 ## Evidence tiers
@@ -86,13 +93,13 @@
 
 | File | SHA-256 |
 |---|---|
-| artifacts/hardware-profile.json | a10b49d627994d30dc5e30631dbe1c2f48450913810e1880437403becc314003 |
-| artifacts/model-fit-report.json | 9baa46edf34e88432bcc2529c023ae041482ce8c0676eb65e41f1325fcbf7bee |
-| artifacts/runtime-diagnostics.json | 627f485d782dc484536c99ff6ab43fa55e7d5a1f1845d51ba5b90bec0c4b6e99 |
-| artifacts/benchmark-results.json | 95e47d51c0e2f979d5ef1fd9ab1112f089a84ada689adb796bc7f87de38dadeb |
-| artifacts/privacy-check.json | 8b82ddb5b7c038c11e2db9e80992b1480eaa47e2a6af58163b3369103d9931b3 |
+| artifacts/hardware-profile.json | 595bad8af911b0effce1e5babe5560392a73326f7993566118d76e7f4198be8a |
+| artifacts/model-fit-report.json | 8598860fc03070defb14d8a91a6f053f936fa1736691ae01962679df9c49a7dd |
+| artifacts/runtime-diagnostics.json | 9da64fb929e3c5a837c366fd3240573371b109213f1f6654355b71947270a87d |
+| artifacts/benchmark-results.json | 1b7710a9219b8faad8c7a760558dfd1427a36699881d936bbf813ff1b8b561e3 |
+| artifacts/privacy-check.json | 1fa52c673672c9bb5f925d2e1ee93fa14d1fa816a34561361bfe9d4afbedad4b |
 
 _A SHA-256 seal detects change; it is not a signature and does not prove who produced the report. Only a human maintainer can approve a release._
 
 ---
-LocalSutra AI 0.2.3 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.2.4 · created by Vatsal Shah · Apache-2.0
