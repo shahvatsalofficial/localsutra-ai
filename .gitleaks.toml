@@ -3,14 +3,14 @@ title = "LocalSutra"
 [extend]
 useDefault = true
 
-[[allowlists]]
+# Global allowlist. [[allowlists]] is per-rule and is ignored at the top level.
+[allowlist]
 description = "Fake tokens live in tests, proof, examples, the audit samples, and generated pages on purpose"
-condition = "OR"
 paths = [
-  '''packages/core/audit\.mjs''',
   '''(^|/)tests/''',
   '''(^|/)docs/proof/''',
   '''(^|/)examples/''',
   '''(^|/)documents/html/''',
   '''(^|/)brand/''',
+  '''packages/core/audit\.mjs''',
 ]
