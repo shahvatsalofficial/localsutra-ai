@@ -100,4 +100,4 @@ Files: \`test-run.tap\`, \`environment.json\`, \`fuzz-results.json\`, \`cli-*.tx
 **Limits:** one machine, one run. It shows the software behaves as documented on that host. It does not show results on other operating systems (see the GitHub Actions matrix), live inference on a real Ollama or llama.cpp model (not run), GPU detection on non-NVIDIA hardware, native IDE skill activation, or real-world adoption.
 `);
 console.log(JSON.stringify(env, null, 2), JSON.stringify(fuzz));
-process.exit(tap.status ?? 1);
+process.exit(tapRun.status ?? 1);
