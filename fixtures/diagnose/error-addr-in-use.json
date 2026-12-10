@@ -1,0 +1,12 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "Only the runtime error text is known: address already in use.",
+  "expectedTopCause": "port-conflict",
+  "facts": {
+    "os": "linux",
+    "errors": [
+      "listen tcp 127.0.0.1:11434: bind: address already in use"
+    ]
+  }
+}

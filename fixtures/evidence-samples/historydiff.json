@@ -1,0 +1,29 @@
+{
+  "schema": "localsutra.historydiff.v1",
+  "schemaA": "localsutra.hardware.v1",
+  "schemaB": "localsutra.hardware.v1",
+  "sameSchema": true,
+  "sealA": "b89c695d5e8c65cbbb4f7bd8eed2608375b24cd080269f87a0c3a9c9ffe19104",
+  "sealB": "b89c695d5e8c65cbbb4f7bd8eed2608375b24cd080269f87a0c3a9c9ffe19104",
+  "changeCount": 0,
+  "changes": [],
+  "truncated": false,
+  "regressions": [],
+  "excluded": "Excluded from every diff because they change on each run: keys named evidence, recordedAt, generatedAt, createdAt, updatedAt, capturedAt, startedAt, finishedAt, timestamp, at and any key ending in \"At\" or \"Timestamp\" (for example recordedAt).",
+  "arrays": "Arrays are compared by index, first 500 items, depth 12.",
+  "rules": {
+    "speedDropPercent": 15,
+    "freeMemoryDropPercent": 20
+  },
+  "limitations": [
+    "A diff lists what changed between two sealed reports. It does not say why.",
+    "Regression rules are simple thresholds. A finding is a warning to look, not proof of a fault.",
+    "Volatile timestamp-like fields are excluded."
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "3c9eb2f5c40533e946270cdfe2c83fe4b0003aca8ba66126a4749c0ce440377f"
+  }
+}

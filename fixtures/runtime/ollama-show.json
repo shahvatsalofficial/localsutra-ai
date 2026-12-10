@@ -1,0 +1,13 @@
+{
+    "notice":  "Format sample written from the runtime public API documentation. Not recorded from a machine.",
+    "details":  {
+                    "format":  "gguf",
+                    "family":  "llama",
+                    "parameter_size":  "3.2B",
+                    "quantization_level":  "Q4_K_M"
+                },
+    "model_info":  {
+                       "general.architecture":  "llama",
+                       "llama.context_length":  131072
+                   }
+}

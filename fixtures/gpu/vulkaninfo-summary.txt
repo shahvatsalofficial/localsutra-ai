@@ -1,0 +1,28 @@
+==========
+VULKANINFO
+==========
+
+Devices:
+========
+GPU0:
+	apiVersion         = 1.3.246
+	driverVersion      = 22.3.6
+	vendorID           = 0x1002
+	deviceID           = 0x73bf
+	deviceType         = PHYSICAL_DEVICE_TYPE_DISCRETE_GPU
+	deviceName         = AMD Radeon RX 6800 XT (RADV NAVI21)
+	driverID           = DRIVER_ID_MESA_RADV
+	driverName         = radv
+	driverInfo         = Mesa 22.3.6
+	conformanceVersion = 1.3.0.0
+GPU1:
+	apiVersion         = 1.3.246
+	driverVersion      = 0.0.1
+	vendorID           = 0x10005
+	deviceID           = 0x0000
+	deviceType         = PHYSICAL_DEVICE_TYPE_CPU
+	deviceName         = llvmpipe (LLVM 15.0.7, 256 bits)
+	driverID           = DRIVER_ID_MESA_LLVMPIPE
+	driverName         = llvmpipe
+	driverInfo         = Mesa 22.3.6 (LLVM 15.0.7)
+	conformanceVersion = 1.3.1.1

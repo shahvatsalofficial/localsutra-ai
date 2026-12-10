@@ -22,7 +22,7 @@
 
 It needs **no API key, no account and no network** (the only network calls are explicit requests to a service on `127.0.0.1`). It has **zero npm dependencies**. Every result states whether it is *measured*, *estimated*, *reported by the runtime*, *not run* or *unknown*, so you never mistake a guess for a benchmark.
 
-It also ships **25 portable Agent Skills** (`SKILL.md`) for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and OpenCode, and an **independent audit command** that runs 44 adversarial checks against its own safety rules and writes the result as **HTML, Markdown and JSON**.
+It also ships **20 portable Agent Skills** (`SKILL.md`) for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and OpenCode (with a 100-question routing eval at 92% accuracy), an **offline What-If calculator** on GitHub Pages, and an **independent audit command** that runs 44 adversarial checks against its own safety rules and writes the result as **HTML, Markdown and JSON**.
 
 ## Quick start
 
@@ -37,8 +37,19 @@ Install globally if you prefer: `npm install -g localsutra-ai`, then use `locals
 
 | Command | What you get | Honest label |
 |---|---|---|
-| `doctor` | OS, architecture, WSL flag, CPU, RAM total/free, free disk, NVIDIA GPU name/VRAM/driver (via `nvidia-smi`), tools on PATH | Measured. AMD/Intel/Apple GPUs and NPUs are reported **unknown**, not absent |
-| `fit --catalog FILE` | Per-model memory estimate: weights, KV cache, overhead, RAM fit, single-GPU VRAM fit | **Heuristic**, never a promise. Speed and quality are `unknown` |
+| `doctor` | OS, architecture, WSL flag, CPU, RAM total/free, free disk, multi-vendor GPU/NPU parsers (NVIDIA, AMD, Intel, Apple, Vulkan, Windows), tools on PATH | Measured on host. Non-NVIDIA parsers are verified on format fixtures; real-hardware checks pending |
+| `fit --catalog FILE` / `--model FILE` / `--what-if` | Heuristic catalog fit, exact GGUF/safetensors header fit, or hardware/quant what-if comparison | **Heuristic** (catalog) or **measured-from-file** (headers), never a promise |
+| `speed` | Tokens/s range (low/likely/high) from memory bandwidth and model size | **Estimated** with stated formula and assumptions |
+| `measure` | Opt-in cold vs warm timing, TTFT, prompt/decode tok/s on loopback Ollama/llama.cpp | Prompt and output text are **never stored** (hash only) |
+| `diagnose` | Root-cause triage for local-AI failures (OOM, driver, port, context) | Rule-based triage with 16 cause guides in `docs/diagnose/` |
+| `recommend` / `whatsnew` | Offline model recommendations from a sealed, SHA-256-listed catalog | Catalog specs need upstream model-card review; not cryptographically signed |
+| `cost` | Electricity cost, kWh, CO2e and cloud break-even | **Estimated** from wattage and throughput inputs |
+| `fleet` / `check --policy` | Team hardware inventory fit and declarative policy checks | Evaluates sealed profiles and policies offline |
+| `scan` | Repo scan for unsafe endpoints/configs (SARIF 2.1.0, JUnit XML, GitHub Action, pre-commit) | Static analysis only |
+| `history` | Local report store, diff and regression rules | Name-based regression rules |
+| `sanity` | Opt-in loopback Ollama smoke checks (empty/garbled/loop detection) | Tested on mock servers; no prompt/output stored |
+| `whatif` | RAM/VRAM/GPU/quant/context upgrade comparison + [online offline calculator](https://shahvatsalofficial.github.io/localsutra-ai/whatif.html) | **Estimated** from GPU spec table |
+| `why --report FILE` | Explains where any number in a report came from (label, method, formula, inputs) | Enforced by contract test across 15 report schemas |
 | `probe --runtime ollama\|llama` | Is a loopback Ollama/llama.cpp server up, which models are listed, stable failure codes | Service health only. Inference is *not tested* |
 | `infer --model NAME` | Opt-in timing of a real, already-installed Ollama model (cold vs warm runs, runtime-reported tokens/s) | Prompt and output text are **never stored** (hash only) |
 | `benchmark` | Synthetic CPU loop with median, p95, stdev | Explicitly **not AI inference** |
@@ -46,7 +57,7 @@ Install globally if you prefer: `npm install -g localsutra-ai`, then use `locals
 | `privacy` | Endpoint rule check and a data inventory (what is collected, where, retention) | Does **not** prove an external runtime has no egress |
 | `audit` | 44 adversarial checks, sample outputs, evidence tiers, a not-tested list | Verdict `APPROVED_WITH_EVIDENCE`, `REVIEW_REQUIRED` or `BLOCKED_UNSAFE` |
 | `verify --report FILE` | Checks a report's SHA-256 seal | Detects change, **not** who made it |
-| `install-skills` | Copies the 25 skills into a project for six IDE layouts (`--dry-run` supported) | File placement verified; native activation is **not** claimed |
+| `install-skills` | Copies the 20 skills into a project for six IDE layouts (`--dry-run` supported) | File placement verified; native activation is **not** claimed |
 | `serve` | Read-only `127.0.0.1` API for one sealed report, bearer-token protected | Not a production service |
 
 All report commands accept `--out FILE` (writes `.json`, `.md` and `.html`; refuses to overwrite unless `--force`) or `--format json|md|html` for printing.
@@ -86,7 +97,7 @@ Details: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md), [`SECURITY.md`](SECURIT
 
 ## Agent Skills
 
-`skills/` holds 25 portable skills (a Prime orchestrator, 19 specialists and 5 capability skills such as `localsutra-model-fit`). Copy them into a project:
+`skills/` holds 20 portable skills (a Prime orchestrator and 19 specialists/capabilities such as `localsutra-model-fit`), backed by a 100-question routing eval (`docs/skills-routing.md`, 92% pass). Copy them into a project:
 
 ```bash
 localsutra install-skills --project . --ide claude --dry-run   # preview

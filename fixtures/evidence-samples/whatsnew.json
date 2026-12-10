@@ -1,0 +1,36 @@
+{
+  "schema": "localsutra.whatsnew.v1",
+  "inputs": {
+    "newBundle": {
+      "bundleVersion": "2026.12.1",
+      "generatedAt": "2026-12-10T00:00:00Z",
+      "sha256": "baff81329ae4198ab48e21876e49f99b25056c9498fa76c43e41a4abd8dd893b",
+      "trust": "sealed"
+    },
+    "oldBundle": {
+      "bundleVersion": "2026.12.1",
+      "generatedAt": "2026-12-10T00:00:00Z",
+      "sha256": "baff81329ae4198ab48e21876e49f99b25056c9498fa76c43e41a4abd8dd893b",
+      "trust": "sealed"
+    }
+  },
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0
+  },
+  "added": [],
+  "removed": [],
+  "changed": [],
+  "limitations": [
+    "Compares catalog rows by id only. A renamed model appears as one removal and one addition",
+    "Row changes reflect the maintainer updating a dated snapshot, not a vendor announcement",
+    "Sealed means SHA-256 sealed, not cryptographically signed"
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "bcbb76bb7cbac21c403dd2c44db3d35f7148f9127873e0d93cd156e0b889bf3c"
+  }
+}

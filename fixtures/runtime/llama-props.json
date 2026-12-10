@@ -1,0 +1,9 @@
+{
+    "notice":  "Format sample written from the runtime public API documentation. Not recorded from a machine.",
+    "build_info":  "b4000-sample",
+    "total_slots":  1,
+    "model_path":  "models/sample.gguf",
+    "default_generation_settings":  {
+                                        "n_ctx":  8192
+                                    }
+}

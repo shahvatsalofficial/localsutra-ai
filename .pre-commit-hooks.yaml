@@ -1,0 +1,7 @@
+- id: localsutra-scan
+  name: LocalSutra AI scan
+  description: Offline scan for exposed local AI servers, committed secrets, unsafe Modelfiles, pickle loads and over-permissive agent configs.
+  entry: localsutra scan --fail-on error
+  language: node
+  pass_filenames: false
+  always_run: true

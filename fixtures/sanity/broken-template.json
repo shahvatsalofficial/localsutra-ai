@@ -1,0 +1,8 @@
+{
+  "schema": "localsutra.sanitytemplate.v1",
+  "notice": "Planted broken chat template, a format sample written from vendor documentation of the ChatML layout. It was NOT recorded from a real model file. It has no assistant generation prompt, more end markers than start markers, an unbalanced template tag, and an invalid end-of-sequence id, so the sanity check must flag it.",
+  "format": "gguf",
+  "architecture": "planted-broken",
+  "chatTemplate": "{% for m in messages %}<|im_start|>{{ m.role }}\n{{ m.content }}<|im_end|>\n<|im_end|>\n<|im_end|>\n{% endfor",
+  "tokenizer": {"model": "gpt2", "tokens": 32000, "bos": null, "eos": 999999}
+}

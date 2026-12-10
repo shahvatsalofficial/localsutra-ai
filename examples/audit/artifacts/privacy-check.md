@@ -33,5 +33,13 @@
 - This audit does not establish compliance or end-to-end encryption
 - Hardware profile, model list and file names can be sensitive: review reports before sharing
 
+## Where the numbers come from
+
+| Field | Source | Method | Meaning |
+|---|---|---|---|
+| **.canonicalVersion | structural | structural.bookkeeping.v1 | version number of the canonical JSON form used for the SHA-256 seal |
+
+_measured = read on this machine; runtime-reported = given by the runtime; estimated = computed with a stated formula and assumptions; user-supplied = you or the catalog gave it; structural = bookkeeping, not a measurement. Run localsutra why for any field._
+
 ---
-LocalSutra AI 0.2.4 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.3.0 · created by Vatsal Shah · Apache-2.0

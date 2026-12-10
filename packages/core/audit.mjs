@@ -136,9 +136,9 @@ async function assurance(tmp) {
     const kept = await readFile(path.join(dest, '.claude', 'skills', 'localsutra-prime', 'SKILL.md'), 'utf8');
     return {ok: kept === 'CUSTOM' && a.skipped === 1 && b.written === 0 && b.skipped === a.planned, observed: `first written=${a.written}/skipped=${a.skipped}; second written=${b.written}; custom kept=${kept === 'CUSTOM'}`};
   });
-  await add('H02', 'Installer writes the documented path for all six IDEs', '6 layouts, 25 skills each', async () => {
+  await add('H02', 'Installer writes the documented path for all six IDEs', '6 layouts, 20 skills each', async () => {
     const seen = [];
-    for (const ide of Object.keys(IDE_DIRS)) { const d = await mkdtemp(path.join(tmp, 'ide-')); const r = await installSkills(d, ide); seen.push(`${ide}:${r.written}`); if (r.written !== 25 || r.target !== IDE_DIRS[ide]) return {ok: false, observed: seen.join(' ')}; }
+    for (const ide of Object.keys(IDE_DIRS)) { const d = await mkdtemp(path.join(tmp, 'ide-')); const r = await installSkills(d, ide); seen.push(`${ide}:${r.written}`); if (r.written !== 20 || r.target !== IDE_DIRS[ide]) return {ok: false, observed: seen.join(' ')}; }
     return {ok: true, observed: seen.join(' ')};
   });
   await add('H03', 'Installer refuses a symlinked project root', 'error (or skipped when the OS forbids symlinks)', async () => {
@@ -154,7 +154,7 @@ async function assurance(tmp) {
   await add('H05', 'Installer dry-run writes nothing', 'no files created', async () => {
     const d = await mkdtemp(path.join(tmp, 'dry-')); const r = await installSkills(d, 'cursor', {dryRun: true});
     let exists = true; try { await readFile(path.join(d, '.cursor', 'skills', 'localsutra-prime', 'SKILL.md')); } catch { exists = false; }
-    return {ok: r.dryRun && r.planned === 25 && !exists, observed: `planned=${r.planned}; file exists=${exists}`};
+    return {ok: r.dryRun && r.planned === 20 && !exists, observed: `planned=${r.planned}; file exists=${exists}`};
   });
   await add('I01', 'Report server: 401 without token, 405 for POST, 127.0.0.1 only', '401 / 200 / 405 / 127.0.0.1', async () => {
     const f = path.join(tmp, 'srv.json'); await writeFile(f, JSON.stringify(hw));

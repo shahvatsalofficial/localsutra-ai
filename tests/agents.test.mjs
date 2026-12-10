@@ -40,3 +40,15 @@ test('release:prep refuses bad, old or unlogged versions and changes nothing', (
   }
   assert.equal(read('package.json') + read('CONTEXT.md') + read('CITATION.cff'), before);
 });
+
+const SKILL_NAMES = ['benchmark-lab', 'compatibility-bridge', 'evidence-ledger', 'fleet-policy', 'hardware-atlas', 'history-trends', 'ide-bridge', 'inference-witness', 'install-steward', 'memory-guardian', 'model-fit', 'model-provenance', 'model-sanity', 'offline-proof', 'prime', 'quantization-lens', 'release-auditor', 'runtime-doctor', 'security-scan', 'setup-mentor'].map(n => 'localsutra-' + n);
+
+test('skills/ holds exactly the 20 named skills, each mirrored by an agent role file and a manifest role', () => {
+  const dirs = fs.readdirSync(path.join(ROOT, 'skills'), {withFileTypes: true}).filter(d => d.isDirectory()).map(d => d.name).sort();
+  assert.deepEqual(dirs, SKILL_NAMES);
+  const manifest = JSON.parse(read('agents/manifest.json'));
+  assert.deepEqual(manifest.roles.map(r => r.id).sort(), SKILL_NAMES);
+  assert.equal(manifest.chief, 'localsutra-prime');
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, '.claude/agents')).map(f => f.replace(/\.md$/, '')).sort(), SKILL_NAMES);
+  for (const n of SKILL_NAMES) assert.match(read('.claude/agents/' + n + '.md'), new RegExp('skills/' + n + '/SKILL\\.md'));
+});

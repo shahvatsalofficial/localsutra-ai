@@ -1,0 +1,298 @@
+{
+  "schema": "localsutra.recommend.v1",
+  "inputs": {
+    "task": "chat",
+    "budgetGB": null,
+    "contextTokens": {
+      "value": 4096,
+      "label": "default"
+    },
+    "limit": 5,
+    "profileSource": "sealed file hardware.json",
+    "profileSha256": "b89c695d5e8c65cbbb4f7bd8eed2608375b24cd080269f87a0c3a9c9ffe19104",
+    "hardwareTrust": "sealed",
+    "catalog": {
+      "bundleVersion": "2026.12.1",
+      "generatedAt": "2026-12-10T00:00:00Z",
+      "sha256": "baff81329ae4198ab48e21876e49f99b25056c9498fa76c43e41a4abd8dd893b",
+      "trust": "sealed"
+    }
+  },
+  "counts": {
+    "catalogRows": 38,
+    "taskMatches": 37,
+    "comfortable": 2,
+    "tight": 0,
+    "doesNotFit": 32,
+    "unknown": 3,
+    "overBudget": 0,
+    "contextTooLarge": 0
+  },
+  "recommendations": [
+    {
+      "rank": 1,
+      "id": "llama-3.2-3b-instruct-q4_k_m",
+      "family": "Llama 3.2",
+      "parametersB": 3.21,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokensRequested": 4096,
+      "contextTokensModel": 131072,
+      "license": {
+        "spdx": null,
+        "name": "Llama 3.2 Community License",
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "warnings": [
+        {
+          "id": "gated",
+          "text": "Gated on the source host: you must accept the terms or request access there before downloading. Check the original licence."
+        },
+        {
+          "id": "commercial-conditional",
+          "text": "Commercial use comes with conditions (for example user-count thresholds or use restrictions). Check the original licence."
+        },
+        {
+          "id": "llama-community",
+          "text": "Llama community licences set thresholds (for example a monthly-active-user limit above which you need a separate licence from Meta), require attribution and carry an acceptable-use policy. Check the original licence."
+        }
+      ],
+      "source": {
+        "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "fit": {
+        "category": "fits_comfortably",
+        "label": "estimated",
+        "weightsGB": 1.95,
+        "kvCacheGB": 0.47,
+        "bestGB": 3.71,
+        "likelyGB": 4.1,
+        "worstGB": 4.39,
+        "usableRamGB": 4.92,
+        "vram": "not_evaluated",
+        "fitSha256": "3743df14e89e52103efcaa0ede0428d60e6db4ba10dacfbb4ed8ef56eadd1790"
+      },
+      "why": "3.21B parameters at Q4_K_M (about 4.85 bits per weight) need roughly 4.1 GB (estimated; worst case 4.4 GB) at 4096 tokens of context, against 4.9 GB usable memory. A higher-precision quantisation of this model would use more memory for a small quality gain; a larger model or longer context would use more memory still. Licence Llama 3.2 Community License: commercial use has conditions; check the original licence. Size ranks first here as a rough proxy for capability, which is not a benchmark and not a promise of answer quality."
+    },
+    {
+      "rank": 2,
+      "id": "qwen2.5-3b-instruct-q4_k_m",
+      "family": "Qwen2.5",
+      "parametersB": 3.09,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokensRequested": 4096,
+      "contextTokensModel": 32768,
+      "license": {
+        "spdx": null,
+        "name": "Qwen Research License",
+        "commercialUse": false,
+        "gated": false
+      },
+      "warnings": [
+        {
+          "id": "non-commercial",
+          "text": "Not licensed for commercial use. Check the original licence."
+        }
+      ],
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "fit": {
+        "category": "fits_comfortably",
+        "label": "estimated",
+        "weightsGB": 1.87,
+        "kvCacheGB": 0.15,
+        "bestGB": 3.31,
+        "likelyGB": 3.68,
+        "worstGB": 3.96,
+        "usableRamGB": 4.92,
+        "vram": "not_evaluated",
+        "fitSha256": "661228f898cc1bf290065095321330cb7d1130d746d4ff3b78daeb5eca37f480"
+      },
+      "why": "3.09B parameters at Q4_K_M (about 4.85 bits per weight) need roughly 3.7 GB (estimated; worst case 4.0 GB) at 4096 tokens of context, against 4.9 GB usable memory. A higher-precision quantisation of this model would use more memory for a small quality gain; a larger model or longer context would use more memory still. Licence Qwen Research License: commercial use is NOT allowed; check the original licence. Size ranks first here as a rough proxy for capability, which is not a benchmark and not a promise of answer quality."
+    }
+  ],
+  "tight": [],
+  "notEvaluated": [
+    {
+      "id": "gemma-3-4b-it-q4_k_m",
+      "reason": "KV cache geometry (layers, KV heads, head dimension) is not confirmed in the catalog, so the fit stays unknown and the row cannot be recommended",
+      "fitCategory": "unknown",
+      "source": {
+        "url": "https://huggingface.co/google/gemma-3-4b-it",
+        "retrieved": "2026-12-10"
+      }
+    },
+    {
+      "id": "gemma-3-12b-it-q4_k_m",
+      "reason": "KV cache geometry (layers, KV heads, head dimension) is not confirmed in the catalog, so the fit stays unknown and the row cannot be recommended",
+      "fitCategory": "unknown",
+      "source": {
+        "url": "https://huggingface.co/google/gemma-3-12b-it",
+        "retrieved": "2026-12-10"
+      }
+    },
+    {
+      "id": "deepseek-coder-v2-lite-instruct-q4_k_m",
+      "reason": "KV cache geometry (layers, KV heads, head dimension) is not confirmed in the catalog, so the fit stays unknown and the row cannot be recommended",
+      "fitCategory": "unknown",
+      "source": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+        "retrieved": "2026-12-10"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "llama-3.1-8b-instruct-q4_k_m",
+      "reason": "Estimated 8.1 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "llama-3.1-8b-instruct-q8_0",
+      "reason": "Estimated 13.1 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "llama-3.1-8b-instruct-f16",
+      "reason": "Estimated 23.2 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "llama-3.2-3b-instruct-q8_0",
+      "reason": "Estimated 6.1 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-3b-instruct-q8_0",
+      "reason": "Estimated 5.6 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-7b-instruct-q4_k_m",
+      "reason": "Estimated 7.5 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-7b-instruct-q8_0",
+      "reason": "Estimated 12.2 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-14b-instruct-q4_k_m",
+      "reason": "Estimated 13.8 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-14b-instruct-q8_0",
+      "reason": "Estimated 22.9 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-32b-instruct-q4_k_m",
+      "reason": "Estimated 28.7 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-coder-7b-instruct-q4_k_m",
+      "reason": "Estimated 7.5 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-coder-7b-instruct-q8_0",
+      "reason": "Estimated 12.2 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-coder-14b-instruct-q4_k_m",
+      "reason": "Estimated 13.8 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-coder-14b-instruct-q8_0",
+      "reason": "Estimated 22.9 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2.5-coder-32b-instruct-q4_k_m",
+      "reason": "Estimated 28.7 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "mistral-7b-instruct-v0.3-q4_k_m",
+      "reason": "Estimated 7.5 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "mistral-7b-instruct-v0.3-q8_0",
+      "reason": "Estimated 11.9 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "mixtral-8x7b-instruct-v0.1-q4_k_m",
+      "reason": "Estimated 39.8 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "mistral-small-24b-instruct-2501-q4_k_m",
+      "reason": "Estimated 21.0 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "gemma-2-9b-it-q4_k_m",
+      "reason": "Estimated 10.0 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "gemma-2-9b-it-q8_0",
+      "reason": "Estimated 15.7 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "gemma-2-27b-it-q4_k_m",
+      "reason": "Estimated 24.8 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "phi-3-mini-4k-instruct-q4_k_m",
+      "reason": "Estimated 5.7 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "phi-3-mini-4k-instruct-q8_0",
+      "reason": "Estimated 8.1 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "phi-3.5-mini-instruct-q4_k_m",
+      "reason": "Estimated 5.7 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "phi-3.5-mini-instruct-q8_0",
+      "reason": "Estimated 8.1 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "phi-4-q4_k_m",
+      "reason": "Estimated 13.9 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "phi-4-q8_0",
+      "reason": "Estimated 22.9 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "llava-1.5-7b-hf-q4_k_m",
+      "reason": "Estimated 8.9 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "llava-1.5-7b-hf-q8_0",
+      "reason": "Estimated 13.3 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2-vl-7b-instruct-q4_k_m",
+      "reason": "Estimated 8.0 GB (likely) exceeds usable memory 4.9 GB"
+    },
+    {
+      "id": "qwen2-vl-7b-instruct-q8_0",
+      "reason": "Estimated 13.1 GB (likely) exceeds usable memory 4.9 GB"
+    }
+  ],
+  "tradeoff": "Top pick llama-3.2-3b-instruct-q4_k_m uses about 4.1 GB (estimated). Smaller models leave memory for longer context; the same model at a higher-precision quantisation would use more memory. No larger option is listed as tight.",
+  "licenceNote": "Licence and gated flags come from the catalog. Check the original licence.",
+  "limitations": [
+    "Sealed here means a SHA-256 seal over the catalog plus a detached SHA256SUMS.txt listing. It is NOT a cryptographic signature: it detects change and proves no author",
+    "The catalog is a dated snapshot written from vendor model cards by the maintainer. Rows are not a live vendor feed and may be out of date",
+    "Every fit is a heuristic memory estimate (labelled estimated), not a measurement and not a load or speed guarantee",
+    "There are no benchmark or quality scores. Ranking uses parameter count, then bits per weight, as a rough proxy for capability. It does not measure answer quality for your task",
+    "KV cache assumes f16 K and V for every layer. Rows with sliding-window or latent attention, or without confirmed geometry, are not evaluated",
+    "Licence flags summarise the model card and are not legal advice. Check the original licence before use",
+    "No model file is downloaded. The file hash is checked only when --verify-file is given, against the SHA-256 you supply"
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "82af1398bdfaaa2bed8c76b93db19523a328a95de5f3e9a97ca98026418a30ea"
+  }
+}

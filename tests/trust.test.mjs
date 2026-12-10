@@ -136,7 +136,7 @@ test('skill update replaces untouched files and uninstall removes only those', a
   const dir = await mkdtemp(path.join(os.tmpdir(), 'ls-skill-'));
   try {
     const first = await installSkills(dir, 'cursor');
-    assert.equal(first.written, 25);
+    assert.equal(first.written, 20);
     const skill = path.join(dir, '.cursor', 'skills', 'localsutra-prime', 'SKILL.md');
     const original = await readFile(skill, 'utf8');
     await writeFile(skill, original + '\n# local edit\n');
@@ -145,7 +145,7 @@ test('skill update replaces untouched files and uninstall removes only those', a
     assert.match(await readFile(skill, 'utf8'), /local edit/);
     const removed = await uninstallSkills(dir, 'cursor');
     assert.equal(removed.kept, 1);
-    assert.equal(removed.removed, 24);
+    assert.equal(removed.removed, 19);
     assert.match(await readFile(skill, 'utf8'), /local edit/);
   } finally { await rm(dir, {recursive: true, force: true}); }
 });

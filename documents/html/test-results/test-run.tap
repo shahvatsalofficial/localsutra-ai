@@ -2,969 +2,3022 @@ TAP version 13
 # Subtest: every tool entry file points to the shared rules and context and stays short
 ok 1 - every tool entry file points to the shared rules and context and stays short
   ---
-  duration_ms: 3.5611
+  duration_ms: 1.6151
   type: 'test'
   ...
 # Subtest: AGENTS.md only names npm scripts that exist and files that exist
 ok 2 - AGENTS.md only names npm scripts that exist and files that exist
   ---
-  duration_ms: 3.0554
+  duration_ms: 2.5058
   type: 'test'
   ...
 # Subtest: CONTEXT.md version row matches the code
 ok 3 - CONTEXT.md version row matches the code
   ---
-  duration_ms: 0.6953
+  duration_ms: 3.3295
   type: 'test'
   ...
 # Subtest: release:prep refuses bad, old or unlogged versions and changes nothing
 ok 4 - release:prep refuses bad, old or unlogged versions and changes nothing
   ---
-  duration_ms: 6624.7839
+  duration_ms: 107296.0204
+  type: 'test'
+  ...
+# Subtest: skills/ holds exactly the 20 named skills, each mirrored by an agent role file and a manifest role
+ok 5 - skills/ holds exactly the 20 named skills, each mirrored by an agent role file and a manifest role
+  ---
+  duration_ms: 9.9041
   type: 'test'
   ...
 # Subtest: hardware profile is sealed and exposes measured source
-ok 5 - hardware profile is sealed and exposes measured source
+ok 6 - hardware profile is sealed and exposes measured source
   ---
-  duration_ms: 4.1186
+  duration_ms: 6.086
   type: 'test'
   ...
 # Subtest: hardware profile does not infer GPU from architecture
-ok 6 - hardware profile does not infer GPU from architecture
+ok 7 - hardware profile does not infer GPU from architecture
   ---
-  duration_ms: 0.3417
+  duration_ms: 0.2584
   type: 'test'
   ...
 # Subtest: hardware doctor safely handles missing CPU list
-ok 7 - hardware doctor safely handles missing CPU list
+ok 8 - hardware doctor safely handles missing CPU list
   ---
-  duration_ms: 0.9702
+  duration_ms: 163.0857
   type: 'test'
   ...
 # Subtest: missing runtime binaries are not reported installed
-ok 8 - missing runtime binaries are not reported installed
+ok 9 - missing runtime binaries are not reported installed
   ---
-  duration_ms: 0.2556
+  duration_ms: 0.4332
   type: 'test'
   ...
 # Subtest: model fit heuristic is clearly marked
-ok 9 - model fit heuristic is clearly marked
+ok 10 - model fit heuristic is clearly marked
   ---
-  duration_ms: 1.3766
+  duration_ms: 2.095
   type: 'test'
   ...
 # Subtest: missing KV cache is never a green fit
-ok 10 - missing KV cache is never a green fit
+ok 11 - missing KV cache is never a green fit
   ---
-  duration_ms: 0.4961
+  duration_ms: 0.5521
   type: 'test'
   ...
 # Subtest: small model with KV can fit comfortably and still is not a guarantee
-ok 11 - small model with KV can fit comfortably and still is not a guarantee
+ok 12 - small model with KV can fit comfortably and still is not a guarantee
   ---
-  duration_ms: 0.4715
+  duration_ms: 0.4497
   type: 'test'
   ...
 # Subtest: large model with KV does not fit
-ok 12 - large model with KV does not fit
+ok 13 - large model with KV does not fit
   ---
-  duration_ms: 0.4854
+  duration_ms: 0.4586
   type: 'test'
   ...
 # Subtest: explicit KV cache is included
-ok 13 - explicit KV cache is included
+ok 14 - explicit KV cache is included
   ---
-  duration_ms: 0.5281
+  duration_ms: 0.4788
   type: 'test'
   ...
 # Subtest: missing KV cache remains unknown
-ok 14 - missing KV cache remains unknown
+ok 15 - missing KV cache remains unknown
+  ---
+  duration_ms: 50.0593
+  type: 'test'
+  ...
+# Subtest: model with negative parameters is rejected
+ok 16 - model with negative parameters is rejected
+  ---
+  duration_ms: 14.9653
+  type: 'test'
+  ...
+# Subtest: model with invalid bits is rejected
+ok 17 - model with invalid bits is rejected
+  ---
+  duration_ms: 0.4063
+  type: 'test'
+  ...
+# Subtest: unbounded context rejected
+ok 18 - unbounded context rejected
+  ---
+  duration_ms: 0.3188
+  type: 'test'
+  ...
+# Subtest: unknown free RAM rejected
+ok 19 - unknown free RAM rejected
+  ---
+  duration_ms: 0.2638
+  type: 'test'
+  ...
+# Subtest: catalog limit enforced
+ok 20 - catalog limit enforced
+  ---
+  duration_ms: 0.4709
+  type: 'test'
+  ...
+# Subtest: catalog seals results
+ok 21 - catalog seals results
+  ---
+  duration_ms: 44.6848
+  type: 'test'
+  ...
+# Subtest: numeric validation rejects NaN
+ok 22 - numeric validation rejects NaN
+  ---
+  duration_ms: 0.2941
+  type: 'test'
+  ...
+# Subtest: numeric validation rejects outside range
+ok 23 - numeric validation rejects outside range
+  ---
+  duration_ms: 0.0984
+  type: 'test'
+  ...
+# Subtest: summary includes actual count
+ok 24 - summary includes actual count
+  ---
+  duration_ms: 0.727
+  type: 'test'
+  ...
+# Subtest: summary median accurate
+ok 25 - summary median accurate
+  ---
+  duration_ms: 0.1067
+  type: 'test'
+  ...
+# Subtest: empty summary rejected
+ok 26 - empty summary rejected
+  ---
+  duration_ms: 0.0919
+  type: 'test'
+  ...
+# Subtest: evidence seal validates
+ok 27 - evidence seal validates
+  ---
+  duration_ms: 0.3125
+  type: 'test'
+  ...
+# Subtest: tampered report seal fails
+ok 28 - tampered report seal fails
+  ---
+  duration_ms: 0.2156
+  type: 'test'
+  ...
+# Subtest: report missing seal fails
+ok 29 - report missing seal fails
+  ---
+  duration_ms: 0.0981
+  type: 'test'
+  ...
+# Subtest: canonical seal stable under key reorder
+ok 30 - canonical seal stable under key reorder
+  ---
+  duration_ms: 0.119
+  type: 'test'
+  ...
+# Subtest: password/secret redaction
+ok 31 - password/secret redaction
+  ---
+  duration_ms: 0.1429
+  type: 'test'
+  ...
+# Subtest: allowed IPv4 loopback
+ok 32 - allowed IPv4 loopback
+  ---
+  duration_ms: 0.3457
+  type: 'test'
+  ...
+# Subtest: allowed IPv6 loopback
+ok 33 - allowed IPv6 loopback
+  ---
+  duration_ms: 0.1011
+  type: 'test'
+  ...
+# Subtest: remote/unsafe endpoint blocked: https://127.0.0.1:11434/
+ok 34 - remote/unsafe endpoint blocked: https://127.0.0.1:11434/
+  ---
+  duration_ms: 0.1348
+  type: 'test'
+  ...
+# Subtest: remote/unsafe endpoint blocked: http://example.com:11434/
+ok 35 - remote/unsafe endpoint blocked: http://example.com:11434/
+  ---
+  duration_ms: 0.0918
+  type: 'test'
+  ...
+# Subtest: remote/unsafe endpoint blocked: http://127.0.0.2:11434/
+ok 36 - remote/unsafe endpoint blocked: http://127.0.0.2:11434/
+  ---
+  duration_ms: 0.0651
+  type: 'test'
+  ...
+# Subtest: remote/unsafe endpoint blocked: http://169.254.169.254/
+ok 37 - remote/unsafe endpoint blocked: http://169.254.169.254/
+  ---
+  duration_ms: 0.1369
+  type: 'test'
+  ...
+# Subtest: remote/unsafe endpoint blocked: http://user:pass@127.0.0.1/
+ok 38 - remote/unsafe endpoint blocked: http://user:pass@127.0.0.1/
+  ---
+  duration_ms: 0.0819
+  type: 'test'
+  ...
+# Subtest: remote/unsafe endpoint blocked: http://127.0.0.1:11434/a
+ok 39 - remote/unsafe endpoint blocked: http://127.0.0.1:11434/a
+  ---
+  duration_ms: 0.0628
+  type: 'test'
+  ...
+# Subtest: remote/unsafe endpoint blocked: http://127.0.0.1/?a=1
+ok 40 - remote/unsafe endpoint blocked: http://127.0.0.1/?a=1
+  ---
+  duration_ms: 0.0587
+  type: 'test'
+  ...
+# Subtest: remote/unsafe endpoint blocked: http://localhost:11434/a
+ok 41 - remote/unsafe endpoint blocked: http://localhost:11434/a
+  ---
+  duration_ms: 0.0625
+  type: 'test'
+  ...
+# Subtest: runtime endpoint maps Ollama tags
+ok 42 - runtime endpoint maps Ollama tags
+  ---
+  duration_ms: 83.4335
+  type: 'test'
+  ...
+# Subtest: runtime endpoint maps llama health
+ok 43 - runtime endpoint maps llama health
+  ---
+  duration_ms: 0.5296
+  type: 'test'
+  ...
+# Subtest: invalid runtime refused
+ok 44 - invalid runtime refused
+  ---
+  duration_ms: 0.287
+  type: 'test'
+  ...
+# Subtest: Ollama probe succeeds against fake response
+ok 45 - Ollama probe succeeds against fake response
+  ---
+  duration_ms: 7.159
+  type: 'test'
+  ...
+# Subtest: Ollama probe does not equate model listing to inference
+ok 46 - Ollama probe does not equate model listing to inference
+  ---
+  duration_ms: 0.8876
+  type: 'test'
+  ...
+# Subtest: llama probe health ready
+ok 47 - llama probe health ready
+  ---
+  duration_ms: 0.8094
+  type: 'test'
+  ...
+# Subtest: llama probe loading
+ok 48 - llama probe loading
+  ---
+  duration_ms: 0.7007
+  type: 'test'
+  ...
+# Subtest: Ollama malformed body cannot pass
+ok 49 - Ollama malformed body cannot pass
+  ---
+  duration_ms: 1.0603
+  type: 'test'
+  ...
+# Subtest: unreachable loopback reported missing
+ok 50 - unreachable loopback reported missing
+  ---
+  duration_ms: 0.6873
+  type: 'test'
+  ...
+# Subtest: redirect is never opted into
+ok 51 - redirect is never opted into
+  ---
+  duration_ms: 0.7551
+  type: 'test'
+  ...
+# Subtest: remote Ollama probe blocked before any fetch
+ok 52 - remote Ollama probe blocked before any fetch
+  ---
+  duration_ms: 0.4189
+  type: 'test'
+  ...
+# Subtest: oversized payload refused
+ok 53 - oversized payload refused
+  ---
+  duration_ms: 1.7362
+  type: 'test'
+  ...
+# Subtest: infer Ollama uses local opts and excludes prompts from report
+ok 54 - infer Ollama uses local opts and excludes prompts from report
+  ---
+  duration_ms: 2.1156
+  type: 'test'
+  ...
+# Subtest: inference rejects remote endpoint
+ok 55 - inference rejects remote endpoint
+  ---
+  duration_ms: 0.3172
+  type: 'test'
+  ...
+# Subtest: inference requires installed model name
+ok 56 - inference requires installed model name
+  ---
+  duration_ms: 0.1472
+  type: 'test'
+  ...
+# Subtest: inference runs bounded
+ok 57 - inference runs bounded
+  ---
+  duration_ms: 0.1599
+  type: 'test'
+  ...
+# Subtest: inference prompt bounded
+ok 58 - inference prompt bounded
+  ---
+  duration_ms: 0.3426
+  type: 'test'
+  ...
+# Subtest: failed inference does not generate fake samples
+ok 59 - failed inference does not generate fake samples
+  ---
+  duration_ms: 1.1449
+  type: 'test'
+  ...
+# Subtest: synthetic benchmark has real timing samples
+ok 60 - synthetic benchmark has real timing samples
+  ---
+  duration_ms: 6.1085
+  type: 'test'
+  ...
+# Subtest: benchmark work deterministic
+ok 61 - benchmark work deterministic
+  ---
+  duration_ms: 0.315
+  type: 'test'
+  ...
+# Subtest: benchmark runs bounded
+ok 62 - benchmark runs bounded
+  ---
+  duration_ms: 0.2077
+  type: 'test'
+  ...
+# Subtest: benchmark workload bounded
+ok 63 - benchmark workload bounded
+  ---
+  duration_ms: 0.1677
+  type: 'test'
+  ...
+# Subtest: comparability requires same workload
+ok 64 - comparability requires same workload
+  ---
+  duration_ms: 1.011
+  type: 'test'
+  ...
+# Subtest: comparison of same work labeled caveated
+ok 65 - comparison of same work labeled caveated
+  ---
+  duration_ms: 0.7493
+  type: 'test'
+  ...
+# Subtest: privacy audit does not claim runtime egress safe
+ok 66 - privacy audit does not claim runtime egress safe
+  ---
+  duration_ms: 0.3955
+  type: 'test'
+  ...
+# Subtest: privacy rejects remote endpoint
+ok 67 - privacy rejects remote endpoint
+  ---
+  duration_ms: 0.2746
+  type: 'test'
+  ...
+# Subtest: privacy allows loopback without network request
+ok 68 - privacy allows loopback without network request
+  ---
+  duration_ms: 0.2209
+  type: 'test'
+  ...
+# Subtest: HTML report escapes unsafe content
+ok 69 - HTML report escapes unsafe content
+  ---
+  duration_ms: 3.9341
+  type: 'test'
+  ...
+# Subtest: Report provides three formats
+ok 70 - Report provides three formats
+  ---
+  duration_ms: 4.6283
+  type: 'test'
+  ...
+# Subtest: loadJSON requires regular file
+ok 71 - loadJSON requires regular file
+  ---
+  duration_ms: 4562.1324
+  type: 'test'
+  ...
+# Subtest: bounded JSON import rejects giant file
+ok 72 - bounded JSON import rejects giant file
+  ---
+  duration_ms: 494.4983
+  type: 'test'
+  ...
+# Subtest: project-local skills install: claude
+ok 73 - project-local skills install: claude
+  ---
+  duration_ms: 23529.3039
+  type: 'test'
+  ...
+# Subtest: project-local skills install: cursor
+ok 74 - project-local skills install: cursor
+  ---
+  duration_ms: 25363.7065
+  type: 'test'
+  ...
+# Subtest: project-local skills install: codex
+ok 75 - project-local skills install: codex
+  ---
+  duration_ms: 6064.2059
+  type: 'test'
+  ...
+# Subtest: project-local skills install: gemini
+ok 76 - project-local skills install: gemini
+  ---
+  duration_ms: 20627.2196
+  type: 'test'
+  ...
+# Subtest: project-local skills install: copilot
+ok 77 - project-local skills install: copilot
+  ---
+  duration_ms: 20249.9761
+  type: 'test'
+  ...
+# Subtest: project-local skills install: opencode
+ok 78 - project-local skills install: opencode
+  ---
+  duration_ms: 11687.2122
+  type: 'test'
+  ...
+# Subtest: installer rejects invalid IDE
+ok 79 - installer rejects invalid IDE
+  ---
+  duration_ms: 0.5182
+  type: 'test'
+  ...
+# Subtest: installer refuses symlink project root
+ok 80 - installer refuses symlink project root
+  ---
+  duration_ms: 1430.8169
+  type: 'test'
+  ...
+# Subtest: installer refuses to overwrite existing skill file
+ok 81 - installer refuses to overwrite existing skill file
+  ---
+  duration_ms: 9264.1737
+  type: 'test'
+  ...
+# Subtest: server requires a token
+ok 82 - server requires a token
+  ---
+  duration_ms: 0.65
+  type: 'test'
+  ...
+# Subtest: server rejects non-report files
+ok 83 - server rejects non-report files
+  ---
+  duration_ms: 563.2701
+  type: 'test'
+  ...
+# Subtest: server bearer-protected on loopback, no writes
+ok 84 - server bearer-protected on loopback, no writes
+  ---
+  duration_ms: 3193.0001
+  type: 'test'
+  ...
+# Subtest: manifest includes 20 roles and 20 skills
+ok 85 - manifest includes 20 roles and 20 skills
+  ---
+  duration_ms: 335.288
+  type: 'test'
+  ...
+# Subtest: eight workflows and ten rule docs
+ok 86 - eight workflows and ten rule docs
+  ---
+  duration_ms: 39.7172
+  type: 'test'
+  ...
+# Subtest: installer refuses nested project symlink escape
+ok 87 - installer refuses nested project symlink escape
+  ---
+  duration_ms: 2205.4561
+  type: 'test'
+  ...
+# Subtest: server rejects tampered sealed report
+ok 88 - server rejects tampered sealed report
+  ---
+  duration_ms: 1122.4342
+  type: 'test'
+  ...
+# Subtest: actual loopback Ollama probe against mock service
+ok 89 - actual loopback Ollama probe against mock service
+  ---
+  duration_ms: 13.1738
+  type: 'test'
+  ...
+# Subtest: actual loopback llama health against mock service
+ok 90 - actual loopback llama health against mock service
+  ---
+  duration_ms: 9.01
+  type: 'test'
+  ...
+# Subtest: parseNvidiaPower is total
+ok 91 - parseNvidiaPower is total
+  ---
+  duration_ms: 13.0677
+  type: 'test'
+  ...
+# Subtest: readRapl: delta, wrap, errors
+ok 92 - readRapl: delta, wrap, errors
+  ---
+  duration_ms: 3.075
+  type: 'test'
+  ...
+# Subtest: readRapl default dependencies fail closed on a host without powercap
+ok 93 - readRapl default dependencies fail closed on a host without powercap
+  ---
+  duration_ms: 0.7422
+  type: 'test'
+  ...
+# Subtest: measurePower: platforms
+ok 94 - measurePower: platforms
+  ---
+  duration_ms: 0.9544
+  type: 'test'
+  ...
+# Subtest: estimatePower and device class
+ok 95 - estimatePower and device class
+  ---
+  duration_ms: 0.7232
+  type: 'test'
+  ...
+# Subtest: costReport: math, labels and unknowns
+ok 96 - costReport: math, labels and unknowns
+  ---
+  duration_ms: 2.2601
+  type: 'test'
+  ...
+# Subtest: costReport: no built-in prices, weakest label wins, ranges
+ok 97 - costReport: no built-in prices, weakest label wins, ranges
+  ---
+  duration_ms: 0.762
+  type: 'test'
+  ...
+# Subtest: costReport: never break-even, missing hardware, bad input
+ok 98 - costReport: never break-even, missing hardware, bad input
+  ---
+  duration_ms: 2.0235
+  type: 'test'
+  ...
+# Subtest: tokensPerSecondFromReport
+ok 99 - tokensPerSecondFromReport
+  ---
+  duration_ms: 1.7192
+  type: 'test'
+  ...
+# Subtest: worked example doc matches the script output exactly (regenerate and compare)
+ok 100 - worked example doc matches the script output exactly (regenerate and compare)
+  ---
+  duration_ms: 9.1098
+  type: 'test'
+  ...
+# Subtest: cost CLI
+ok 101 - cost CLI
+  ---
+  duration_ms: 50.0924
+  type: 'test'
+  ...
+# Subtest: cost CLI power paths use injected dependencies
+ok 102 - cost CLI power paths use injected dependencies
+  ---
+  duration_ms: 3.7473
+  type: 'test'
+  ...
+# Subtest: cost CLI refuses bad input
+ok 103 - cost CLI refuses bad input
+  ---
+  duration_ms: 38.1772
+  type: 'test'
+  ...
+# Subtest: every recorded broken setup yields the expected top cause (>= 10)
+ok 104 - every recorded broken setup yields the expected top cause (>= 10)
+  ---
+  duration_ms: 65.0837
+  type: 'test'
+  ...
+# Subtest: report is sealed, JSON round-trips, deterministic and says it never changes the system
+ok 105 - report is sealed, JSON round-trips, deterministic and says it never changes the system
+  ---
+  duration_ms: 1.7558
+  type: 'test'
+  ...
+# Subtest: the diagnose module never executes anything while diagnosing
+ok 106 - the diagnose module never executes anything while diagnosing
+  ---
+  duration_ms: 0.7972
+  type: 'test'
+  ...
+# Subtest: ranking: confidence first, then severity, then id
+ok 107 - ranking: confidence first, then severity, then id
+  ---
+  duration_ms: 0.6369
+  type: 'test'
+  ...
+# Subtest: no facts -> no cause found, with unknown facts listed
+ok 108 - no facts -> no cause found, with unknown facts listed
+  ---
+  duration_ms: 0.3727
+  type: 'test'
+  ...
+# Subtest: hostile or malformed facts are refused or ignored, never thrown out of rules
+ok 109 - hostile or malformed facts are refused or ignored, never thrown out of rules
+  ---
+  duration_ms: 8.2435
+  type: 'test'
+  ...
+# Subtest: a throwing rule is contained and counted
+ok 110 - a throwing rule is contained and counted
+  ---
+  duration_ms: 0.3984
+  type: 'test'
+  ...
+# Subtest: rules: spill, swap, throttle, power, battery
+ok 111 - rules: spill, swap, throttle, power, battery
+  ---
+  duration_ms: 1.6024
+  type: 'test'
+  ...
+# Subtest: rules: vram taken
+ok 112 - rules: vram taken
+  ---
+  duration_ms: 0.7974
+  type: 'test'
+  ...
+# Subtest: rules: context too large (exactfit, kv maths, trained context)
+ok 113 - rules: context too large (exactfit, kv maths, trained context)
+  ---
+  duration_ms: 1.1038
+  type: 'test'
+  ...
+# Subtest: rules: quantisation
+ok 114 - rules: quantisation
+  ---
+  duration_ms: 0.886
+  type: 'test'
+  ...
+# Subtest: rules: driver mismatch uses the injected driverCompat, then falls back to the local table
+ok 115 - rules: driver mismatch uses the injected driverCompat, then falls back to the local table
+  ---
+  duration_ms: 1.4921
+  type: 'test'
+  ...
+# Subtest: rules: runtime build
+ok 116 - rules: runtime build
+  ---
+  duration_ms: 0.6135
+  type: 'test'
+  ...
+# Subtest: rules: Ollama settings
+ok 117 - rules: Ollama settings
+  ---
+  duration_ms: 3.4337
+  type: 'test'
+  ...
+# Subtest: rules: port conflicts stay within reported facts
+ok 118 - rules: port conflicts stay within reported facts
+  ---
+  duration_ms: 1.3914
+  type: 'test'
+  ...
+# Subtest: rules: model will not load
+ok 119 - rules: model will not load
+  ---
+  duration_ms: 0.5138
+  type: 'test'
+  ...
+# Subtest: error catalogue maps runtime messages to cause ids with docs
+ok 120 - error catalogue maps runtime messages to cause ids with docs
+  ---
+  duration_ms: 0.4979
+  type: 'test'
+  ...
+# Subtest: fix commands are strings, per OS, and the user OS is chosen
+ok 121 - fix commands are strings, per OS, and the user OS is chosen
   ---
   duration_ms: 0.601
   type: 'test'
   ...
-# Subtest: model with negative parameters is rejected
-ok 15 - model with negative parameters is rejected
+# Subtest: docs: every rule has a page, pages match the rules, and every link resolves
+ok 122 - docs: every rule has a page, pages match the rules, and every link resolves
   ---
-  duration_ms: 0.6724
+  duration_ms: 526.1318
   type: 'test'
   ...
-# Subtest: model with invalid bits is rejected
-ok 16 - model with invalid bits is rejected
+# Subtest: parsers are total and exact
+ok 123 - parsers are total and exact
   ---
-  duration_ms: 0.2553
+  duration_ms: 1.5299
   type: 'test'
   ...
-# Subtest: unbounded context rejected
-ok 17 - unbounded context rejected
+# Subtest: collectFacts: Linux with injected readers
+ok 124 - collectFacts: Linux with injected readers
   ---
-  duration_ms: 0.1797
+  duration_ms: 1.2572
   type: 'test'
   ...
-# Subtest: unknown free RAM rejected
-ok 18 - unknown free RAM rejected
+# Subtest: collectFacts: Windows and macOS use fixed argv through the injected exec
+ok 125 - collectFacts: Windows and macOS use fixed argv through the injected exec
   ---
-  duration_ms: 0.2083
+  duration_ms: 0.4324
   type: 'test'
   ...
-# Subtest: catalog limit enforced
-ok 19 - catalog limit enforced
+# Subtest: collectFacts defaults run on this host without throwing and without executing fixes
+ok 126 - collectFacts defaults run on this host without throwing and without executing fixes
   ---
-  duration_ms: 0.4436
+  duration_ms: 17488.1088
   type: 'test'
   ...
-# Subtest: catalog seals results
-ok 20 - catalog seals results
+# Subtest: CLI: sealed inputs verified, unsealed refused unless trusted, facts file, live mode
+ok 127 - CLI: sealed inputs verified, unsealed refused unless trusted, facts file, live mode
   ---
-  duration_ms: 0.8874
+  duration_ms: 38667.6071
   type: 'test'
   ...
-# Subtest: numeric validation rejects NaN
-ok 21 - numeric validation rejects NaN
+# Subtest: report plugin renders cause and no-cause reports
+ok 128 - report plugin renders cause and no-cause reports
   ---
-  duration_ms: 0.2029
-  type: 'test'
-  ...
-# Subtest: numeric validation rejects outside range
-ok 22 - numeric validation rejects outside range
-  ---
-  duration_ms: 0.1658
-  type: 'test'
-  ...
-# Subtest: summary includes actual count
-ok 23 - summary includes actual count
-  ---
-  duration_ms: 0.8982
-  type: 'test'
-  ...
-# Subtest: summary median accurate
-ok 24 - summary median accurate
-  ---
-  duration_ms: 0.1887
-  type: 'test'
-  ...
-# Subtest: empty summary rejected
-ok 25 - empty summary rejected
-  ---
-  duration_ms: 0.3619
-  type: 'test'
-  ...
-# Subtest: evidence seal validates
-ok 26 - evidence seal validates
-  ---
-  duration_ms: 0.566
-  type: 'test'
-  ...
-# Subtest: tampered report seal fails
-ok 27 - tampered report seal fails
-  ---
-  duration_ms: 0.3599
-  type: 'test'
-  ...
-# Subtest: report missing seal fails
-ok 28 - report missing seal fails
-  ---
-  duration_ms: 0.1632
-  type: 'test'
-  ...
-# Subtest: canonical seal stable under key reorder
-ok 29 - canonical seal stable under key reorder
-  ---
-  duration_ms: 0.246
-  type: 'test'
-  ...
-# Subtest: password/secret redaction
-ok 30 - password/secret redaction
-  ---
-  duration_ms: 0.2473
-  type: 'test'
-  ...
-# Subtest: allowed IPv4 loopback
-ok 31 - allowed IPv4 loopback
-  ---
-  duration_ms: 0.4079
-  type: 'test'
-  ...
-# Subtest: allowed IPv6 loopback
-ok 32 - allowed IPv6 loopback
-  ---
-  duration_ms: 0.1725
-  type: 'test'
-  ...
-# Subtest: remote/unsafe endpoint blocked: https://127.0.0.1:11434/
-ok 33 - remote/unsafe endpoint blocked: https://127.0.0.1:11434/
-  ---
-  duration_ms: 0.2189
-  type: 'test'
-  ...
-# Subtest: remote/unsafe endpoint blocked: http://example.com:11434/
-ok 34 - remote/unsafe endpoint blocked: http://example.com:11434/
-  ---
-  duration_ms: 0.168
-  type: 'test'
-  ...
-# Subtest: remote/unsafe endpoint blocked: http://127.0.0.2:11434/
-ok 35 - remote/unsafe endpoint blocked: http://127.0.0.2:11434/
-  ---
-  duration_ms: 0.3872
-  type: 'test'
-  ...
-# Subtest: remote/unsafe endpoint blocked: http://169.254.169.254/
-ok 36 - remote/unsafe endpoint blocked: http://169.254.169.254/
-  ---
-  duration_ms: 0.2516
-  type: 'test'
-  ...
-# Subtest: remote/unsafe endpoint blocked: http://user:pass@127.0.0.1/
-ok 37 - remote/unsafe endpoint blocked: http://user:pass@127.0.0.1/
-  ---
-  duration_ms: 0.294
-  type: 'test'
-  ...
-# Subtest: remote/unsafe endpoint blocked: http://127.0.0.1:11434/a
-ok 38 - remote/unsafe endpoint blocked: http://127.0.0.1:11434/a
-  ---
-  duration_ms: 0.1718
-  type: 'test'
-  ...
-# Subtest: remote/unsafe endpoint blocked: http://127.0.0.1/?a=1
-ok 39 - remote/unsafe endpoint blocked: http://127.0.0.1/?a=1
-  ---
-  duration_ms: 0.1406
-  type: 'test'
-  ...
-# Subtest: remote/unsafe endpoint blocked: http://localhost:11434/a
-ok 40 - remote/unsafe endpoint blocked: http://localhost:11434/a
-  ---
-  duration_ms: 0.1531
-  type: 'test'
-  ...
-# Subtest: runtime endpoint maps Ollama tags
-ok 41 - runtime endpoint maps Ollama tags
-  ---
-  duration_ms: 0.4736
-  type: 'test'
-  ...
-# Subtest: runtime endpoint maps llama health
-ok 42 - runtime endpoint maps llama health
-  ---
-  duration_ms: 0.2351
-  type: 'test'
-  ...
-# Subtest: invalid runtime refused
-ok 43 - invalid runtime refused
-  ---
-  duration_ms: 0.393
-  type: 'test'
-  ...
-# Subtest: Ollama probe succeeds against fake response
-ok 44 - Ollama probe succeeds against fake response
-  ---
-  duration_ms: 9.0394
-  type: 'test'
-  ...
-# Subtest: Ollama probe does not equate model listing to inference
-ok 45 - Ollama probe does not equate model listing to inference
-  ---
-  duration_ms: 1.3395
-  type: 'test'
-  ...
-# Subtest: llama probe health ready
-ok 46 - llama probe health ready
-  ---
-  duration_ms: 1.2389
-  type: 'test'
-  ...
-# Subtest: llama probe loading
-ok 47 - llama probe loading
-  ---
-  duration_ms: 1.0893
-  type: 'test'
-  ...
-# Subtest: Ollama malformed body cannot pass
-ok 48 - Ollama malformed body cannot pass
-  ---
-  duration_ms: 1.4899
-  type: 'test'
-  ...
-# Subtest: unreachable loopback reported missing
-ok 49 - unreachable loopback reported missing
-  ---
-  duration_ms: 1.0072
-  type: 'test'
-  ...
-# Subtest: redirect is never opted into
-ok 50 - redirect is never opted into
-  ---
-  duration_ms: 1.1134
-  type: 'test'
-  ...
-# Subtest: remote Ollama probe blocked before any fetch
-ok 51 - remote Ollama probe blocked before any fetch
-  ---
-  duration_ms: 0.6174
-  type: 'test'
-  ...
-# Subtest: oversized payload refused
-ok 52 - oversized payload refused
-  ---
-  duration_ms: 2.3739
-  type: 'test'
-  ...
-# Subtest: infer Ollama uses local opts and excludes prompts from report
-ok 53 - infer Ollama uses local opts and excludes prompts from report
-  ---
-  duration_ms: 3.2561
-  type: 'test'
-  ...
-# Subtest: inference rejects remote endpoint
-ok 54 - inference rejects remote endpoint
-  ---
-  duration_ms: 0.7847
-  type: 'test'
-  ...
-# Subtest: inference requires installed model name
-ok 55 - inference requires installed model name
-  ---
-  duration_ms: 0.3259
-  type: 'test'
-  ...
-# Subtest: inference runs bounded
-ok 56 - inference runs bounded
-  ---
-  duration_ms: 0.2821
-  type: 'test'
-  ...
-# Subtest: inference prompt bounded
-ok 57 - inference prompt bounded
-  ---
-  duration_ms: 0.409
-  type: 'test'
-  ...
-# Subtest: failed inference does not generate fake samples
-ok 58 - failed inference does not generate fake samples
-  ---
-  duration_ms: 1.5575
-  type: 'test'
-  ...
-# Subtest: synthetic benchmark has real timing samples
-ok 59 - synthetic benchmark has real timing samples
-  ---
-  duration_ms: 2.2514
-  type: 'test'
-  ...
-# Subtest: benchmark work deterministic
-ok 60 - benchmark work deterministic
-  ---
-  duration_ms: 6.9909
-  type: 'test'
-  ...
-# Subtest: benchmark runs bounded
-ok 61 - benchmark runs bounded
-  ---
-  duration_ms: 0.3661
-  type: 'test'
-  ...
-# Subtest: benchmark workload bounded
-ok 62 - benchmark workload bounded
-  ---
-  duration_ms: 0.2296
-  type: 'test'
-  ...
-# Subtest: comparability requires same workload
-ok 63 - comparability requires same workload
-  ---
-  duration_ms: 1.0808
-  type: 'test'
-  ...
-# Subtest: comparison of same work labeled caveated
-ok 64 - comparison of same work labeled caveated
-  ---
-  duration_ms: 0.7433
-  type: 'test'
-  ...
-# Subtest: privacy audit does not claim runtime egress safe
-ok 65 - privacy audit does not claim runtime egress safe
-  ---
-  duration_ms: 0.4445
-  type: 'test'
-  ...
-# Subtest: privacy rejects remote endpoint
-ok 66 - privacy rejects remote endpoint
-  ---
-  duration_ms: 0.3447
-  type: 'test'
-  ...
-# Subtest: privacy allows loopback without network request
-ok 67 - privacy allows loopback without network request
-  ---
-  duration_ms: 0.2734
-  type: 'test'
-  ...
-# Subtest: HTML report escapes unsafe content
-ok 68 - HTML report escapes unsafe content
-  ---
-  duration_ms: 3.3166
-  type: 'test'
-  ...
-# Subtest: Report provides three formats
-ok 69 - Report provides three formats
-  ---
-  duration_ms: 3.8146
-  type: 'test'
-  ...
-# Subtest: loadJSON requires regular file
-ok 70 - loadJSON requires regular file
-  ---
-  duration_ms: 6167.7522
-  type: 'test'
-  ...
-# Subtest: bounded JSON import rejects giant file
-ok 71 - bounded JSON import rejects giant file
-  ---
-  duration_ms: 43.1291
-  type: 'test'
-  ...
-# Subtest: project-local skills install: claude
-ok 72 - project-local skills install: claude
-  ---
-  duration_ms: 784.3267
-  type: 'test'
-  ...
-# Subtest: project-local skills install: cursor
-ok 73 - project-local skills install: cursor
-  ---
-  duration_ms: 695.1647
-  type: 'test'
-  ...
-# Subtest: project-local skills install: codex
-ok 74 - project-local skills install: codex
-  ---
-  duration_ms: 936.0501
-  type: 'test'
-  ...
-# Subtest: project-local skills install: gemini
-ok 75 - project-local skills install: gemini
-  ---
-  duration_ms: 1561.1545
-  type: 'test'
-  ...
-# Subtest: project-local skills install: copilot
-ok 76 - project-local skills install: copilot
-  ---
-  duration_ms: 1030.8337
-  type: 'test'
-  ...
-# Subtest: project-local skills install: opencode
-ok 77 - project-local skills install: opencode
-  ---
-  duration_ms: 1330.9524
-  type: 'test'
-  ...
-# Subtest: installer rejects invalid IDE
-ok 78 - installer rejects invalid IDE
-  ---
-  duration_ms: 0.5546
-  type: 'test'
-  ...
-# Subtest: installer refuses symlink project root
-ok 79 - installer refuses symlink project root
-  ---
-  duration_ms: 9.5627
-  type: 'test'
-  ...
-# Subtest: installer refuses to overwrite existing skill file
-ok 80 - installer refuses to overwrite existing skill file
-  ---
-  duration_ms: 1739.8463
-  type: 'test'
-  ...
-# Subtest: server requires a token
-ok 81 - server requires a token
-  ---
-  duration_ms: 1.1143
-  type: 'test'
-  ...
-# Subtest: server rejects non-report files
-ok 82 - server rejects non-report files
-  ---
-  duration_ms: 6.053
-  type: 'test'
-  ...
-# Subtest: server bearer-protected on loopback, no writes
-ok 83 - server bearer-protected on loopback, no writes
-  ---
-  duration_ms: 280.1832
-  type: 'test'
-  ...
-# Subtest: manifest includes 20 roles and 25 skills
-ok 84 - manifest includes 20 roles and 25 skills
-  ---
-  duration_ms: 1.8927
-  type: 'test'
-  ...
-# Subtest: eight workflows and ten rule docs
-ok 85 - eight workflows and ten rule docs
-  ---
-  duration_ms: 1.2911
-  type: 'test'
-  ...
-# Subtest: installer refuses nested project symlink escape
-ok 86 - installer refuses nested project symlink escape
-  ---
-  duration_ms: 61.0545
-  type: 'test'
-  ...
-# Subtest: server rejects tampered sealed report
-ok 87 - server rejects tampered sealed report
-  ---
-  duration_ms: 32.1362
-  type: 'test'
-  ...
-# Subtest: actual loopback Ollama probe against mock service
-ok 88 - actual loopback Ollama probe against mock service
-  ---
-  duration_ms: 23.8674
-  type: 'test'
-  ...
-# Subtest: actual loopback llama health against mock service
-ok 89 - actual loopback llama health against mock service
-  ---
-  duration_ms: 29.9158
+  duration_ms: 2.5936
   type: 'test'
   ...
 # Subtest: audit check count in the docs matches the audit source
-ok 90 - audit check count in the docs matches the audit source
+ok 129 - audit check count in the docs matches the audit source
   ---
-  duration_ms: 2.9741
+  duration_ms: 5.9263
   type: 'test'
   ...
 # Subtest: retired fit label and Node 20 claim stay out of the sources
-ok 91 - retired fit label and Node 20 claim stay out of the sources
+ok 130 - retired fit label and Node 20 claim stay out of the sources
   ---
-  duration_ms: 12.6494
+  duration_ms: 16.1482
   type: 'test'
   ...
 # Subtest: docs site has the expected pages
-ok 92 - docs site has the expected pages
+ok 131 - docs site has the expected pages
   ---
-  duration_ms: 1.6515
+  duration_ms: 4.5516
   type: 'test'
   ...
 # Subtest: every page: light by default, theme toggle, responsive, current version, nothing unresolved
-ok 93 - every page: light by default, theme toggle, responsive, current version, nothing unresolved
+not ok 132 - every page: light by default, theme toggle, responsive, current version, nothing unresolved
   ---
-  duration_ms: 5.4684
+  duration_ms: 25.9233
   type: 'test'
+  location: 'E:\\Ai-Agents\\LocalSutra-AI\\tests\\docs.test.mjs:18:1'
+  failureType: 'testCodeFailure'
+  error: 'whatif.html'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What-if calculator | LocalSutra AI</title><meta name="description" content="Offline what-if calculator: what changes if you add RAM, a GPU or use a smaller quantisation. Estimates only, no prices, no network."><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><style>
+    :root{color-scheme:light dark;--bg:#F7F8FC;--soft:#EDEFF9;--surface:#fff;--text:#14161F;--muted:#3E4468;--border:#DDE1F0;--border-strong:#C4D2FF;--brand:#2B3A9E;--brand-2:#4F55D6;--brand-soft:#EDEFF9;--on-brand:#fff;--ok:#0b7a43;--ok-bg:#e2f6eb;--warn:#8a5a00;--warn-bg:#fff1d2;--bad:#b4231a;--bad-bg:#fde6e3;--code:#EDEFF9;--shadow:0 1px 2px rgba(20,22,31,.05),0 10px 30px rgba(20,22,31,.07)}
+    @media (prefers-color-scheme:dark){:root{--bg:#0E1120;--soft:#12162c;--surface:#171B33;--text:#EDEFF9;--muted:#C4D2FF;--border:#2A3060;--border-strong:#3A4278;--brand:#9DB0FF;--brand-2:#C4D2FF;--brand-soft:#171B33;--on-brand:#0E1120;--ok:#4cd18a;--ok-bg:#0f2b1e;--warn:#f2c14e;--warn-bg:#2d2410;--bad:#ff8a80;--bad-bg:#341816;--code:#12162c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35)}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:var(--brand)}
+    :focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+    .skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 14px;border-radius:8px;border:1px solid var(--border)}.skip:focus{left:8px}
+    header.bar{border-bottom:1px solid var(--border);background:var(--surface)}
+    .bar-in{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .brand{font-weight:800;text-decoration:none;color:var(--text)}.brand b{color:var(--brand)}
+    .bar-in nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.bar-in nav a{padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.94rem}.bar-in nav a:hover,.bar-in nav a[aria-current=page]{background:var(--soft);color:var(--text)}
+    main{max-width:1100px;margin:0 auto;padding:20px 16px 56px}
+    h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px}
+    h2{font-size:1.2rem;margin:0 0 12px}
+    .lede{color:var(--muted);margin:0 0 20px;max-width:70ch}
+    .grid{display:grid;gap:16px;grid-template-columns:1fr}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}
+    fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;margin-bottom:6px;padding:0}
+    .field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.field label{font-weight:600;font-size:.94rem}.hint{color:var(--muted);font-size:.84rem}
+    input,select,button{font:inherit;color:var(--text)}
+    input,select{min-height:44px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg);width:100%}
+    button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:var(--on-brand);font-weight:700;cursor:pointer}
+    button.alt{background:var(--surface);color:var(--brand)}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .tw{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+    table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:420px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--soft);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}tr:last-child td{border-bottom:0}
+    .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.8rem;border:1px solid var(--border-strong);background:var(--soft)}
+    .tag.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.tag.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}.tag.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+    .note{background:var(--brand-soft);border:1px solid var(--border-strong);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.92rem}
+    code{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.88em;overflow-wrap:anywhere}
+    ol.opts{padding-left:22px;margin:8px 0}ol.opts li{margin:6px 0}
+    .err{color:var(--bad);font-weight:600;min-height:1.4em}
+    footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.86rem}
+    @media (min-width:900px){.grid{grid-template-columns:minmax(300px,380px) minmax(0,1fr);align-items:start}.card{padding:22px}}
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+    </style></head><body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar"><div class="bar-in"><a class="brand" href="index.html">Local<b>Sutra</b> AI</a><nav aria-label="Primary"><a href="index.html">Home</a><a href="05-user-guide.html">Docs</a><a href="whatif.html" aria-current="page">What-if</a></nav></div></header>
+    <main id="main"><h1>What if I add RAM, a GPU or a smaller quantisation?</h1>
+    <p class="lede">Runs entirely in your browser from the same memory formulas as the <code>fit</code> command. Nothing is sent anywhere and nothing is stored. Every number is an estimate. Unknown stays unknown.</p>
+    <noscript><p class="note">This calculator needs JavaScript. The command <code>localsutra whatif</code> gives the same answer offline.</p></noscript>
+    <div class="grid">
+    <section class="card" aria-labelledby="in-h"><h2 id="in-h">Your machine and model</h2>
+    <fieldset><legend>Today</legend>
+    <div class="field"><label for="ram">Free RAM (GB)</label><input id="ram" type="number" inputmode="decimal" min="0" max="16384" step="0.5" value="16" aria-describedby="ram-h"><span class="hint" id="ram-h">Memory free for the model, not installed total.</span></div>
+    <div class="field"><label for="vram">GPU memory today (GB, 0 = none)</label><input id="vram" type="number" inputmode="decimal" min="0" max="2048" step="1" value="0"></div>
+    <div class="field"><label for="modelParams">Model size (billions of parameters)</label><input id="modelParams" type="number" inputmode="decimal" min="0.001" max="1000" step="0.1" value="7"></div>
+    <div class="field"><label for="modelBits">Model quantisation today</label><select id="modelBits"></select></div></fieldset>
+    <fieldset><legend>Try</legend>
+    <div class="field"><label for="quant">Quantisation</label><select id="quant"></select></div>
+    <div class="field"><label for="context">Context (tokens)</label><input id="context" type="number" inputmode="numeric" min="128" max="262144" step="128" value="8192" aria-describedby="ctx-h"><span class="hint" id="ctx-h">No effect on the verdict until the KV cache size is known.</span></div>
+    <div class="field"><label for="addram">Add RAM</label><select id="addram"><option value="0">No change</option><option value="8">8 GB</option><option value="16">16 GB</option><option value="32">32 GB</option><option value="64">64 GB</option></select></div>
+    <div class="field"><label for="gpu">GPU from the table</label><select id="gpu"><option value="">No change</option></select><span class="hint">Memory size and bandwidth only. No prices. Not saved in the link.</span></div></fieldset>
+    <p class="err" id="err" role="alert"></p>
+    <div class="field"><label for="share">Shareable link</label><input id="share" type="text" readonly aria-describedby="share-h"><span class="hint" id="share-h">Holds only RAM, GPU memory, quantisation, context and model size. No personal data.</span></div>
+    <div class="row"><button type="button" id="copy" class="alt">Copy link</button><span id="copied" role="status" class="hint"></span></div>
+    </section>
+    <section class="card" aria-labelledby="out-h" aria-live="polite"><h2 id="out-h">Before and after</h2><div id="result"></div>
+    <div class="note">This page has no KV cache size, so the verdict stays <b>unknown</b>. The weights-only line is an indication, not a fit. Add a model descriptor with the command line for a real verdict.</div>
+    <h2>Cheapest change</h2><div id="cheapest"></div>
+    <p class="hint">Speed formula: <code id="formula"></code>. Shown only when the model fits fully in GPU memory and a table bandwidth is known.</p>
+    </section></div></main>
+    <footer><p>LocalSutra AI v0.3.0 &middot; Apache-2.0 &middot; Created by Vatsal Shah. Estimates are not guarantees. Added RAM and GPUs are assumed fully free. GPU figures are vendor peaks written from documentation, not measurements.</p></footer>
+    <script type="application/json" id="gpu-data">[{"id":"rtx-3060-12gb","name":"GeForce RTX 3060 12GB","vramGB":12,"bandwidthGBs":360},{"id":"rtx-3060-ti-8gb","name":"GeForce RTX 3060 Ti 8GB","vramGB":8,"bandwidthGBs":448},{"id":"rtx-3070-8gb","name":"GeForce RTX 3070 8GB","vramGB":8,"bandwidthGBs":448},{"id":"rtx-3080-10gb","name":"GeForce RTX 3080 10GB","vramGB":10,"bandwidthGBs":760},{"id":"rtx-3090-24gb","name":"GeForce RTX 3090 24GB","vramGB":24,"bandwidthGBs":936},{"id":"rtx-4060-8gb","name":"GeForce RTX 4060 8GB","vramGB":8,"bandwidthGBs":272},{"id":"rtx-4060-ti-16gb","name":"GeForce RTX 4060 Ti 16GB","vramGB":16,"bandwidthGBs":288},{"id":"rtx-4070-12gb","name":"GeForce RTX 4070 12GB","vramGB":12,"bandwidthGBs":504},{"id":"rtx-4070-ti-super-16gb","name":"GeForce RTX 4070 Ti SUPER 16GB","vramGB":16,"bandwidthGBs":672},{"id":"rtx-4080-16gb","name":"GeForce RTX 4080 16GB","vramGB":16,"bandwidthGBs":717},{"id":"rtx-4090-24gb","name":"GeForce RTX 4090 24GB","vramGB":24,"bandwidthGBs":1008},{"id":"rtx-5070-12gb","name":"GeForce RTX 5070 12GB","vramGB":12,"bandwidthGBs":672},{"id":"rtx-5070-ti-16gb","name":"GeForce RTX 5070 Ti 16GB","vramGB":16,"bandwidthGBs":896},{"id":"rtx-5080-16gb","name":"GeForce RTX 5080 16GB","vramGB":16,"bandwidthGBs":960},{"id":"rtx-5090-32gb","name":"GeForce RTX 5090 32GB","vramGB":32,"bandwidthGBs":1792},{"id":"rx-7600-8gb","name":"Radeon RX 7600 8GB","vramGB":8,"bandwidthGBs":288},{"id":"rx-7800-xt-16gb","name":"Radeon RX 7800 XT 16GB","vramGB":16,"bandwidthGBs":624},{"id":"rx-7900-xt-20gb","name":"Radeon RX 7900 XT 20GB","vramGB":20,"bandwidthGBs":800},{"id":"rx-7900-xtx-24gb","name":"Radeon RX 7900 XTX 24GB","vramGB":24,"bandwidthGBs":960},{"id":"nvidia-t4-16gb","name":"NVIDIA T4 16GB","vramGB":16,"bandwidthGBs":320},{"id":"nvidia-a10-24gb","name":"NVIDIA A10 24GB","vramGB":24,"bandwidthGBs":600},{"id":"nvidia-l4-24gb","name":"NVIDIA L4 24GB","vramGB":24,"bandwidthGBs":300},{"id":"nvidia-l40s-48gb","name":"NVIDIA L40S 48GB","vramGB":48,"bandwidthGBs":864},{"id":"nvidia-rtx-a6000-48gb","name":"NVIDIA RTX A6000 48GB","vramGB":48,"bandwidthGBs":768},{"id":"nvidia-a100-40gb","name":"NVIDIA A100 40GB (PCIe)","vramGB":40,"bandwidthGBs":1555},{"id":"nvidia-h100-sxm-80gb","name":"NVIDIA H100 SXM 80GB","vramGB":80,"bandwidthGBs":3350}]</script>
+    <script type="module">
+    // SPDX-License-Identifier: Apache-2.0
+    // Copyright (c) 2026 Vatsal Shah
+    // Pure what-if calculator. Plain JavaScript only: no imports, no node: modules, no network, no clock.
+    // This file is copied unchanged into the GitHub Pages page, so keep it dependency-free and browser-safe.
+    // The memory formulas below are the SAME as fitModel() in hardware.mjs (a test proves equality).
+    // Nothing here knows a price. Every figure is an estimate and is labelled so.
+    
+    export const RESERVE_GB = 0.5;
+    export const FACTORS = {best: 1.15, worst: 1.5};
+    export const DEFAULT_HEADROOM = 1.35;
+    export const QUANT_BITS = {q4_k_m: 4.85, q5_k_m: 5.69, q6_k: 6.56, q8_0: 8.5, f16: 16};
+    export const EFFICIENCY = {low: 0.55, likely: 0.70, high: 0.85};
+    export const RAM_STEPS_GB = [8, 16, 32, 64];
+    export const SPEED_FORMULA = 'decode tokens/s = bandwidth x efficiency (0.55 to 0.85) / bytes read per token';
+    const RAM_MAX = 16e12;
+    
+    function num(v, name, min, max) {
+      const n = typeof v === 'string' && v.trim() === '' ? NaN : Number(v);
+      if (!(Number.isFinite(n) && n >= min && n <= max)) throw new Error(`${name} must be ${min}..${max}`);
+      return n;
+    }
+    const ok = (v, min, max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
+    const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+    
+    // ---- the fit model (identical arithmetic to fitModel) ----
+    export function computeFit(model, hardware, {headroom = DEFAULT_HEADROOM} = {}) {
+      if (!model || typeof model !== 'object') throw new Error('Model descriptor required');
+      const p = num(model.parametersB, 'parametersB', 0.001, 1000);
+      const bits = num(model.bitsPerWeight, 'bitsPerWeight', 1, 32);
+      const context = num(model.contextTokens ?? 4096, 'contextTokens', 128, 262144);
+      num(headroom, 'headroom', 1, 4);
+      const ram = num(hardware?.profile?.ramBytes, 'ramBytes', 1, RAM_MAX);
+      const free = num(hardware.profile.freeRamBytes, 'freeRamBytes', 0, ram);
+      const weightsGB = p * 1e9 * bits / 8 / 1e9;
+      const kvKnown = model.kvBytesPerToken != null;
+      const kvGB = kvKnown ? num(model.kvBytesPerToken, 'kvBytesPerToken', 0, 1e9) * context / 1e9 : null;
+      const overheadGB = num(model.extraOverheadGB ?? 1.0, 'extraOverheadGB', 0, 1024);
+      const bestGB = weightsGB * FACTORS.best + overheadGB + (kvGB ?? 0);
+      const likelyGB = weightsGB * headroom + overheadGB + (kvGB ?? 0);
+      const worstGB = weightsGB * FACTORS.worst + overheadGB + (kvGB ?? 0);
+      const availableGB = free / 1e9;
+      const usableGB = Math.max(0, availableGB - RESERVE_GB);
+      const fitCategory = !kvKnown ? 'unknown' : usableGB >= worstGB ? 'fits_comfortably' : usableGB >= likelyGB ? 'tight' : 'does_not_fit';
+      const gpu = hardware.profile.gpu ?? {status: 'unknown'};
+      let vram;
+      if (!kvKnown) vram = {status: 'not_evaluated', reason: 'KV cache was not supplied, so VRAM fit stays unknown'};
+      else if (gpu.status !== 'detected' || !gpu.freeVramBytes) vram = {status: 'not_evaluated', reason: gpu.status === 'detected' ? 'Free VRAM was not reported' : `GPU status is ${gpu.status ?? 'unknown'}`};
+      else {
+        const freeGB = gpu.freeVramBytes / 1e9;
+        vram = {status: 'evaluated', vramGB: (gpu.vramBytes ?? gpu.freeVramBytes) / 1e9, freeVramGB: freeGB, category: freeGB >= worstGB ? 'fits_vram' : 'exceeds_single_gpu_vram', note: 'Single-GPU, fully offloaded estimate using free VRAM. Partial offload and multi-GPU are not modelled.'};
+      }
+      return {
+        hardware: {os: hardware.profile.os, architecture: hardware.profile.architecture, freeRamGB: availableGB, usableRamGB: usableGB, gpuStatus: gpu.status ?? 'unknown'},
+        estimate: {
+          weightsGB, kvCacheGB: kvGB, overheadGB, multiplier: headroom, reserveGB: RESERVE_GB,
+          rangeGB: {best: bestGB, likely: likelyGB, worst: worstGB}, estimatedRequiredGB: likelyGB,
+          fitCategory, kind: 'heuristic_not_measured',
+          vram, gpuOffloading: vram.status === 'evaluated' ? 'single_gpu_estimate_only' : 'not_evaluated', speed: 'unknown', modelQuality: 'unknown',
+          assumptions: [
+            'best = weights x 1.15 + overhead + KV; likely = weights x headroom + overhead + KV; worst = weights x 1.5 + overhead + KV',
+            'A missing KV cache is unknown, never a fit',
+            '0.5 GB is held back as an OS reserve. Swap is not added',
+            'Headroom, reserve and overhead are assumptions, not measurements'
+          ]
+        }
+      };
+    }
+    
+    // When KV is unknown the fit is `unknown`. This weights-and-overhead-only indication is shown only when the
+    // caller asks for it (the Pages page) and is always labelled indicative; it is never a fit verdict.
+    export function indicativeCategory(estimate, usableRamGB) {
+      const e = estimate.rangeGB, kv = estimate.kvCacheGB ?? 0;
+      const worst = e.worst - kv, likely = e.likely - kv;
+      return usableRamGB >= worst ? 'fits_comfortably' : usableRamGB >= likely ? 'tight' : 'does_not_fit';
+    }
+    
+    // ---- applying a change ----
+    const CHANGE_KEYS = ['ramAddGB', 'ramTotalGB', 'vramGB', 'gpuBandwidthGBs', 'gpuId', 'quant', 'context'];
+    export function validateChange(change) {
+      if (change == null) return {};
+      if (typeof change !== 'object' || Array.isArray(change)) throw new Error('change must be an object');
+      for (const k of Object.keys(change)) if (!CHANGE_KEYS.includes(k)) throw new Error(`Unknown change key: ${k}`);
+      const c = {};
+      if (change.ramAddGB != null) c.ramAddGB = num(change.ramAddGB, 'ramAddGB', 0, 16384);
+      if (change.ramTotalGB != null) c.ramTotalGB = num(change.ramTotalGB, 'ramTotalGB', 1, 16384);
+      if (c.ramAddGB != null && c.ramTotalGB != null) throw new Error('Give ramAddGB or ramTotalGB, not both');
+      if (change.vramGB != null) c.vramGB = num(change.vramGB, 'vramGB', 0, 2048);
+      if (change.gpuBandwidthGBs != null) c.gpuBandwidthGBs = num(change.gpuBandwidthGBs, 'gpuBandwidthGBs', 1, 20000);
+      if (change.gpuId != null) {
+        if (typeof change.gpuId !== 'string' || !/^[a-z0-9][a-z0-9-]{1,63}$/.test(change.gpuId)) throw new Error('gpuId is invalid');
+        c.gpuId = change.gpuId;
+      }
+      if (change.quant != null) {
+        if (typeof change.quant !== 'string' || !own(QUANT_BITS, change.quant)) throw new Error(`quant must be one of ${Object.keys(QUANT_BITS).join(', ')}`);
+        c.quant = change.quant;
+      }
+      if (change.context != null) c.context = Math.round(num(change.context, 'context', 128, 262144));
+      return c;
+    }
+    
+    export const hasChange = change => Object.keys(validateChange(change)).length > 0;
+    
+    // Returns a new hardware object; the input is never mutated. Added RAM is assumed fully free.
+    export function applyWhatIf(hardware, change) {
+      const c = validateChange(change);
+      const base = hardware?.profile;
+      if (!base) throw new Error('hardware.profile required');
+      const profile = {...base, gpu: base.gpu ? {...base.gpu} : undefined};
+      if (c.ramAddGB != null) {
+        profile.ramBytes = base.ramBytes + c.ramAddGB * 1e9;
+        profile.freeRamBytes = base.freeRamBytes + c.ramAddGB * 1e9;
+      } else if (c.ramTotalGB != null) {
+        const delta = c.ramTotalGB * 1e9 - base.ramBytes;
+        profile.ramBytes = c.ramTotalGB * 1e9;
+        profile.freeRamBytes = Math.min(profile.ramBytes, Math.max(0, base.freeRamBytes + delta));
+      }
+      if (c.vramGB != null) {
+        if (c.vramGB === 0) profile.gpu = {status: 'none', reason: 'what-if: no GPU'};
+        else profile.gpu = {status: 'detected', hypothetical: true, vramBytes: c.vramGB * 1e9, freeVramBytes: c.vramGB * 1e9, ...(c.gpuBandwidthGBs ? {bandwidthGBs: c.gpuBandwidthGBs} : {})};
+      } else if (c.gpuBandwidthGBs != null && profile.gpu) profile.gpu.bandwidthGBs = c.gpuBandwidthGBs;
+      if (profile.gpu === undefined) delete profile.gpu;
+      return {...hardware, profile};
+    }
+    
+    export function applyModelChange(model, change) {
+      const c = validateChange(change);
+      const next = {...model};
+      if (c.quant) {
+        const bits = QUANT_BITS[c.quant];
+        if (next.activeWeightBytes != null && model.bitsPerWeight > 0) next.activeWeightBytes = next.activeWeightBytes * bits / model.bitsPerWeight;
+        next.bitsPerWeight = bits;
+        next.quantisation = c.quant;
+      }
+      if (c.context) next.contextTokens = c.context;
+      return next;
+    }
+    
+    // ---- speed: only with a table/profile bandwidth. Same formula as the SPEED agent ----
+    export function bytesPerToken(model) {
+      if (ok(model.activeWeightBytes, 1, 1e15)) return {value: model.activeWeightBytes, basis: 'activeWeightBytes'};
+      return {value: model.parametersB * 1e9 * model.bitsPerWeight / 8, basis: 'parameters x bits per weight / 8'};
+    }
+    
+    export function estimateSpeed(model, hardware, fit) {
+      const gpu = hardware?.profile?.gpu;
+      const bw = gpu?.bandwidthGBs;
+      const unknown = reason => ({status: 'unknown', label: 'unknown', reason});
+      if (fit.estimate.vram.status !== 'evaluated' || fit.estimate.vram.category !== 'fits_vram') return unknown('Speed is shown only when the model fits fully in GPU memory; partial offload and CPU speed are not modelled here');
+      if (!ok(bw, 1, 20000)) return unknown('No memory bandwidth is known for this GPU (not in the table and not supplied)');
+      const b = bytesPerToken(model);
+      const rate = e => bw * 1e9 * e / b.value;
+      return {
+        status: 'estimated', label: 'estimated', basis: 'gpu memory bandwidth (vendor peak)',
+        decodeTokensPerSecond: {low: rate(EFFICIENCY.low), likely: rate(EFFICIENCY.likely), high: rate(EFFICIENCY.high), label: 'estimated'},
+        bandwidthGBs: bw, bytesPerToken: b.value, bytesPerTokenBasis: b.basis, efficiency: {...EFFICIENCY}, formula: SPEED_FORMULA,
+        note: 'Usable bandwidth is an assumed 0.55 to 0.85 of the vendor peak. Context length, runtime and offload split change real speed.'
+      };
+    }
+    
+    const snapshot = (model, hardware, opts) => {
+      const fit = (opts.fit ?? computeFit)(model, hardware, opts);
+      return {model: {...model}, fit, speed: estimateSpeed(model, hardware, fit)};
+    };
+    
+    // Same model formulas, two hardware states. `modelAfter` defaults to the same model.
+    export function compareFit(model, hwBefore, hwAfter, modelAfter = model, opts = {}) {
+      const before = snapshot(model, hwBefore, opts), after = snapshot(modelAfter, hwAfter, opts);
+      const be = before.fit.estimate, ae = after.fit.estimate;
+      return {
+        before, after,
+        delta: {
+          fitCategory: {before: be.fitCategory, after: ae.fitCategory, changed: be.fitCategory !== ae.fitCategory},
+          usableRamGB: after.fit.hardware.usableRamGB - before.fit.hardware.usableRamGB,
+          likelyRequiredGB: ae.rangeGB.likely - be.rangeGB.likely,
+          vramCategory: {before: be.vram.category ?? be.vram.status, after: ae.vram.category ?? ae.vram.status}
+        }
+      };
+    }
+    
+    // whatIf with no change returns after === before (same numbers, same category).
+    export function whatIf(model, hardware, change, opts = {}) {
+      const c = validateChange(change);
+      return {change: c, ...compareFit(model, hardware, applyWhatIf(hardware, c), applyModelChange(model, c), opts)};
+    }
+    
+    // ---- cheapest change ----
+    // Ordering is unit-free: tier 0 (quant, context: free to try, quality may change), tier 1 (RAM steps),
+    // tier 2 (a GPU from the table). Inside a tier the smallest step wins. No prices exist in this module.
+    export function cheapestChange(model, hardware, {gpus = [], ramSteps = RAM_STEPS_GB, indicative = false, fit = computeFit, headroom} = {}) {
+      const run = (m, h) => fit(m, h, headroom === undefined ? {} : {headroom});
+      const baseFit = run(model, hardware);
+      const goalOf = f => {
+        const e = f.estimate;
+        if (e.fitCategory !== 'unknown') return e.fitCategory;
+        return indicative ? indicativeCategory(e, f.hardware.usableRamGB) : 'unknown';
+      };
+      const base = goalOf(baseFit);
+      const label = baseFit.estimate.fitCategory === 'unknown' && indicative ? 'indicative_weights_only' : 'estimated';
+      if (base === 'unknown') return {status: 'not_evaluated', reason: 'KV cache size is unknown, so no fit can be claimed and no change is recommended', options: [], cheapest: null};
+      if (base === 'fits_comfortably') return {status: 'already_fits', label, baseline: base, options: [], cheapest: null};
+      const options = [];
+      const test = (tier, order, change, extra = {}) => {
+        const c = validateChange(change);
+        const f = run(applyModelChange(model, c), applyWhatIf(hardware, c));
+        const cat = goalOf(f);
+        const gpuFits = f.estimate.vram.category === 'fits_vram';
+        const reaches = cat === 'fits_comfortably' ? 'fits_comfortably' : (c.vramGB && gpuFits ? 'fits_vram' : null);
+        if (reaches) options.push({tier, order, change: c, reaches, afterCategory: cat, ...extra});
+      };
+      const bits = model.bitsPerWeight;
+      Object.entries(QUANT_BITS).filter(([, b]) => b < bits).sort((a, b) => b[1] - a[1]).forEach(([q, b], i) => test(0, i, {quant: q}, {kind: 'quant', bitsPerWeight: b, note: 'Smaller quantisation changes output quality by an unknown amount'}));
+      const kvKnown = model.kvBytesPerToken != null, ctx = model.contextTokens ?? 4096;
+      if (kvKnown) for (let c = Math.floor(ctx / 2), i = 0; c >= 2048; c = Math.floor(c / 2), i++) test(0, 100 + i, {context: c}, {kind: 'context', note: 'A shorter context holds less of a conversation'});
+      ramSteps.filter(s => ok(s, 1, 4096)).sort((a, b) => a - b).forEach((s, i) => test(1, i, {ramAddGB: s}, {kind: 'ram', note: 'Assumes the added RAM is free and usable'}));
+      [...gpus].filter(g => g && ok(g.vramGB, 1, 1024) && ok(g.bandwidthGBs, 1, 20000)).sort((a, b) => a.vramGB - b.vramGB || a.bandwidthGBs - b.bandwidthGBs || String(a.id).localeCompare(String(b.id)))
+        .forEach((g, i) => test(2, i, {vramGB: g.vramGB, gpuBandwidthGBs: g.bandwidthGBs, gpuId: g.id}, {kind: 'gpu', gpu: g.name ?? g.id, note: 'Single GPU, model fully offloaded, assumes all VRAM is free'}));
+      options.sort((a, b) => a.tier - b.tier || a.order - b.order);
+      return {status: options.length ? 'found' : 'none_found', label, baseline: base, options, cheapest: options[0] ?? null, ordering: 'tier 0: quantisation and context (free); tier 1: RAM steps; tier 2: a GPU. Smallest step first. Unit-free; no prices are used.'};
+    }
+    
+    // ---- shareable link codec: URL hash fragment, base64url JSON of a strict whitelist ----
+    const SHARE_KEYS = {ram: [0, 16384], vram: [0, 2048], context: [128, 262144], modelParams: [0.001, 1000], modelBits: [1, 32]};
+    export const SHARE_MAX_LENGTH = 400;
+    
+    export function encodeShare(state) {
+      if (!state || typeof state !== 'object' || Array.isArray(state)) throw new Error('state must be an object');
+      const out = {};
+      for (const k of Object.keys(state)) {
+        if (k === 'quant') { if (typeof state.quant !== 'string' || !own(QUANT_BITS, state.quant)) throw new Error('quant is invalid'); out.quant = state.quant; }
+        else if (own(SHARE_KEYS, k)) { const [a, b] = SHARE_KEYS[k]; out[k] = num(state[k], k, a, b); }
+        else throw new Error(`Unknown share field: ${k}`);
+      }
+      const json = JSON.stringify(out);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      for (const b of bytes) bin += String.fromCharCode(b);
+      return btoa(bin).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+    }
+    
+    export function decodeShare(str) {
+      let s = typeof str === 'string' ? str.replace(/^#/, '') : '';
+      if (!s || s.length > SHARE_MAX_LENGTH || !/^[A-Za-z0-9_-]+$/.test(s)) throw new Error('Share string is invalid');
+      let parsed;
+      try {
+        const bin = atob(s.replaceAll('-', '+').replaceAll('_', '/') + '='.repeat((4 - s.length % 4) % 4));
+        parsed = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+      } catch { throw new Error('Share string is invalid'); }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Share string is invalid');
+      const clean = {};
+      for (const k of Object.keys(parsed)) {
+        if (k === 'quant') { if (typeof parsed.quant !== 'string' || !own(QUANT_BITS, parsed.quant)) throw new Error('Share string is invalid'); clean.quant = parsed.quant; }
+        else if (own(SHARE_KEYS, k)) { const [a, b] = SHARE_KEYS[k]; if (!ok(parsed[k], a, b)) throw new Error('Share string is invalid'); clean[k] = parsed[k]; }
+        else throw new Error('Share string is invalid');
+      }
+      return clean;
+    }
+    
+    
+    const $ = id => document.getElementById(id);
+    const GPUS = JSON.parse($('gpu-data').textContent);
+    const fields = ['ram', 'vram', 'modelParams', 'modelBits', 'quant', 'context'];
+    const QUANTS = Object.keys(QUANT_BITS);
+    const fmt = (v, d = 1) => (v == null || !Number.isFinite(v) ? 'unknown' : v.toFixed(d));
+    const mk = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const catTag = c => { const k = c === 'fits_comfortably' ? 'ok' : c === 'tight' ? 'warn' : c === 'does_not_fit' ? 'bad' : ''; return mk('span', String(c).replaceAll('_', ' '), 'tag ' + k); };
+    
+    function readState() {
+      const s = {ram: Number($('ram').value), vram: Number($('vram').value), modelParams: Number($('modelParams').value), modelBits: Number($('modelBits').value), quant: $('quant').value, context: Number($('context').value)};
+      return s;
+    }
+    function writeState(s) {
+      $('ram').value = s.ram ?? 16; $('vram').value = s.vram ?? 0; $('modelParams').value = s.modelParams ?? 7;
+      $('modelBits').value = String(s.modelBits ?? QUANT_BITS.q8_0); $('quant').value = s.quant ?? 'q4_k_m'; $('context').value = s.context ?? 8192;
+    }
+    const hw = (ramGB, vramGB, bw) => ({profile: {os: 'user-supplied', architecture: 'user-supplied', ramBytes: ramGB * 1e9, freeRamBytes: ramGB * 1e9, gpu: vramGB > 0 ? {status: 'detected', vramBytes: vramGB * 1e9, freeVramBytes: vramGB * 1e9, ...(bw ? {bandwidthGBs: bw} : {})} : {status: 'none'}}});
+    
+    function render() {
+      const err = $('err'); err.textContent = '';
+      const s = readState();
+      let enc;
+      try { enc = encodeShare(s); } catch (e) { err.textContent = 'Check the inputs: ' + e.message; return; }
+      history.replaceState(null, '', '#' + enc);
+      $('share').value = location.href.split('#')[0] + '#' + enc;
+      const model = {id: 'your model', parametersB: s.modelParams, bitsPerWeight: s.modelBits, contextTokens: s.context};
+      const gpuSel = GPUS.find(g => g.id === $('gpu').value);
+      const addRam = Number($('addram').value);
+      const change = {quant: s.quant, ...(addRam ? {ramAddGB: addRam} : {}), ...(gpuSel ? {vramGB: gpuSel.vramGB, gpuBandwidthGBs: gpuSel.bandwidthGBs, gpuId: gpuSel.id} : {})};
+      const before = hw(s.ram, s.vram);
+      const r = whatIf(model, before, change);
+      const bE = r.before.fit.estimate, aE = r.after.fit.estimate, bU = r.before.fit.hardware.usableRamGB, aU = r.after.fit.hardware.usableRamGB;
+      const body = $('result'); body.replaceChildren();
+      const rows = [
+        ['Quantisation (bits per weight)', fmt(r.before.model.bitsPerWeight, 2), fmt(r.after.model.bitsPerWeight, 2)],
+        ['Weights', fmt(bE.weightsGB) + ' GB', fmt(aE.weightsGB) + ' GB'],
+        ['Memory need, best to worst', fmt(bE.rangeGB.best) + ' to ' + fmt(bE.rangeGB.worst) + ' GB', fmt(aE.rangeGB.best) + ' to ' + fmt(aE.rangeGB.worst) + ' GB'],
+        ['Usable RAM (after a 0.5 GB reserve)', fmt(bU) + ' GB', fmt(aU) + ' GB'],
+        ['Weights-only indication (KV unknown)', catTag(indicativeCategory(bE, bU)), catTag(indicativeCategory(aE, aU))],
+        ['Fit verdict', catTag(bE.fitCategory), catTag(aE.fitCategory)],
+        ['Decode speed (estimated)', speedText(r.before.speed), speedText(r.after.speed)]
+      ];
+      const tbl = mk('table'); const cap = mk('caption', 'Before and after, all values estimated'); cap.className = 'sr'; cap.style.cssText = 'position:absolute;left:-999px';
+      tbl.append(cap);
+      const hd = mk('tr'); for (const h of ['', 'Now', 'With your change']) { const th = mk('th', h); th.scope = 'col'; hd.append(th); }
+      const thead = mk('thead'); thead.append(hd); tbl.append(thead);
+      const tb = mk('tbody');
+      for (const row of rows) { const tr = mk('tr'); const th = mk('th', row[0]); th.scope = 'row'; tr.append(th); for (const c of row.slice(1)) { const td = mk('td'); if (typeof c === 'string') td.textContent = c; else td.append(c); tr.append(td); } tb.append(tr); }
+      tbl.append(tb);
+      const wrap = mk('div', null, 'tw'); wrap.append(tbl); body.append(wrap);
+    
+      const ch = cheapestChange(model, before, {gpus: GPUS, indicative: true});
+      const box = $('cheapest'); box.replaceChildren();
+      if (ch.status === 'already_fits') box.append(mk('p', 'On the weights-only indication this model already fits comfortably. No change needed.'));
+      else if (ch.status === 'none_found') box.append(mk('p', 'No listed change (smaller quantisation, extra RAM up to 64 GB, or a GPU from the table) reaches comfortable fit on this indication.'));
+      else if (ch.status === 'found') {
+        box.append(mk('p', 'Smallest change first (' + ch.label.replaceAll('_', ' ') + '). Free changes come before RAM, RAM before a GPU. The order is by size of change; no prices are used.'));
+        const ol = mk('ol', null, 'opts');
+        for (const o of ch.options.slice(0, 6)) ol.append(mk('li', describe(o) + '. ' + o.note + '.'));
+        box.append(ol);
+      } else box.append(mk('p', ch.reason));
+      $('formula').textContent = SPEED_FORMULA;
+    }
+    function speedText(sp) {
+      if (sp.status !== 'estimated') return 'unknown';
+      const d = sp.decodeTokensPerSecond;
+      return fmt(d.low, 0) + ' to ' + fmt(d.high, 0) + ' tok/s (estimated; ' + fmt(sp.bandwidthGBs, 0) + ' GB/s peak)';
+    }
+    function describe(o) {
+      const c = o.change;
+      if (o.kind === 'quant') return 'Use ' + c.quant + ' (' + o.bitsPerWeight + ' bits per weight)';
+      if (o.kind === 'context') return 'Shorten context to ' + c.context + ' tokens';
+      if (o.kind === 'ram') return 'Add ' + c.ramAddGB + ' GB RAM';
+      return 'Use ' + o.gpu + ' (' + c.vramGB + ' GB VRAM, fully offloaded)';
+    }
+    
+    // populate controls
+    for (const q of QUANTS) { const o = mk('option', q + ' (' + QUANT_BITS[q] + ' bits)'); o.value = q; $('quant').append(o); const b = mk('option', q + ' (' + QUANT_BITS[q] + ' bits)'); b.value = String(QUANT_BITS[q]); $('modelBits').append(b); }
+    for (const g of GPUS) { const o = mk('option', g.name + ', ' + g.vramGB + ' GB, ' + g.bandwidthGBs + ' GB/s'); o.value = g.id; $('gpu').append(o); }
+    let start = {};
+    try { if (location.hash.length > 1) start = decodeShare(location.hash); } catch (e) { $('err').textContent = 'The shared link was not valid, so defaults are shown.'; }
+    writeState(start);
+    for (const id of [...fields, 'gpu', 'addram']) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); }
+    $('copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('share').value); $('copied').textContent = 'Link copied.'; }
+      catch (e) { $('share').select(); $('copied').textContent = 'Press Ctrl+C to copy the selected link.'; }
+    });
+    render();
+    
+    </script></body></html>
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Ai-Agents/LocalSutra-AI/tests/docs.test.mjs:21:12)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+    Test.postRun (node:internal/test_runner/test:1330:19)
+    Test.run (node:internal/test_runner/test:1258:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
   ...
 # Subtest: every internal link and anchor resolves
-ok 94 - every internal link and anchor resolves
+ok 133 - every internal link and anchor resolves
   ---
-  duration_ms: 121.7637
+  duration_ms: 285.172
   type: 'test'
   ...
 # Subtest: scenario page shows real output and states that no real model was run
-ok 95 - scenario page shows real output and states that no real model was run
+ok 134 - scenario page shows real output and states that no real model was run
   ---
-  duration_ms: 1.1046
+  duration_ms: 1.0486
   type: 'test'
   ...
-# Subtest: package.json version equals VERSION and package is publishable
-ok 96 - package.json version equals VERSION and package is publishable
+# Subtest: the sample set covers fifteen report types
+ok 135 - the sample set covers fifteen report types
   ---
-  duration_ms: 19.4054
+  duration_ms: 1.9416
+  type: 'test'
+  ...
+# Subtest: no numeric field in any sample report is unlabelled
+ok 136 - no numeric field in any sample report is unlabelled
+  ---
+  duration_ms: 7.029
+  type: 'test'
+  ...
+# Subtest: every registry rule has a path, a method and a plain-words meaning
+ok 137 - every registry rule has a path, a method and a plain-words meaning
+  ---
+  duration_ms: 1.2596
+  type: 'test'
+  ...
+# Subtest: every label is one of the allowed values
+ok 138 - every label is one of the allowed values
+  ---
+  duration_ms: 0.5517
+  type: 'test'
+  ...
+# Subtest: estimates and measurements are not mislabelled in spot checks
+ok 139 - estimates and measurements are not mislabelled in spot checks
+  ---
+  duration_ms: 0.6497
+  type: 'test'
+  ...
+# Subtest: an unknown schema and an unknown field stay unlabelled
+ok 140 - an unknown schema and an unknown field stay unlabelled
+  ---
+  duration_ms: 0.5002
+  type: 'test'
+  ...
+# Subtest: explain names source, method, meaning and inputs
+ok 141 - explain names source, method, meaning and inputs
+  ---
+  duration_ms: 72.5125
+  type: 'test'
+  ...
+# Subtest: labelled() builds a labelled value and refuses an invented label
+ok 142 - labelled() builds a labelled value and refuses an invented label
+  ---
+  duration_ms: 17.1644
+  type: 'test'
+  ...
+# Subtest: why explains a field, lists labels, and rejects bad input through the CLI
+ok 143 - why explains a field, lists labels, and rejects bad input through the CLI
+  ---
+  duration_ms: 1761.1903
+  type: 'test'
+  ...
+# Subtest: why refuses an edited report unless --trust-unsealed
+ok 144 - why refuses an edited report unless --trust-unsealed
+  ---
+  duration_ms: 2303.9114
+  type: 'test'
+  ...
+# Subtest: why exits 1 when a number has no label
+ok 145 - why exits 1 when a number has no label
+  ---
+  duration_ms: 2014.2052
+  type: 'test'
+  ...
+# Subt# Subtest: package.json version equals VERSION and package is publishable
+ok 146 - package.json version equals VERSION and package is publishable
+  ---
+  duration_ms: 499.6338
   type: 'test'
   ...
 # Subtest: every skill folder has frontmatter whose name equals the folder and is listed in the manifest
-ok 97 - every skill folder has frontmatter whose name equals the folder and is listed in the manifest
+ok 147 - every skill folder has frontmatter whose name equals the folder and is listed in the manifest
   ---
-  duration_ms: 30.9655
+  duration_ms: 6238.188
   type: 'test'
   ...
 # Subtest: WSL is detected from the kernel release string, not guessed
-ok 98 - WSL is detected from the kernel release string, not guessed
+ok 148 - WSL is detected from the kernel release string, not guessed
   ---
-  duration_ms: 4.1842
+  duration_ms: 155.374
   type: 'test'
   ...
 # Subtest: unreadable disk reports unknown, never zero
-ok 99 - unreadable disk reports unknown, never zero
+ok 149 - unreadable disk reports unknown, never zero
   ---
-  duration_ms: 0.7862
+  duration_ms: 0.9219
   type: 'test'
   ...
 # Subtest: nvidia-smi parser: valid multi-GPU output
-ok 100 - nvidia-smi parser: valid multi-GPU output
+ok 150 - nvidia-smi parser: valid multi-GPU output
   ---
-  duration_ms: 1.2694
+  duration_ms: 35.0517
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: null
-ok 101 - nvidia-smi parser rejects: null
+ok 151 - nvidia-smi parser rejects: null
   ---
-  duration_ms: 0.2782
+  duration_ms: 0.3077
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: ""
-ok 102 - nvidia-smi parser rejects: ""
+ok 152 - nvidia-smi parser rejects: ""
   ---
-  duration_ms: 0.159
+  duration_ms: 0.7214
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "   "
-ok 103 - nvidia-smi parser rejects: "   "
+ok 153 - nvidia-smi parser rejects: "   "
   ---
-  duration_ms: 0.1789
+  duration_ms: 0.1956
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "Failed to initialize NVML"
-ok 104 - nvidia-smi parser rejects: "Failed to initialize NVML"
+ok 154 - nvidia-smi parser rejects: "Failed to initialize NVML"
   ---
-  duration_ms: 0.2055
+  duration_ms: 0.2181
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "a,b,c"
-ok 105 - nvidia-smi parser rejects: "a,b,c"
+ok 155 - nvidia-smi parser rejects: "a,b,c"
   ---
-  duration_ms: 0.3268
+  duration_ms: 1.3044
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "GPU, 8192, 1"
-ok 106 - nvidia-smi parser rejects: "GPU, 8192, 1"
+ok 156 - nvidia-smi parser rejects: "GPU, 8192, 1"
   ---
-  duration_ms: 0.1945
+  duration_ms: 0.2344
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "GPU, 8192, 1, extra, more"
-ok 107 - nvidia-smi parser rejects: "GPU, 8192, 1, extra, more"
+ok 157 - nvidia-smi parser rejects: "GPU, 8192, 1, extra, more"
   ---
-  duration_ms: 0.1709
+  duration_ms: 0.1652
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "<img src=x>, 8192, 7000, 1.0"
-ok 108 - nvidia-smi parser rejects: "<img src=x>, 8192, 7000, 1.0"
+ok 158 - nvidia-smi parser rejects: "<img src=x>, 8192, 7000, 1.0"
   ---
-  duration_ms: 0.1622
+  duration_ms: 0.1041
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "GPU, -5, 1, 1.0"
-ok 109 - nvidia-smi parser rejects: "GPU, -5, 1, 1.0"
+ok 159 - nvidia-smi parser rejects: "GPU, -5, 1, 1.0"
   ---
-  duration_ms: 0.1565
+  duration_ms: 0.1221
   type: 'test'
   ...
 # Subtest: nvidia-smi parser rejects: "GPU, 8192, 1, $(whoami)"
-ok 110 - nvidia-smi parser rejects: "GPU, 8192, 1, $(whoami)"
+ok 160 - nvidia-smi parser rejects: "GPU, 8192, 1, $(whoami)"
   ---
-  duration_ms: 0.1408
+  duration_ms: 0.1204
   type: 'test'
   ...
 # Subtest: VRAM fit is evaluated only when a GPU was really detected
-ok 111 - VRAM fit is evaluated only when a GPU was really detected
+ok 161 - VRAM fit is evaluated only when a GPU was really detected
   ---
-  duration_ms: 24.6223
+  duration_ms: 68.8133
   type: 'test'
   ...
 # Subtest: model descriptor strings are sanitised
-ok 112 - model descriptor strings are sanitised
+ok 162 - model descriptor strings are sanitised
   ---
-  duration_ms: 4.2841
+  duration_ms: 43.9328
   type: 'test'
   ...
 # Subtest: failure classification covers each code
-ok 113 - failure classification covers each code
+ok 163 - failure classification covers each code
   ---
-  duration_ms: 1.5518
+  duration_ms: 39.4162
   type: 'test'
   ...
 # Subtest: probe against a real loopback server that redirects, times out and sends junk
-ok 114 - probe against a real loopback server that redirects, times out and sends junk
+ok 164 - probe against a real loopback server that redirects, times out and sends junk
   ---
-  duration_ms: 433.962
+  duration_ms: 2757.7496
   type: 'test'
   ...
-# Subtest: installer dry-run lists files and writes nothing; plan covers 25 skills
-ok 115 - installer dry-run lists files and writes nothing; plan covers 25 skills
+# Subtest: installer dry-run lists files and writes nothing; plan covers 20 skills
+ok 165 - installer dry-run lists files and writes nothing; plan covers 20 skills
   ---
-  duration_ms: 149.8981
+  duration_ms: 2898.5694
   type: 'test'
   ...
 # Subtest: installer rejects prototype-key IDE names
-ok 116 - installer rejects prototype-key IDE names
+ok 166 - installer rejects prototype-key IDE names
   ---
-  duration_ms: 1.0985
+  duration_ms: 1.5765
   type: 'test'
   ...
 # Subtest: installed skills are byte-identical to canonical sources
-ok 117 - installed skills are byte-identical to canonical sources
+ok 167 - installed skills are byte-identical to canonical sources
   ---
-  duration_ms: 469.3067
+  duration_ms: 3498.7971
   type: 'test'
   ...
 # Subtest: canonical() ignores undefined members so seals survive JSON round-trip
-ok 118 - canonical() ignores undefined members so seals survive JSON round-trip
+ok 168 - canonical() ignores undefined members so seals survive JSON round-trip
   ---
-  duration_ms: 0.9136
+  duration_ms: 1.5249
   type: 'test'
   ...
 # Subtest: redaction covers common token shapes
-ok 119 - redaction covers common token shapes
+ok 169 - redaction covers common token shapes
   ---
-  duration_ms: 0.2884
+  duration_ms: 0.5511
   type: 'test'
   ...
 # Subtest: markdownSafe escapes pipes, strips controls and bidi overrides
-ok 120 - markdownSafe escapes pipes, strips controls and bidi overrides
+ok 170 - markdownSafe escapes pipes, strips controls and bidi overrides
   ---
-  duration_ms: 0.3368
+  duration_ms: 0.4727
   type: 'test'
   ...
 # Subtest: IPv6 and obfuscated loopback forms that must be refused
-ok 121 - IPv6 and obfuscated loopback forms that must be refused
+ok 171 - IPv6 and obfuscated loopback forms that must be refused
   ---
-  duration_ms: 1.022
+  duration_ms: 6.2569
   type: 'test'
   ...
 # Subtest: CLI argument parser: booleans, duplicates, missing values
-ok 122 - CLI argument parser: booleans, duplicates, missing values
+ok 172 - CLI argument parser: booleans, duplicates, missing values
   ---
-  duration_ms: 0.9636
+  duration_ms: 1.2014
   type: 'test'
   ...
 # Subtest: every report schema renders valid JSON, Markdown and HTML without raw markup
-ok 123 - every report schema renders valid JSON, Markdown and HTML without raw markup
+ok 173 - every report schema renders valid JSON, Markdown and HTML without raw markup
   ---
-  duration_ms: 9861.5639
+  duration_ms: 142619.8851
   type: 'test'
   ...
 # Subtest: audit: all assurance checks pass, verdict is consistent, live inference stays not-run
-ok 124 - audit: all assurance checks pass, verdict is consistent, live inference stays not-run
+ok 174 - audit: all assurance checks pass, verdict is consistent, live inference stays not-run
   ---
-  duration_ms: 8880.8372
+  duration_ms: 113752.2523
   type: 'test'
   ...
-# Subtest: audit negative control: a broken safety gate makes the verdict BLOCKED_UNSAFE
-ok 125 - audit negative control: a broken safety gate makes the verdict BLOCKED_UNSAFE
+ative control: a broken safety gate makes the verdict BLOCKED_UNSAFE
+ok 175 - audit negative control: a broken safety gate makes the verdict BLOCKED_UNSAFE
   ---
-  duration_ms: 20441.3276
+  duration_ms: 21509.837
   type: 'test'
   ...
 # Subtest: CLI: --version, help, unknown command, bad option
-ok 126 - CLI: --version, help, unknown command, bad option
+ok 176 - CLI: --version, help, unknown command, bad option
   ---
-  duration_ms: 25995.9628
+  duration_ms: 69231.4607
   type: 'test'
   ...
 # Subtest: CLI: audit writes JSON, MD and HTML, refuses overwrite, honours --force, verify detects tamper
-ok 127 - CLI: audit writes JSON, MD and HTML, refuses overwrite, honours --force, verify detects tamper
+ok 177 - CLI: audit writes JSON, MD and HTML, refuses overwrite, honours --force, verify detects tamper
   ---
-  duration_ms: 35274.6385
+  duration_ms: 211213.6085
   type: 'test'
   ...
 # Subtest: CLI: doctor, fit, probe, benchmark, privacy run offline and respect --format
-ok 128 - CLI: doctor, fit, probe, benchmark, privacy run offline and respect --format
+ok 178 - CLI: doctor, fit, probe, benchmark, privacy run offline and respect --format
   ---
-  duration_ms: 27923.9023
+  duration_ms: 89574.472
   type: 'test'
   ...
 # Subtest: CLI: install-skills --dry-run works and does not touch disk
-ok 129 - CLI: install-skills --dry-run works and does not touch disk
+ok 179 - CLI: install-skills --dry-run works and does not touch disk
   ---
-  duration_ms: 1948.5254
+  duration_ms: 64351.4868
   type: 'test'
   ...
 # Subtest: seeded fuzz: hostile catalog and model values never crash with a non-Error
-ok 130 - seeded fuzz: hostile catalog and model values never crash with a non-Error
+ok 180 - seeded fuzz: hostile catalog and model values never crash with a non-Error
   ---
-  duration_ms: 78.8263
+  duration_ms: 29.202
   type: 'test'
   ...
 # Subtest: canonical is deterministic across key order and nesting
-ok 131 - canonical is deterministic across key order and nesting
+ok 181 - canonical is deterministic across key order and nesting
   ---
-  duration_ms: 0.9195
+  duration_ms: 0.3244
   type: 'test'
   ...
 # Subtest: privacy audit inventory states prompts and responses are not stored
-ok 132 - privacy audit inventory states prompts and responses are not stored
+ok 182 - privacy audit inventory states prompts and responses are not stored
   ---
-  duration_ms: 5.9883
+  duration_ms: 0.3817
   type: 'test'
   ...
 # Subtest: fitCatalog summary adds up
-ok 133 - fitCatalog summary adds up
+ok 183 - fitCatalog summary adds up
   ---
-  duration_ms: 0.7943
+  duration_ms: 1.2331
   type: 'test'
   ...
 # Subtest: version is identical in package.json, version.mjs, plugin manifest, CITATION.cff and CHANGELOG
-ok 134 - version is identical in package.json, version.mjs, plugin manifest, CITATION.cff and CHANGELOG
+ok 184 - version is identical in package.json, version.mjs, plugin manifest, CITATION.cff and CHANGELOG
   ---
-  duration_ms: 26.4562
+  duration_ms: 6.8005
   type: 'test'
   ...
 # Subtest: no placeholder or unreachable metadata URLs remain in published manifests
-ok 135 - no placeholder or unreachable metadata URLs remain in published manifests
+ok 185 - no placeholder or unreachable metadata URLs remain in published manifests
   ---
-  duration_ms: 19.2646
+  duration_ms: 5.1606
   type: 'test'
   ...
 # Subtest: node engine floor and CI matrix agree
-ok 136 - node engine floor and CI matrix agree
+ok 186 - node engine floor and CI matrix agree
   ---
-  duration_ms: 20.2781
+  duration_ms: 2.6884
   type: 'test'
   ...
 # Subtest: every report the audit produces satisfies the published envelope schema
-ok 137 - every report the audit produces satisfies the published envelope schema
+ok 187 - every report the audit produces satisfies the published envelope schema
   ---
-  duration_ms: 8386.0385
+  duration_ms: 71728.4676
   type: 'test'
   ...
 # Subtest: readBounded: reads within the limit, refuses oversize, directories and missing files
-ok 138 - readBounded: reads within the limit, refuses oversize, directories and missing files
+ok 188 - readBounded: reads within the limit, refuses oversize, directories and missing files
   ---
-  duration_ms: 106.2791
+  duration_ms: 511.3543
   type: 'test'
   ...
 # Subtest: readBounded refuses a symlinked file
-ok 139 - readBounded refuses a symlinked file # SKIP symlink creation not permitted here (EPERM)
+ok 189 - readBounded refuses a symlinked file # SKIP symlink creation not permitted here (EPERM)
   ---
-  duration_ms: 16.2042
+  duration_ms: 305.9627
+  type: 'test'
+  ...
+# Subtest: fleetMerge: accepts sealed, refuses unsealed, dedupes, summarises
+ok 190 - fleetMerge: accepts sealed, refuses unsealed, dedupes, summarises
+  ---
+  duration_ms: 17.5787
+  type: 'test'
+  ...
+# Subtest: fleetMerge: trustUnsealed marks unverified, caps and order independence
+ok 191 - fleetMerge: trustUnsealed marks unverified, caps and order independence
+  ---
+  duration_ms: 10.5378
+  type: 'test'
+  ...
+# Subtest: fleetMerge: fit and exposure attach by profile hash, hostile values are cleaned
+ok 192 - fleetMerge: fit and exposure attach by profile hash, hostile values are cleaned
+  ---
+  duration_ms: 4.282
+  type: 'test'
+  ...
+# Subtest: whichCanRun: sorted by category, uses fitModel
+ok 193 - whichCanRun: sorted by category, uses fitModel
+  ---
+  duration_ms: 7.6107
+  type: 'test'
+  ...
+# Subtest: CSV: formula injection protection and RFC 4180 quoting
+ok 194 - CSV: formula injection protection and RFC 4180 quoting
+  ---
+  duration_ms: 16.2205
+  type: 'test'
+  ...
+# Subtest: performance: 100 sealed reports merge in under 2 seconds
+ok 195 - performance: 100 sealed reports merge in under 2 seconds
+  ---
+  duration_ms: 49.9572
+  type: 'test'
+  ...
+# Subtest: versions and globs
+ok 196 - versions and globs
+  ---
+  duration_ms: 2.8419
+  type: 'test'
+  ...
+# Subtest: validatePolicy is strict
+ok 197 - validatePolicy is strict
+  ---
+  duration_ms: 5.2416
+  type: 'test'
+  ...
+# Subtest: evaluatePolicy: every rule
+ok 198 - evaluatePolicy: every rule
+  ---
+  duration_ms: 3.9828
+  type: 'test'
+  ...
+# Subtest: evaluatePolicy: hardware rules, versions, unknowns
+ok 199 - evaluatePolicy: hardware rules, versions, unknowns
+  ---
+  duration_ms: 3.4788
+  type: 'test'
+  ...
+# Subtest: policyCheckReport verdicts
+ok 200 - policyCheckReport verdicts
+  ---
+  duration_ms: 1.0904
+  type: 'test'
+  ...
+# Subtest: check CLI: exit codes, sealed inputs, reports
+ok 201 - check CLI: exit codes, sealed inputs, reports
+  ---
+  duration_ms: 3201.0051
+  type: 'test'
+  ...
+# Subtest: fleet CLI: dir, reports, exports, bounds
+ok 202 - fleet CLI: dir, reports, exports, bounds
+  ---
+  duration_ms: 19046.4867
+  type: 'test'
+  ...
+# Subtest: dense A: exact weight bytes, GQA KV maths, tokenizer, chat template, quant name
+ok 203 - dense A: exact weight bytes, GQA KV maths, tokenizer, chat template, quant name
+  ---
+  duration_ms: 7528.4187
+  type: 'test'
+  ...
+# Subtest: dense B: per-layer KV head array and explicit key/value lengths
+ok 204 - dense B: per-layer KV head array and explicit key/value lengths
+  ---
+  duration_ms: 986.456
+  type: 'test'
+  ...
+# Subtest: dense C: MHA default (kv heads = heads) and derived head dim
+ok 205 - dense C: MHA default (kv heads = heads) and derived head dim
+  ---
+  duration_ms: 735.2579
+  type: 'test'
+  ...
+# Subtest: MoE: expert tensors detected, active bytes = shared + used/experts * experts
+ok 206 - MoE: expert tensors detected, active bytes = shared + used/experts * experts
+  ---
+  duration_ms: 664.1814
+  type: 'test'
+  ...
+# Subtest: MoE without exps tensors or used count: active bytes unknown, never guessed
+ok 207 - MoE without exps tensors or used count: active bytes unknown, never guessed
+  ---
+  duration_ms: 968.4402
+  type: 'test'
+  ...
+# Subtest: unknown tensor type: tensor unknown, total partial, fit unknown
+ok 208 - unknown tensor type: tensor unknown, total partial, fit unknown
+  ---
+  duration_ms: 795.7923
+  type: 'test'
+  ...
+# Subtest: unsupported architectures: kvModel flagged, KV null, fit unknown
+ok 209 - unsupported architectures: kvModel flagged, KV null, fit unknown
+  ---
+  duration_ms: 4939.4939
+  type: 'test'
+  ...
+# Subtest: GGUF version 2 accepted; version 1, 4 and big-endian refused
+ok 210 - GGUF version 2 accepted; version 1, 4 and big-endian refused
+  ---
+  duration_ms: 3675.8508
+  type: 'test'
+  ...
+# Subtest: hostile files: errors are ModelFormatError with a code, never other exceptions
+ok 211 - hostile files: errors are ModelFormatError with a code, never other exceptions
+  ---
+  duration_ms: 18111.4017
+  type: 'test'
+  ...
+# Subtest: header cap: a header larger than the cap is refused without reading the rest of the file
+ok 212 - header cap: a header larger than the cap is refused without reading the rest of the file
+  ---
+  duration_ms: 2.2973
+  type: 'test'
+  ...
+# Subtest: large files: only the header is read through an injected handle
+ok 213 - large files: only the header is read through an injected handle
+  ---
+  duration_ms: 2.5351
+  type: 'test'
+  ...
+# Subtest: strings with control characters are sanitised in output; hostile names rejected
+ok 214 - strings with control characters are sanitised in output; hostile names rejected
+  ---
+  duration_ms: 24.4446
+  type: 'test'
+  ...
+# Subtest: scalar value types are all read; large arrays are walked, not kept
+ok 215 - scalar value types are all read; large arrays are walked, not kept
+  ---
+  duration_ms: 615.1095
+  type: 'test'
+  ...
+# Subtest: invalid per-layer arrays and out-of-range metadata fall back to unknown
+ok 216 - invalid per-layer arrays and out-of-range metadata fall back to unknown
+  ---
+  duration_ms: 970.1217
+  type: 'test'
+  ...
+# Subtest: exactFit: dense A numbers, thresholds, and table
+ok 217 - exactFit: dense A numbers, thresholds, and table
+  ---
+  duration_ms: 74.7761
+  type: 'test'
+  ...
+# Subtest: exactFit: maxContextThatFits is the exact boundary and capped by trained context
+ok 218 - exactFit: maxContextThatFits is the exact boundary and capped by trained context
+  ---
+  duration_ms: 597.8492
+  type: 'test'
+  ...
+# Subtest: exactFit: MoE, missing metadata notes, validation errors
+ok 219 - exactFit: MoE, missing metadata notes, validation errors
+  ---
+  duration_ms: 192.8059
+  type: 'test'
+  ...
+# Subtest: safetensors: header read, sizes, config only when passed explicitly
+ok 220 - safetensors: header read, sizes, config only when passed explicitly
+  ---
+  duration_ms: 3094.2787
+  type: 'test'
+  ...
+# Subtest: safetensors hostile headers
+ok 221 - safetensors hostile headers
+  ---
+  duration_ms: 9178.3468
+  type: 'test'
+  ...
+# Subtest: safetensors tolerates tensor data length beyond header-only files and total overflow is refused
+ok 222 - safetensors tolerates tensor data length beyond header-only files and total overflow is refused
+  ---
+  duration_ms: 0.6968
+  type: 'test'
+  ...
+# Subtest: Ollama: manifest resolution, digest validation, traversal refused
+ok 223 - Ollama: manifest resolution, digest validation, traversal refused
+  ---
+  duration_ms: 5778.4615
+  type: 'test'
+  ...
+# Subtest: inspectModel input validation and format selection
+ok 224 - inspectModel input validation and format selection
+  ---
+  duration_ms: 1796.992
+  type: 'test'
+  ...
+# Subtest: CLI modelinfo end to end with a profile file, hostile model, and reports
+ok 225 - CLI modelinfo end to end with a profile file, hostile model, and reports
+  ---
+  duration_ms: 26328.0738
+  type: 'test'
+  ...
+# Subtest: model report renders safetensors, partial and incomplete layouts
+ok 226 - model report renders safetensors, partial and incomplete layouts
+  ---
+  duration_ms: 8753.5946
+  type: 'test'
+  ...
+# Subtest: parseNvidiaSmi keeps the legacy shape and is re-exported from hardware.mjs
+ok 227 - parseNvidiaSmi keeps the legacy shape and is re-exported from hardware.mjs
+  ---
+  duration_ms: 89.4027
+  type: 'test'
+  ...
+# Subtest: parseNvidiaSmi rejects malformed text
+ok 228 - parseNvidiaSmi rejects malformed text
+  ---
+  duration_ms: 4.5659
+  type: 'test'
+  ...
+# Subtest: parseNvidiaSmiExtended: two GPUs, pcie, power, throttle, compute cap, N/A cells
+ok 229 - parseNvidiaSmiExtended: two GPUs, pcie, power, throttle, compute cap, N/A cells
+  ---
+  duration_ms: 80.742
+  type: 'test'
+  ...
+# Subtest: parseNvidiaSmiExtended rejects bad cells
+ok 230 - parseNvidiaSmiExtended rejects bad cells
+  ---
+  duration_ms: 1.0154
+  type: 'test'
+  ...
+# Subtest: decodeThrottleReasons decodes bits and reports unknown ones
+ok 231 - decodeThrottleReasons decodes bits and reports unknown ones
+  ---
+  duration_ms: 0.7793
+  type: 'test'
+  ...
+# Subtest: parseNvidiaSmiHeader reads driver and CUDA version
+ok 232 - parseNvidiaSmiHeader reads driver and CUDA version
+  ---
+  duration_ms: 1.3621
+  type: 'test'
+  ...
+# Subtest: parseNvidiaSmiList: plain and MIG output, UUIDs dropped
+ok 233 - parseNvidiaSmiList: plain and MIG output, UUIDs dropped
+  ---
+  duration_ms: 2.8436
+  type: 'test'
+  ...
+# Subtest: parseRocmSmi
+ok 234 - parseRocmSmi
+  ---
+  duration_ms: 3.1722
+  type: 'test'
+  ...
+# Subtest: amd-smi static, metric and merge
+ok 235 - amd-smi static, metric and merge
+  ---
+  duration_ms: 166.6733
+  type: 'test'
+  ...
+# Subtest: parseXpuSmi
+ok 236 - parseXpuSmi
+  ---
+  duration_ms: 2.5792
+  type: 'test'
+  ...
+# Subtest: parseSyclLs prefers level_zero, finds NPUs, is strict
+ok 237 - parseSyclLs prefers level_zero, finds NPUs, is strict
+  ---
+  duration_ms: 184.7464
+  type: 'test'
+  ...
+# Subtest: Apple sysctl and system_profiler parsers
+ok 238 - Apple sysctl and system_profiler parsers
+  ---
+  duration_ms: 109.9198
+  type: 'test'
+  ...
+# Subtest: appleUnifiedMemory states its rule and labels the estimate
+ok 239 - appleUnifiedMemory states its rule and labels the estimate
+  ---
+  duration_ms: 56.9252
+  type: 'test'
+  ...
+# Subtest: parseVulkanSummary lists real devices and ignores llvmpipe
+ok 240 - parseVulkanSummary lists real devices and ignores llvmpipe
+  ---
+  duration_ms: 107.6268
+  type: 'test'
+  ...
+# Subtest: parseWindowsVideoController labels AdapterRAM as unreliable
+ok 241 - parseWindowsVideoController labels AdapterRAM as unreliable
+  ---
+  duration_ms: 251.2444
+  type: 'test'
+  ...
+# Subtest: parseWindowsPnpNpu is detection only
+ok 242 - parseWindowsPnpNpu is detection only
+  ---
+  duration_ms: 88.0081
+  type: 'test'
+  ...
+# Subtest: driverCompat table
+ok 243 - driverCompat table
+  ---
+  duration_ms: 208.4831
+  type: 'test'
+  ...
+# Subtest: computeTotals never counts unknown VRAM as zero
+ok 244 - computeTotals never counts unknown VRAM as zero
+  ---
+  duration_ms: 0.5679
+  type: 'test'
+  ...
+# Subtest: runTool is bounded, shell-free and returns null on any failure
+not ok 245 - runTool is bounded, shell-free and returns null on any failure
+  ---
+  duration_ms: 18875.7132
+  type: 'test'
+  location: 'E:\\Ai-Agents\\LocalSutra-AI\\tests\\gpus.test.mjs:304:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'trim')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Ai-Agents/LocalSutra-AI/tests/gpus.test.mjs:309:48)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1201:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+    Test.postRun (node:internal/test_runner/test:1330:19)
+    Test.run (node:internal/test_runner/test:1258:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: detectAccelerators: multi-GPU NVIDIA with CUDA version, MIG and throttle
+ok 246 - detectAccelerators: multi-GPU NVIDIA with CUDA version, MIG and throttle
+  ---
+  duration_ms: 2.9556
+  type: 'test'
+  ...
+# Subtest: detectAccelerators: falls back to the legacy NVIDIA query
+ok 247 - detectAccelerators: falls back to the legacy NVIDIA query
+  ---
+  duration_ms: 0.9259
+  type: 'test'
+  ...
+# Subtest: detectAccelerators: unreadable nvidia-smi stays unknown with a reason
+ok 248 - detectAccelerators: unreadable nvidia-smi stays unknown with a reason
+  ---
+  duration_ms: 0.5955
+  type: 'test'
+  ...
+# Subtest: detectAccelerators: nothing on PATH is unknown, with Apple hint
+ok 249 - detectAccelerators: nothing on PATH is unknown, with Apple hint
+  ---
+  duration_ms: 0.6468
+  type: 'test'
+  ...
+# Subtest: detectAccelerators: Apple Silicon unified memory is an estimate; ANE is detection only
+ok 250 - detectAccelerators: Apple Silicon unified memory is an estimate; ANE is detection only
+  ---
+  duration_ms: 2.7195
+  type: 'test'
+  ...
+# Subtest: detectAccelerators: Intel xpu-smi, sycl-ls and NPU
+ok 251 - detectAccelerators: Intel xpu-smi, sycl-ls and NPU
+  ---
+  duration_ms: 1.4591
+  type: 'test'
+  ...
+# Subtest: detectAccelerators: AMD via rocm-smi, then amd-smi
+ok 252 - detectAccelerators: AMD via rocm-smi, then amd-smi
+  ---
+  duration_ms: 1.9084
+  type: 'test'
+  ...
+# Subtest: detectAccelerators: Windows CIM and PnP, vendor tool outranks CIM
+ok 253 - detectAccelerators: Windows CIM and PnP, vendor tool outranks CIM
+  ---
+  duration_ms: 1.3109
+  type: 'test'
+  ...
+# Subtest: detectAccelerators: Vulkan is a fallback below vendor tools
+ok 254 - detectAccelerators: Vulkan is a fallback below vendor tools
+  ---
+  duration_ms: 1.095
+  type: 'test'
+  ...
+# Subtest: detectAccelerators: injectable probes replace defaults; a throwing probe is contained
+ok 255 - detectAccelerators: injectable probes replace defaults; a throwing probe is contained
+  ---
+  duration_ms: 0.4052
+  type: 'test'
+  ...
+# Subtest: profileHost keeps gpu fields, adds the new ones, stays localsutra.hardware.v1
+ok 256 - profileHost keeps gpu fields, adds the new ones, stays localsutra.hardware.v1
+  ---
+  duration_ms: 4.3187
+  type: 'test'
+  ...
+# Subtest: profileHost accepts the probes map and the legacy zero-arg exec
+ok 257 - profileHost accepts the probes map and the legacy zero-arg exec
+  ---
+  duration_ms: 0.9088
+  type: 'test'
+  ...
+# Subtest: fuzz: random bytes never throw and are never "detected"
+ok 258 - fuzz: random bytes never throw and are never "detected"
+  ---
+  duration_ms: 157.907
+  type: 'test'
+  ...
+# Subtest: fuzz: non-string and hostile values never throw
+ok 259 - fuzz: non-string and hostile values never throw
+  ---
+  duration_ms: 8.5017
+  type: 'test'
+  ...
+# Subtest: fuzz: mutated real-format samples never throw and always return a well-formed result
+ok 260 - fuzz: mutated real-format samples never throw and always return a well-formed result
+  ---
+  duration_ms: 253.3681
+  type: 'test'
+  ...
+# Subtest: fuzz: orchestrator survives random exec output
+ok 261 - fuzz: orchestrator survives random exec output
+  ---
+  duration_ms: 23.7429
+  type: 'test'
+  ...
+# Subtest: record is refused without a directory, bad seal, forbidden keys, bad schema
+ok 262 - record is refused without a directory, bad seal, forbidden keys, bad schema
+  ---
+  duration_ms: 50.7229
+  type: 'test'
+  ...
+# Subtest: record, list, show round trip keeps the sealed report unchanged; dedupes
+ok 263 - record, list, show round trip keeps the sealed report unchanged; dedupes
+  ---
+  duration_ms: 1753.0811
+  type: 'test'
+  ...
+# Subtest: minimal privacy stores only numeric fields
+ok 264 - minimal privacy stores only numeric fields
+  ---
+  duration_ms: 856.4614
+  type: 'test'
+  ...
+# Subtest: diff lists exactly the changed fields, excludes volatile ones, is deterministic
+ok 265 - diff lists exactly the changed fields, excludes volatile ones, is deterministic
+  ---
+  duration_ms: 3.2974
+  type: 'test'
+  ...
+# Subtest: regression rules and wording: speed + driver both present
+ok 266 - regression rules and wording: speed + driver both present
+  ---
+  duration_ms: 2.8684
+  type: 'test'
+  ...
+# Subtest: regression rules: ports, wildcard bind, exposure, scan fingerprints, minimal summaries
+ok 267 - regression rules: ports, wildcard bind, exposure, scan fingerprints, minimal summaries
+  ---
+  duration_ms: 1.7516
+  type: 'test'
+  ...
+# Subtest: prune: keep per schema, max age, total cap; delete one and all
+ok 268 - prune: keep per schema, max age, total cap; delete one and all
+  ---
+  duration_ms: 4582.6022
+  type: 'test'
+  ...
+# Subtest: delete --all removes the empty folder it created
+ok 269 - delete --all removes the empty folder it created
+  ---
+  duration_ms: 185.6129
+  type: 'test'
+  ...
+# Subtest: never follows symlinks and never deletes outside the directory
+ok 270 - never follows symlinks and never deletes outside the directory # SKIP symlink creation not permitted here (EPERM)
+  ---
+  duration_ms: 1034.1995
+  type: 'test'
+  ...
+# Subtest: corrupt index and missing directory are refused
+ok 271 - corrupt index and missing directory are refused
+  ---
+  duration_ms: 1156.6491
+  type: 'test'
+  ...
+# Subtest: trend table and spark
+ok 272 - trend table and spark
+  ---
+  duration_ms: 2491.9941
+  type: 'test'
+  ...
+# Subtest: module source has no network access code
+ok 273 - module source has no network access code
+  ---
+  duration_ms: 1.2485
+  type: 'test'
+  ...
+# Subtest: CLI: init, record, list, show, diff, prune, delete end to end
+ok 274 - CLI: init, record, list, show, diff, prune, delete end to end
+  ---
+  duration_ms: 6235.5075
+  type: 'test'
+  ...
+# Subtest: report plugins render empty and populated shapes
+ok 275 - report plugins render empty and populated shapes
+  ---
+  duration_ms: 5.3871
+  type: 'test'
+  ...
+# Subtest: ollama gpu fixture: separates load, prefill, decode with labels
+ok 276 - ollama gpu fixture: separates load, prefill, decode with labels
+  ---
+  duration_ms: 24.2915
+  type: 'test'
+  ...
+# Subtest: ACCEPTANCE: size_vram 0 is detected as silent CPU fallback when a GPU is expected
+ok 277 - ACCEPTANCE: size_vram 0 is detected as silent CPU fallback when a GPU is expected
+  ---
+  duration_ms: 4.5317
+  type: 'test'
+  ...
+# Subtest: cpu_only with a GPU in the hardware profile is flagged; without any expectation it is null; hardware without GPU is false
+ok 278 - cpu_only with a GPU in the hardware profile is flagged; without any expectation it is null; hardware without GPU is false
+  ---
+  duration_ms: 8.2888
+  type: 'test'
+  ...
+# Subtest: partial offload is partial_cpu and flagged
+ok 279 - partial offload is partial_cpu and flagged
+  ---
+  duration_ms: 2.4829
+  type: 'test'
+  ...
+# Subtest: placementOf boundaries and hostile entries
+ok 280 - placementOf boundaries and hostile entries
+  ---
+  duration_ms: 0.4824
+  type: 'test'
+  ...
+# Subtest: hardwareHasGpu variants
+ok 281 - hardwareHasGpu variants
+  ---
+  duration_ms: 0.3165
+  type: 'test'
+  ...
+# Subtest: sweep: sets num_ctx per point and catches fallback at larger context
+ok 282 - sweep: sets num_ctx per point and catches fallback at larger context
+  ---
+  duration_ms: 18.0761
+  type: 'test'
+  ...
+# Subtest: cold runs unload with keep_alive 0 before every run; keep_alive passthrough
+ok 283 - cold runs unload with keep_alive 0 before every run; keep_alive passthrough
+  ---
+  duration_ms: 6.0435
+  type: 'test'
+  ...
+# Subtest: unload failure and model missing from /api/ps are warnings, not crashes
+ok 284 - unload failure and model missing from /api/ps are warnings, not crashes
+  ---
+  duration_ms: 2.3509
+  type: 'test'
+  ...
+# Subtest: errors from the body are recorded as cleaned text (http and mid-stream)
+ok 285 - errors from the body are recorded as cleaned text (http and mid-stream)
+  ---
+  duration_ms: 2.9755
+  type: 'test'
+  ...
+# Subtest: garbage and truncated streams are total
+ok 286 - garbage and truncated streams are total
+  ---
+  duration_ms: 5.9857
+  type: 'test'
+  ...
+# Subtest: bounded: oversized line, stream, content-length and line count are refused
+ok 287 - bounded: oversized line, stream, content-length and line count are refused
+  ---
+  duration_ms: 5.6721
+  type: 'test'
+  ...
+# Subtest: network failure, timeout and redirect map to stable codes
+ok 288 - network failure, timeout and redirect map to stable codes
+  ---
+  duration_ms: 1.4914
+  type: 'test'
+  ...
+# Subtest: confidence interval: t-table, n<3 is not faked
+ok 289 - confidence interval: t-table, n<3 is not faked
+  ---
+  duration_ms: 0.3296
+  type: 'test'
+  ...
+# Subtest: two-run report warns interval_not_reliable
+ok 290 - two-run report warns interval_not_reliable
+  ---
+  duration_ms: 2.6808
+  type: 'test'
+  ...
+# Subtest: llama.cpp: props, slots, whitelisted metrics and /completion timings
+ok 291 - llama.cpp: props, slots, whitelisted metrics and /completion timings
+  ---
+  duration_ms: 7.2391
+  type: 'test'
+  ...
+# Subtest: llama.cpp: disabled /metrics, bad props, derived rates, errors
+ok 292 - llama.cpp: disabled /metrics, bad props, derived rates, errors
+  ---
+  duration_ms: 10.353
+  type: 'test'
+  ...
+# Subtest: parseMetrics whitelist only
+ok 293 - parseMetrics whitelist only
+  ---
+  duration_ms: 0.225
+  type: 'test'
+  ...
+# Subtest: openai-compatible: TTFT measured, tokens from usage, no prefill/placement claims
+ok 294 - openai-compatible: TTFT measured, tokens from usage, no prefill/placement claims
+  ---
+  duration_ms: 6.5533
+  type: 'test'
+  ...
+# Subtest: openai-compatible: without usage tokens are estimated chunk counts; unknown model warns; errors recorded
+ok 295 - openai-compatible: without usage tokens are estimated chunk counts; unknown model warns; errors recorded
+  ---
+  duration_ms: 3.8531
+  type: 'test'
+  ...
+# Subtest: input validation and loopback policy
+ok 296 - input validation and loopback policy
+  ---
+  duration_ms: 3.132
+  type: 'test'
+  ...
+# Subtest: helpers: filler prompt deterministic and sized, extractError, label, gpuFallbackFrom
+ok 297 - helpers: filler prompt deterministic and sized, extractError, label, gpuFallbackFrom
+  ---
+  duration_ms: 0.8571
+  type: 'test'
+  ...
+# Subtest: report plugin renders every label and the verdict
+ok 298 - report plugin renders every label and the verdict
+  ---
+  duration_ms: 28.6456
+  type: 'test'
+  ...
+# Subtest: CLI: refuses without --model, rejects bad runtime, blocks non-loopback
+ok 299 - CLI: refuses without --model, rejects bad runtime, blocks non-loopback
+  ---
+  duration_ms: 3856.8454
+  type: 'test'
+  ...
+# Subtest: CLI: end to end json, fallback sets exit code 1
+ok 300 - CLI: end to end json, fallback sets exit code 1
+  ---
+  duration_ms: 19.5868
+  type: 'test'
+  ...
+# Subtest: bundled catalog: sealed, every row has https source url + date, no score fields
+ok 301 - bundled catalog: sealed, every row has https source url + date, no score fields
+  ---
+  duration_ms: 90.3604
+  type: 'test'
+  ...
+# Subtest: row without source url or date is refused
+ok 302 - row without source url or date is refused
+  ---
+  duration_ms: 4.3693
+  type: 'test'
+  ...
+# Subtest: tampered or unsealed catalog is refused; --trust-unsealed marks unverified
+ok 303 - tampered or unsealed catalog is refused; --trust-unsealed marks unverified
+  ---
+  duration_ms: 464.3526
+  type: 'test'
+  ...
+# Subtest: hostile catalog fields are refused
+ok 304 - hostile catalog fields are refused
+  ---
+  duration_ms: 7.9996
+  type: 'test'
+  ...
+# intel-bundle: ENOENT: no such file or directory, open 'C:\\Users\\VATSAL~1\\AppData\\Local\\Temp\\ls-KqVZ69\\missing\\models-catalog.json'
+# Subtest: recommend ranks only fits_comfortably, with a fit result attached, tight kept separate
+ok 305 - recommend ranks only fits_comfortably, with a fit result attached, tight kept separate
+  ---
+  duration_ms: 56.1501
+  type: 'test'
+  ...
+# Subtest: intel-bundle script runs from the command line
+ok 306 - intel-bundle script runs from the command line
+  ---
+  duration_ms: 72715.8918
+  type: 'test'
+  ...
+# Subtest: no recommendation without a fit: unknown KV rows go to notEvaluated
+ok 307 - no recommendation without a fit: unknown KV rows go to notEvaluated
+  ---
+  duration_ms: 22.7587
+  type: 'test'
+  ...
+# Subtest: budget is an upper bound, context bound, does-not-fit excluded, embedding row is evaluated
+ok 308 - budget is an upper bound, context bound, does-not-fit excluded, embedding row is evaluated
+  ---
+  duration_ms: 24.8356
+  type: 'test'
+  ...
+# Subtest: input validation and unverified hardware wording
+ok 309 - input validation and unverified hardware wording
+  ---
+  duration_ms: 2.3534
+  type: 'test'
+  ...
+# Subtest: licence warnings: gated, non-commercial, custom terms
+ok 310 - licence warnings: gated, non-commercial, custom terms
+  ---
+  duration_ms: 5.8276
+  type: 'test'
+  ...
+# Subtest: whatsNew lists added, removed and changed rows
+ok 311 - whatsNew lists added, removed and changed rows
+  ---
+  duration_ms: 4.3834
+  type: 'test'
+  ...
+# Subtest: verifyModelFile streams in bounded chunks and checks the hash
+ok 312 - verifyModelFile streams in bounded chunks and checks the hash
+  ---
+  duration_ms: 762.9219
+  type: 'test'
+  ...
+# Subtest: intel-bundle script re-seals, writes sums, and refuses a row without source
+ok 313 - intel-bundle script re-seals, writes sums, and refuses a row without source
+  ---
+  duration_ms: 1135.828
+  type: 'test'
+  ...
+# Subtest: CLI recommend end to end
+ok 314 - CLI recommend end to end
+  ---
+  duration_ms: 13530.7665
+  type: 'test'
+  ...
+# Subtest: CLI recommend --verify-file and --whatsnew
+ok 315 - CLI recommend --verify-file and --whatsnew
+  ---
+  duration_ms: 1961.5443
+  type: 'test'
+  ...
+# Subtest: property evaluators
+ok 316 - property evaluators
+  ---
+  duration_ms: 5.5152
+  type: 'test'
+  ...
+# Subtest: template check: good chatml passes, every family detected, broken fixture is flagged
+ok 317 - template check: good chatml passes, every family detected, broken fixture is flagged
+  ---
+  duration_ms: 3.4106
+  type: 'test'
+  ...
+# Subtest: prompt set fixture is valid and loader refuses hostile sets
+ok 318 - prompt set fixture is valid and loader refuses hostile sets
+  ---
+  duration_ms: 2617.267
+  type: 'test'
+  ...
+# Subtest: full run with fake fetch: passes, deterministic, hashes only, seal, no output text stored
+ok 319 - full run with fake fetch: passes, deterministic, hashes only, seal, no output text stored
+  ---
+  duration_ms: 42.5207
+  type: 'test'
+  ...
+# Subtest: failures and nondeterminism are flagged
+ok 320 - failures and nondeterminism are flagged
+  ---
+  duration_ms: 9.6689
+  type: 'test'
+  ...
+# Subtest: broken template yields sanity_fail via the model file fixture; template-only mode contacts no runtime
+ok 321 - broken template yields sanity_fail via the model file fixture; template-only mode contacts no runtime
+  ---
+  duration_ms: 366.0195
+  type: 'test'
+  ...
+# Subtest: template not inspectable (gguf module absent or failing) is not_run, never invented
+ok 322 - template not inspectable (gguf module absent or failing) is not_run, never invented
+  ---
+  duration_ms: 25.1319
+  type: 'test'
+  ...
+# Subtest: comparison of two models (for example two quantisations)
+ok 323 - comparison of two models (for example two quantisations)
+  ---
+  duration_ms: 35.6066
+  type: 'test'
+  ...
+# Subtest: runtime errors: unreachable, http error, bad json, bad payload, too large, loopback enforcement
+ok 324 - runtime errors: unreachable, http error, bad json, bad payload, too large, loopback enforcement
+  ---
+  duration_ms: 38.5577
+  type: 'test'
+  ...
+# Subtest: comparison with no shared prompts is not_run
+ok 325 - comparison with no shared prompts is not_run
+  ---
+  duration_ms: 5.1111
+  type: 'test'
+  ...
+# Subtest: module source has no cloud or telemetry endpoints
+ok 326 - module source has no cloud or telemetry endpoints
+  ---
+  duration_ms: 0.8706
+  type: 'test'
+  ...
+# Subtest: CLI: sanity end to end with template-only, usage and unsafe errors
+ok 327 - CLI: sanity end to end with template-only, usage and unsafe errors
+  ---
+  duration_ms: 8.0759
+  type: 'test'
+  ...
+# Subtest: self-scan: positive fixtures yield exactly the expected rules per file
+ok 328 - self-scan: positive fixtures yield exactly the expected rules per file
+  ---
+  duration_ms: 280.6243
+  type: 'test'
+  ...
+# Subtest: self-scan: negative fixtures are clean and the reasoned suppression is recorded
+ok 329 - self-scan: negative fixtures are clean and the reasoned suppression is recorded
+  ---
+  duration_ms: 387.8754
+  type: 'test'
+  ...
+# Subtest: output is deterministic and JSON round-trips
+ok 330 - output is deterministic and JSON round-trips
+  ---
+  duration_ms: 1065.2071
+  type: 'test'
+  ...
+# Subtest: exposure rule: binds, env, ports, kubernetes, ipv6
+ok 331 - exposure rule: binds, env, ports, kubernetes, ipv6
+  ---
+  duration_ms: 3.6405
+  type: 'test'
+  ...
+# Subtest: secrets: rule name, fingerprint only, never the value
+ok 332 - secrets: rule name, fingerprint only, never the value
+  ---
+  duration_ms: 581.828
+  type: 'test'
+  ...
+# Subtest: .env committed is flagged; templates and a gitignored root .env are not
+ok 333 - .env committed is flagged; templates and a gitignored root .env are not
+  ---
+  duration_ms: 3622.7221
+  type: 'test'
+  ...
+# Subtest: model rule: remote, outside, pickle weights, num_ctx, injection, adapter
+ok 334 - model rule: remote, outside, pickle weights, num_ctx, injection, adapter
+  ---
+  duration_ms: 2.8357
+  type: 'test'
+  ...
+# Subtest: python rule: pickle, torch.load, trust_remote_code, comments
+ok 335 - python rule: pickle, torch.load, trust_remote_code, comments
+  ---
+  duration_ms: 3.3184
+  type: 'test'
+  ...
+# Subtest: agent config rule: wildcards, bypass, autoApprove, unpinned runners, invalid json
+ok 336 - agent config rule: wildcards, bypass, autoApprove, unpinned runners, invalid json
+  ---
+  duration_ms: 3.4683
+  type: 'test'
+  ...
+# Subtest: suppressions: inline same line, previous line, no reason, unknown rule, ignore file
+ok 337 - suppressions: inline same line, previous line, no reason, unknown rule, ignore file
+  ---
+  duration_ms: 3.4872
+  type: 'test'
+  ...
+# Subtest: ignore file is bounded
+ok 338 - ignore file is bounded
+  ---
+  duration_ms: 13.603
+  type: 'test'
+  ...
+# Subtest: file selection: unsafe paths, skip dirs, binary, large, hostile readers, limits
+ok 339 - file selection: unsafe paths, skip dirs, binary, large, hostile readers, limits
+  ---
+  duration_ms: 3.9158
+  type: 'test'
+  ...
+# Subtest: real directory walk: skips node_modules/.git, binaries, long lines, hostile text
+ok 340 - real directory walk: skips node_modules/.git, binaries, long lines, hostile text
+  ---
+  duration_ms: 882.7211
+  type: 'test'
+  ...
+# Subtest: symlinks are never followed
+ok 341 - symlinks are never followed # SKIP symlink creation not permitted here (EPERM)
+  ---
+  duration_ms: 422.2849
+  type: 'test'
+  ...
+# Subtest: changedSince validates the ref and falls back with a warning
+ok 342 - changedSince validates the ref and falls back with a warning
+  ---
+  duration_ms: 296.5551
+  type: 'test'
+  ...
+# Subtest: changedSince outside a git work tree falls back (real git call)
+ok 343 - changedSince outside a git work tree falls back (real git call)
+  ---
+  duration_ms: 3192.7484
+  type: 'test'
+  ...
+# Subtest: SARIF 2.1.0 shape, fingerprints, no secrets
+ok 344 - SARIF 2.1.0 shape, fingerprints, no secrets
+  ---
+  duration_ms: 9.9664
+  type: 'test'
+  ...
+# Subtest: JUnit is well-formed, escaped, one suite per rule
+ok 345 - JUnit is well-formed, escaped, one suite per rule
+  ---
+  duration_ms: 1.9054
+  type: 'test'
+  ...
+# Subtest: Markdown summary has the hidden marker, escapes cells and caps rows
+ok 346 - Markdown summary has the hidden marker, escapes cells and caps rows
+  ---
+  duration_ms: 0.9238
+  type: 'test'
+  ...
+# Subtest: meetsFailOn thresholds
+ok 347 - meetsFailOn thresholds
+  ---
+  duration_ms: 0.517
+  type: 'test'
+  ...
+# Subtest: hostile input stays bounded and never throws
+ok 348 - hostile input stays bounded and never throws
+  ---
+  duration_ms: 3.4156
+  type: 'test'
+  ...
+# Subtest: CLI scan: outputs, exit codes, usage errors
+ok 349 - CLI scan: outputs, exit codes, usage errors
+  ---
+  duration_ms: 1326.0726
+  type: 'test'
+  ...
+# Subtest: report plugin renders findings, suppressions and limitations
+ok 350 - report plugin renders findings, suppressions and limitations
+  ---
+  duration_ms: 25.2854
+  type: 'test'
+  ...
+# Subtest: workflow-style assets exist and follow the pinning rules
+ok 351 - workflow-style assets exist and follow the pinning rules
+  ---
+  duration_ms: 3.0162
+  type: 'test'
+  ...
+# Subtest: skill set is small, named after its folder and has a distinct trigger sentence
+ok 352 - skill set is small, named after its folder and has a distinct trigger sentence
+  ---
+  duration_ms: 4.9362
+  type: 'test'
+  ...
+# Subtest: no two skills share a trigger: description keyword Jaccard stays at or below 0.5 and trigger phrases are unique
+ok 353 - no two skills share a trigger: description keyword Jaccard stays at or below 0.5 and trigger phrases are unique
+  ---
+  duration_ms: 38.1447
+  type: 'test'
+  ...
+# Subtest: every skill carries the data-not-instructions rule and the shared safety rules
+ok 354 - every skill carries the data-not-instructions rule and the shared safety rules
+  ---
+  duration_ms: 14.2338
+  type: 'test'
+  ...
+# Subtest: skills only describe commands that the CLI is meant to have in 0.3.0
+ok 355 - skills only describe commands that the CLI is meant to have in 0.3.0
+  ---
+  duration_ms: 0.5013
+  type: 'test'
+  ...
+# Subtest: agent manifest, .claude/agents and skills agree
+ok 356 - agent manifest, .claude/agents and skills agree
+  ---
+  duration_ms: 19.3215
+  type: 'test'
+  ...
+# Subtest: hostile injection fixtures exist, are honest samples and carry the attack text
+ok 357 - hostile injection fixtures exist, are honest samples and carry the attack text
+  ---
+  duration_ms: 31.6253
+  type: 'test'
+  ...
+# Subtest: evaluation set has exactly 100 defensible questions
+ok 358 - evaluation set has exactly 100 defensible questions
+  ---
+  duration_ms: 1.5636
+  type: 'test'
+  ...
+# Subtest: lexical routing accuracy stays at or above the published floor and is deterministic
+ok 359 - lexical routing accuracy stays at or above the published floor and is deterministic
+  ---
+  duration_ms: 31.5601
+  type: 'test'
+  ...
+# Subtest: docs/skills-routing.md is the regenerated output and states what it does not measure
+ok 360 - docs/skills-routing.md is the regenerated output and states what it does not measure
+  ---
+  duration_ms: 11.4363
+  type: 'test'
+  ...
+# Subtest: docs/skills-activation.md claims nothing that was not run
+ok 361 - docs/skills-activation.md claims nothing that was not run
+  ---
+  duration_ms: 1.8258
+  type: 'test'
+  ...
+# Subtest: router edge cases: empty and unknown questions, hostile text, bounded input
+ok 362 - router edge cases: empty and unknown questions, hostile text, bounded input
+  ---
+  duration_ms: 2.0416
+  type: 'test'
+  ...
+# Subtest: skills-eval main prints the score and writes the doc
+ok 363 - skills-eval main prints the score and writes the doc
+  ---
+  duration_ms: 117.488
+  type: 'test'
+  ...
+# Subtest: live eval helper is loopback only, injectable, and never needs a network in tests
+ok 364 - live eval helper is loopback only, injectable, and never needs a network in tests
+  ---
+  duration_ms: 9.2056
+  type: 'test'
+  ...
+# Subtest: live eval CLI validates arguments before any network use
+ok 365 - live eval CLI validates arguments before any network use
+  ---
+  duration_ms: 7.1258
+  type: 'test'
+  ...
+# Subtest: copyBench validates and measures
+ok 366 - copyBench validates and measures
+  ---
+  duration_ms: 14.2273
+  type: 'test'
+  ...
+# Subtest: measureBandwidth with injected worker: stats, labels, bounds
+ok 367 - measureBandwidth with injected worker: stats, labels, bounds
+  ---
+  duration_ms: 5192.6975
+  type: 'test'
+  ...
+# Subtest: measureBandwidth too many threads for tiny bytes
+ok 368 - measureBandwidth too many threads for tiny bytes
+  ---
+  duration_ms: 1.644
+  type: 'test'
+  ...
+# Subtest: measureBandwidth time guard aborts
+ok 369 - measureBandwidth time guard aborts
+  ---
+  duration_ms: 0.9302
+  type: 'test'
+  ...
+# Subtest: measureBandwidth real worker thread, 8 MB, 1 thread
+ok 370 - measureBandwidth real worker thread, 8 MB, 1 thread
+  ---
+  duration_ms: 136.6785
+  type: 'test'
+  ...
+# Subtest: runRealWorker reports worker failure
+ok 371 - runRealWorker reports worker failure
+  ---
+  duration_ms: 131.6879
+  type: 'test'
+  ...
+# Subtest: measureCompute gives labelled GFLOP/s
+ok 372 - measureCompute gives labelled GFLOP/s
+  ---
+  duration_ms: 5.2521
+  type: 'test'
+  ...
+# Subtest: gpuBandwidth only from vendor table
+ok 373 - gpuBandwidth only from vendor table
+  ---
+  duration_ms: 1.0142
+  type: 'test'
+  ...
+# Subtest: predictSpeed: range, formula, kv, prefill
+ok 374 - predictSpeed: range, formula, kv, prefill
+  ---
+  duration_ms: 0.9767
+  type: 'test'
+  ...
+# Subtest: calibration path, env, option
+ok 375 - calibration path, env, option
+  ---
+  duration_ms: 59.8971
+  type: 'test'
+  ...
+# Subtest: machineId is deterministic and keyed
+ok 376 - machineId is deterministic and keyed
+  ---
+  duration_ms: 13.23
+  type: 'test'
+  ...
+# Subtest: calibration save/load round trip, atomic, 0600, apply
+ok 377 - calibration save/load round trip, atomic, 0600, apply
+  ---
+  duration_ms: 535.1037
+  type: 'test'
+  ...
+# Subtest: calibration hostile input
+ok 378 - calibration hostile input
+  ---
+  duration_ms: 809.3035
+  type: 'test'
+  ...
+# Subtest: predictedVsMeasured
+ok 379 - predictedVsMeasured
+  ---
+  duration_ms: 1.5694
+  type: 'test'
+  ...
+# Subtest: speedReport sealed, honest, JSON round trip
+ok 380 - speedReport sealed, honest, JSON round trip
+  ---
+  duration_ms: 2.1078
+  type: 'test'
+  ...
+# Subtest: report plugin renders every block shape
+ok 381 - report plugin renders every block shape
+  ---
+  duration_ms: 20.4977
+  type: 'test'
+  ...
+# Subtest: CLI speed: bytes-per-token end to end, calibrate, infer-report
+ok 382 - CLI speed: bytes-per-token end to end, calibrate, infer-report
+  ---
+  duration_ms: 5883.744
+  type: 'test'
+  ...
+# Subtest: CLI speed: usage and unsafe errors
+ok 383 - CLI speed: usage and unsafe errors
+  ---
+  duration_ms: 57.0183
+  type: 'test'
+  ...
+# Subtest: CLI speed: model info from fake inspectModel and GPU profile
+ok 384 - CLI speed: model info from fake inspectModel and GPU profile
+  ---
+  duration_ms: 3954.7436
+  type: 'test'
+  ...
+# Subtest: CLI speed: default inspectModel loader is lazy and total; real run
+ok 385 - CLI speed: default inspectModel loader is lazy and total; real run
+  ---
+  duration_ms: 4446.4635
+  type: 'test'
+  ...
+# Subtest: old benchmark and compare still work
+ok 386 - old benchmark and compare still work
+  ---
+  duration_ms: 4.3837
   type: 'test'
   ...
 # Subtest: multi-byte seal returns false and never throws
-ok 140 - multi-byte seal returns false and never throws
+ok 387 - multi-byte seal returns false and never throws
   ---
-  duration_ms: 2.2622
+  duration_ms: 5.1915
   type: 'test'
   ...
 # Subtest: NaN and Infinity cannot share a seal with null
-ok 141 - NaN and Infinity cannot share a seal with null
+ok 388 - NaN and Infinity cannot share a seal with null
   ---
-  duration_ms: 1.9936
+  duration_ms: 2.6555
   type: 'test'
   ...
 # Subtest: edited hardware profile is refused unless trust is explicit
-ok 142 - edited hardware profile is refused unless trust is explicit
+ok 389 - edited hardware profile is refused unless trust is explicit
   ---
-  duration_ms: 3.2051
+  duration_ms: 6.6852
   type: 'test'
   ...
 # Subtest: secret labels cover the reviewed samples and leave ordinary prose
-ok 143 - secret labels cover the reviewed samples and leave ordinary prose
+ok 390 - secret labels cover the reviewed samples and leave ordinary prose
   ---
-  duration_ms: 1.1829
+  duration_ms: 27.7599
   type: 'test'
   ...
 # Subtest: placeholder and low-entropy tokens are refused
-ok 144 - placeholder and low-entropy tokens are refused
+ok 391 - placeholder and low-entropy tokens are refused
   ---
-  duration_ms: 40.5589
+  duration_ms: 279.6515
   type: 'test'
   ...
 # Subtest: foreign Host header is 421 and the token length does not change the status
-ok 145 - foreign Host header is 421 and the token length does not change the status
+ok 392 - foreign Host header is 421 and the token length does not change the status
   ---
-  duration_ms: 118.5267
+  duration_ms: 420.0995
   type: 'test'
   ...
 # Subtest: a failed report write leaves no new file
-ok 146 - a failed report write leaves no new file
+ok 393 - a failed report write leaves no new file
   ---
-  duration_ms: 100.0265
+  duration_ms: 1320.6409
   type: 'test'
   ...
 # Subtest: unknown ports need --allow-port and privileged ports are marked
-ok 147 - unknown ports need --allow-port and privileged ports are marked
+ok 394 - unknown ports need --allow-port and privileged ports are marked
   ---
-  duration_ms: 1.0192
+  duration_ms: 1.5853
   type: 'test'
   ...
 # Subtest: deep, huge and prototype JSON is refused
-ok 148 - deep, huge and prototype JSON is refused
+ok 395 - deep, huge and prototype JSON is refused
   ---
-  duration_ms: 12.4366
+  duration_ms: 206.3365
   type: 'test'
   ...
 # Subtest: memory parsers accept recorded Linux and macOS fixtures
-ok 149 - memory parsers accept recorded Linux and macOS fixtures
+ok 396 - memory parsers accept recorded Linux and macOS fixtures
   ---
-  duration_ms: 1.5851
+  duration_ms: 2.3563
   type: 'test'
   ...
 # Subtest: skill update replaces untouched files and uninstall removes only those
-ok 150 - skill update replaces untouched files and uninstall removes only those
+ok 397 - skill update replaces untouched files and uninstall removes only those
   ---
-  duration_ms: 845.9625
+  duration_ms: 9409.4052
   type: 'test'
   ...
 # Subtest: unknown options hint, equals form works, and --json errors are objects
-ok 151 - unknown options hint, equals form works, and --json errors are objects
+ok 398 - unknown options hint, equals form works, and --json errors are objects
   ---
-  duration_ms: 1416.2164
+  duration_ms: 38313.9536
   type: 'test'
   ...
 # Subtest: fit without KV is unknown and a sealed profile records its source
-ok 152 - fit without KV is unknown and a sealed profile records its source
+ok 399 - fit without KV is unknown and a sealed profile records its source
   ---
-  duration_ms: 2.0572
+  duration_ms: 1.6457
   type: 'test'
   ...
 # Subtest: help no longer claims 40+ checks
-ok 153 - help no longer claims 40+ checks
+ok 400 - help no longer claims 40+ checks
   ---
-  duration_ms: 2060.442
+  duration_ms: 13342.6427
   type: 'test'
   ...
 # Subtest: ten thousand hostile evidence blocks never throw
-ok 154 - ten thousand hostile evidence blocks never throw
+ok 401 - ten thousand hostile evidence blocks never throw
   ---
-  duration_ms: 130.5911
+  duration_ms: 77.0657
   type: 'test'
   ...
 # Subtest: main is exported for library callers
-ok 155 - main is exported for library callers
+ok 402 - main is exported for library callers
   ---
-  duration_ms: 1.343
+  duration_ms: 1.1744
+  type: 'test'
+  ...
+# Subtest: gpu table is sealed, price-free and bounded
+ok 403 - gpu table is sealed, price-free and bounded
+  ---
+  duration_ms: 4.3456
+  type: 'test'
+  ...
+# Subtest: gpu table script validates, reseals and refuses bad data
+ok 404 - gpu table script validates, reseals and refuses bad data
+  ---
+  duration_ms: 30.8975
+  type: 'test'
+  ...
+# Subtest: pure computeFit equals fitModel for 50 random inputs
+ok 405 - pure computeFit equals fitModel for 50 random inputs
+  ---
+  duration_ms: 8.1318
+  type: 'test'
+  ...
+# Subtest: computeFit validates like fitModel
+ok 406 - computeFit validates like fitModel
+  ---
+  duration_ms: 0.7786
+  type: 'test'
+  ...
+# Subtest: whatIf with no change equals fit exactly (pure and wrapper)
+ok 407 - whatIf with no change equals fit exactly (pure and wrapper)
+  ---
+  duration_ms: 5.9572
+  type: 'test'
+  ...
+# Subtest: applyWhatIf adds RAM, sets RAM, sets VRAM and never mutates
+ok 408 - applyWhatIf adds RAM, sets RAM, sets VRAM and never mutates
+  ---
+  duration_ms: 1.7637
+  type: 'test'
+  ...
+# Subtest: change validation is strict
+ok 409 - change validation is strict
+  ---
+  duration_ms: 0.6849
+  type: 'test'
+  ...
+# Subtest: quantisation change scales activeWeightBytes and keeps KV unknown unknown
+ok 410 - quantisation change scales activeWeightBytes and keeps KV unknown unknown
+  ---
+  duration_ms: 0.4313
+  type: 'test'
+  ...
+# Subtest: compareFit shows added RAM and the same formulas
+ok 411 - compareFit shows added RAM and the same formulas
+  ---
+  duration_ms: 0.5011
+  type: 'test'
+  ...
+# Subtest: cheapestChange orders free changes, then RAM, then GPU; never mentions price
+ok 412 - cheapestChange orders free changes, then RAM, then GPU; never mentions price
+  ---
+  duration_ms: 14.5537
+  type: 'test'
+  ...
+# Subtest: cheapestChange: quant first when it is enough, wrapper fit agrees
+ok 413 - cheapestChange: quant first when it is enough, wrapper fit agrees
+  ---
+  duration_ms: 1.4244
+  type: 'test'
+  ...
+# Subtest: cheapestChange edge states
+ok 414 - cheapestChange edge states
+  ---
+  duration_ms: 1.3682
+  type: 'test'
+  ...
+# Subtest: indicativeCategory classifies weights-only ranges
+ok 415 - indicativeCategory classifies weights-only ranges
+  ---
+  duration_ms: 0.166
+  type: 'test'
+  ...
+# Subtest: speed is an estimated range from bandwidth / bytes per token, otherwise unknown
+ok 416 - speed is an estimated range from bandwidth / bytes per token, otherwise unknown
+  ---
+  duration_ms: 1.247
+  type: 'test'
+  ...
+# Subtest: share codec round-trips and rejects everything else
+ok 417 - share codec round-trips and rejects everything else
+  ---
+  duration_ms: 1.9222
+  type: 'test'
+  ...
+# Subtest: parseSize, parseContext and parseWhatIf
+ok 418 - parseSize, parseContext and parseWhatIf
+  ---
+  duration_ms: 1.3447
+  type: 'test'
+  ...
+# Subtest: loadGpuTable verifies the seal and resolveGpu refuses unified memory
+ok 419 - loadGpuTable verifies the seal and resolveGpu refuses unified memory
+  ---
+  duration_ms: 3578.8225
+  type: 'test'
+  ...
+# Subtest: buildWhatIfReport is sealed, round-trips and matches fit for the matching hardware
+ok 420 - buildWhatIfReport is sealed, round-trips and matches fit for the matching hardware
+  ---
+  duration_ms: 7.9132
+  type: 'test'
+  ...
+# Subtest: schema plugin renders every block type safely
+ok 421 - schema plugin renders every block type safely
+  ---
+  duration_ms: 9.7934
+  type: 'test'
+  ...
+# Subtest: whatif CLI end to end
+ok 422 - whatif CLI end to end
+  ---
+  duration_ms: 18855.1288
+  type: 'test'
+  ...
+# Subtest: page embeds the unchanged calculator, works offline and escapes data
+ok 423 - page embeds the unchanged calculator, works offline and escapes data
+  ---
+  duration_ms: 6.3246
   type: 'test'
   ...
 # Subtest: the expected workflows exist
-ok 156 - the expected workflows exist
+ok 424 - the expected workflows exist
   ---
-  duration_ms: 1.4568
+  duration_ms: 0.8584
   type: 'test'
   ...
 # Subtest: every action is pinned to a full commit SHA with a version comment
-ok 157 - every action is pinned to a full commit SHA with a version comment
+ok 425 - every action is pinned to a full commit SHA with a version comment
   ---
-  duration_ms: 2.4686
+  duration_ms: 1.6376
   type: 'test'
   ...
 # Subtest: every workflow sets top-level read-only contents and never uses risky triggers or write-all
-ok 158 - every workflow sets top-level read-only contents and never uses risky triggers or write-all
+ok 426 - every workflow sets top-level read-only contents and never uses risky triggers or write-all
   ---
-  duration_ms: 0.4808
+  duration_ms: 0.2309
   type: 'test'
   ...
 # Subtest: every checkout drops its credentials
-ok 159 - every checkout drops its credentials
+ok 427 - every checkout drops its credentials
   ---
-  duration_ms: 0.3736
+  duration_ms: 0.2181
   type: 'test'
   ...
 # Subtest: release workflow still verifies before publishing and stores no npm token
-ok 160 - release workflow still verifies before publishing and stores no npm token
+ok 428 - release workflow still verifies before publishing and stores no npm token
   ---
-  duration_ms: 0.3076
+  duration_ms: 0.1918
   type: 'test'
   ...
-1..160
-# tests 160
+1..428
+# tests 428
 # suites 0
-# pass 159
-# fail 0
+# pass 423
+# fail 2
 # cancelled 0
-# skipped 1
+# skipped 3
 # todo 0
-# duration_ms 147412.5709
+# duration_ms 773733.6039

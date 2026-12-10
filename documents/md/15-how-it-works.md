@@ -64,7 +64,7 @@ The audit runs real code on hostile inputs: local servers that redirect, hang, f
 
 ## Skills and agents
 
-The 25 skills are instruction files for your coding agent. A typical flow, executed sequentially if your host has no sub-agents:
+The 20 skills are instruction files for your coding agent. A typical flow, executed sequentially if your host has no sub-agents:
 
 @@diagram:agents@@
 

@@ -1,0 +1,122 @@
+{
+  "schema": "localsutra.speed.v1",
+  "prediction": {
+    "low": 0.94,
+    "likely": 1.2,
+    "high": 1.46,
+    "label": "estimated",
+    "formula": "tokens/s = usable bandwidth / bytes read per token",
+    "assumptions": [
+      "Usable bandwidth is 0.55 to 0.85 of the measured figure (0.7 for the likely value). This is an assumption, not a measurement.",
+      "Decode reads all active weights and the KV cache once per generated token.",
+      "No batching, speculative decoding, or compute limit on decode.",
+      "Bandwidth is a CPU / system-RAM figure.",
+      "Prefill is unknown: compute GFLOP/s and params were not both supplied."
+    ],
+    "bytesPerToken": 4100000000,
+    "bandwidthGBs": 7.039,
+    "device": "cpu",
+    "decodeTokensPerSecond": {
+      "low": 0.94,
+      "likely": 1.2,
+      "high": 1.46,
+      "label": "estimated"
+    },
+    "prefillTokensPerSecond": {
+      "low": null,
+      "likely": null,
+      "high": null,
+      "label": "unknown"
+    },
+    "prefillFormula": "prefill tokens/s = achievable GFLOP/s / (2 * params)",
+    "calibration": {
+      "applied": false,
+      "note": "No local calibration for this machine"
+    }
+  },
+  "inputs": {
+    "contextTokens": {
+      "value": 4096,
+      "label": "user-supplied"
+    },
+    "bytesPerToken": {
+      "value": 4100000000,
+      "label": "user-supplied"
+    },
+    "profile": {
+      "trust": "sealed",
+      "sha256": "b89c695d5e8c65cbbb4f7bd8eed2608375b24cd080269f87a0c3a9c9ffe19104"
+    }
+  },
+  "model": null,
+  "bandwidth": {
+    "label": "measured",
+    "scope": "cpu_system_ram",
+    "statement": "CPU / system RAM figure. This is not GPU memory bandwidth.",
+    "method": "typed-array copy (bytes read counted), worker_threads",
+    "threads": 1,
+    "bytes": 16777216,
+    "bytesPerThread": 16777216,
+    "roundsRequested": 3,
+    "roundsCompleted": 3,
+    "aborted": false,
+    "maxSeconds": 30,
+    "totalGBs": {
+      "median": 7.039,
+      "min": 5.405,
+      "max": 8.572,
+      "stdev": 1.584,
+      "samples": 3
+    },
+    "perThreadGBs": {
+      "median": 7.039,
+      "min": 5.405,
+      "max": 8.572,
+      "stdev": 1.584,
+      "samples": 3
+    }
+  },
+  "compute": {
+    "label": "measured",
+    "scope": "cpu_single_thread_js",
+    "statement": "CPU single-thread JavaScript figure. A floor, not hardware peak. Not GPU.",
+    "size": 256,
+    "rounds": 3,
+    "gflops": {
+      "median": 0.215,
+      "min": 0.211,
+      "max": 0.271,
+      "stdev": 0.034,
+      "samples": 3
+    },
+    "checksum": 106.475
+  },
+  "gpu": {
+    "label": "unknown",
+    "devices": [],
+    "note": "No GPU device list in the profile. Bandwidth is not measured here."
+  },
+  "measuredComparison": null,
+  "calibration": {
+    "applied": false,
+    "note": "No local calibration for this machine"
+  },
+  "formulas": [
+    "tokens/s = usable bandwidth / bytes read per token",
+    "prefill tokens/s = achievable GFLOP/s / (2 * params)"
+  ],
+  "limitations": [
+    "Published median error on 3 reference machines: not available in this release; no reference machine data was collected.",
+    "Every figure is a range, never a point value. Efficiency factors are assumptions.",
+    "The bandwidth figure is CPU / system RAM from a JavaScript copy test; it is not GPU bandwidth. GPU values come only from the vendor spec table when the profile has them.",
+    "Compute is single-thread JavaScript: a floor, not hardware peak. Prefill estimates are therefore conservative for optimised runtimes.",
+    "Measured tokens/s comes from the runtime report of an `infer` run (runtime-reported), not from this tool.",
+    "Migration note: the old `benchmark` and `compare` commands still work unchanged. `benchmark` is a synthetic integer loop and not AI; use `speed` for a bandwidth and compute based estimate."
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "2789c15eb040ec8a515920f31e37be5114ee403b9b139bc820dda21f8a523ebb"
+  }
+}

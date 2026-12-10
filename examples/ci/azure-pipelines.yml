@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Vatsal Shah
+#
+# Example only. Copy to azure-pipelines.yml. Use an exact package version in real use.
+trigger: none
+pr:
+  branches:
+    include: ['*']
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - checkout: self
+    fetchDepth: 0
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '22.x'
+  - script: |
+      npx --yes "localsutra-ai@latest" scan --fail-on error \
+        --junit "$(Build.ArtifactStagingDirectory)/localsutra-junit.xml" \
+        --sarif "$(Build.ArtifactStagingDirectory)/localsutra.sarif" \
+        --summary-md "$(Build.ArtifactStagingDirectory)/localsutra-summary.md" --force --quiet
+    displayName: LocalSutra scan
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: '$(Build.ArtifactStagingDirectory)/localsutra-junit.xml'
+      testRunTitle: LocalSutra scan
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+      ArtifactName: localsutra

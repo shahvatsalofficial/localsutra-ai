@@ -1,0 +1,58 @@
+{
+  "schema": "localsutra.diagnose.v1",
+  "verdict": "no_cause_found",
+  "systemChanges": "none",
+  "notice": "LocalSutra diagnose only reads facts and prints advice. It never runs the commands it prints and never changes your system.",
+  "os": "windows",
+  "inputs": {
+    "factsSha256": "7a1c0cb69a6b668468cdfd84cf87b4f9fa080c7fe5aa31d830d1684f247d0b69",
+    "hardware": {
+      "trust": "sealed",
+      "sha256": "b89c695d5e8c65cbbb4f7bd8eed2608375b24cd080269f87a0c3a9c9ffe19104",
+      "source": "sealed file hardware.json"
+    }
+  },
+  "topCause": null,
+  "causes": [],
+  "notMatched": [
+    "model-spilled-to-cpu",
+    "swap-in-use",
+    "thermal-throttling",
+    "power-throttling",
+    "battery-or-power-saver",
+    "vram-taken-by-other-apps",
+    "context-too-large",
+    "oversized-quantisation",
+    "driver-mismatch",
+    "wrong-runtime-build",
+    "ollama-num-parallel",
+    "ollama-max-loaded-models",
+    "ollama-keep-alive",
+    "flash-attention-off",
+    "port-conflict",
+    "model-will-not-load"
+  ],
+  "unknownFacts": [
+    "swap use",
+    "battery and power plan",
+    "model placement (GPU or CPU)",
+    "listening ports"
+  ],
+  "errorMatches": [],
+  "rulesChecked": 16,
+  "ruleErrors": 0,
+  "limitations": [
+    "Causes are ranked by heuristic confidence from the facts supplied. They are not proof of the real cause.",
+    "Missing facts stay unknown and are listed in unknownFacts. An unmatched rule means the facts did not show it, not that it is absent.",
+    "Memory estimates (KV cache, 4-bit size) are formula estimates and carry the label estimated.",
+    "The local driver table is a minimal copy of NVIDIA release-note minimums. Verify against NVIDIA documentation.",
+    "Fix commands are printed for you to review. Some need administrator rights and change system settings.",
+    "No model was executed by this command and no network request was made."
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "84d662deb0e2ec93dbf1bbda18629043555e17336eb80f8daad3853885cee482"
+  }
+}

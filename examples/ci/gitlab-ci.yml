@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Vatsal Shah
+#
+# Example only. Merge into your .gitlab-ci.yml. Pin the image by digest and the package by exact version in real use.
+localsutra-scan:
+  stage: test
+  image: node:22-alpine
+  variables:
+    GIT_DEPTH: "0"
+    LOCALSUTRA_VERSION: "latest"   # replace with an exact version, e.g. 0.3.0
+  script:
+    - |
+      npx --yes "localsutra-ai@${LOCALSUTRA_VERSION}" scan --fail-on error \
+        --junit localsutra-junit.xml --sarif localsutra.sarif --summary-md localsutra-summary.md --force --quiet
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - localsutra.sarif
+      - localsutra-summary.md
+    reports:
+      junit: localsutra-junit.xml
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"

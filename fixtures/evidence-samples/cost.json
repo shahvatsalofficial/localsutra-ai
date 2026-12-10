@@ -1,0 +1,129 @@
+{
+  "schema": "localsutra.cost.v1",
+  "inputs": {
+    "tokensPerSecond": {
+      "value": 30,
+      "label": "user-supplied",
+      "source": "--tps",
+      "unit": "tokens/s"
+    },
+    "watts": {
+      "value": 100,
+      "label": "user-supplied",
+      "source": "--watts",
+      "unit": "W"
+    },
+    "electricityPerKWh": {
+      "value": 0.2,
+      "label": "user-supplied",
+      "unit": "EUR/kWh"
+    },
+    "apiPricePerMTokIn": {
+      "value": 1,
+      "label": "user-supplied",
+      "unit": "EUR/1M tokens"
+    },
+    "apiPricePerMTokOut": {
+      "value": 2,
+      "label": "user-supplied",
+      "unit": "EUR/1M tokens"
+    },
+    "gridGCO2PerKWh": {
+      "value": "unknown",
+      "label": "unknown",
+      "reason": "Not supplied. No built-in grid factors."
+    },
+    "hoursPerDay": {
+      "value": "unknown",
+      "label": "unknown",
+      "reason": "Not supplied."
+    },
+    "hardwareCost": {
+      "value": "unknown",
+      "label": "unknown",
+      "reason": "Not supplied."
+    },
+    "currency": {
+      "value": "EUR",
+      "label": "user-supplied"
+    }
+  },
+  "results": {
+    "energyPerMTokKWh": {
+      "value": 0.9259259259259259,
+      "label": "user-supplied",
+      "unit": "kWh per 1M tokens"
+    },
+    "localCostPerMTok": {
+      "value": 0.1851851851851852,
+      "label": "user-supplied",
+      "unit": "EUR per 1M tokens (electricity only)"
+    },
+    "cloudCostPerMTokOut": {
+      "value": 2,
+      "label": "user-supplied",
+      "unit": "EUR per 1M generated tokens"
+    },
+    "cloudCostPerMTokIn": {
+      "value": 1,
+      "label": "user-supplied",
+      "unit": "EUR per 1M prompt tokens (shown, not used in the comparison)"
+    },
+    "savingsPerMTok": {
+      "value": 1.8148148148148149,
+      "label": "user-supplied",
+      "unit": "EUR per 1M generated tokens (cloud minus local electricity)"
+    },
+    "breakEvenDays": {
+      "value": "unknown",
+      "label": "unknown",
+      "reason": "needs hardwareCost"
+    },
+    "breakEvenHours": {
+      "value": "unknown",
+      "label": "unknown",
+      "reason": "needs hardwareCost"
+    },
+    "breakEvenTokens": {
+      "value": "unknown",
+      "label": "unknown",
+      "reason": "needs hardwareCost"
+    },
+    "carbonGPerMTok": {
+      "value": "unknown",
+      "label": "unknown",
+      "reason": "needs watts and gridGCO2PerKWh"
+    },
+    "cloudCostPerDay": {
+      "value": "unknown",
+      "label": "unknown",
+      "reason": "needs hoursPerDay"
+    },
+    "localCostPerDay": {
+      "value": "unknown",
+      "label": "unknown",
+      "reason": "needs hoursPerDay"
+    },
+    "tokensPerDay": {
+      "value": "unknown",
+      "label": "unknown",
+      "reason": "needs hoursPerDay"
+    }
+  },
+  "power": null,
+  "sources": null,
+  "limitations": [
+    "No prices, grid factors or hardware costs are built in. Every money and carbon figure uses what the user supplied, in one currency.",
+    "Local cost is electricity only. Hardware appears only in the break-even figure, and only when supplied.",
+    "The comparison uses generated (output) tokens against the cloud output price. Prompt processing is not part of the local figure.",
+    "Energy per token assumes the power figure applies for the whole generation at the stated speed. Real draw varies with load, context length and thermal state.",
+    "A derived figure takes the weakest label of its inputs: estimated, then user-supplied, then measured.",
+    "Cloud models and local models differ in quality. Cost per token says nothing about whether the outputs are equivalent."
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "8885664597efc99958324051566b2d4edf2417f109697898cfbba5400acbaccf"
+  }
+}

@@ -1,0 +1,414 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What-if calculator | LocalSutra AI</title><meta name="description" content="Offline what-if calculator: what changes if you add RAM, a GPU or use a smaller quantisation. Estimates only, no prices, no network."><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><style>
+:root{color-scheme:light dark;--bg:#F7F8FC;--soft:#EDEFF9;--surface:#fff;--text:#14161F;--muted:#3E4468;--border:#DDE1F0;--border-strong:#C4D2FF;--brand:#2B3A9E;--brand-2:#4F55D6;--brand-soft:#EDEFF9;--on-brand:#fff;--ok:#0b7a43;--ok-bg:#e2f6eb;--warn:#8a5a00;--warn-bg:#fff1d2;--bad:#b4231a;--bad-bg:#fde6e3;--code:#EDEFF9;--shadow:0 1px 2px rgba(20,22,31,.05),0 10px 30px rgba(20,22,31,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1120;--soft:#12162c;--surface:#171B33;--text:#EDEFF9;--muted:#C4D2FF;--border:#2A3060;--border-strong:#3A4278;--brand:#9DB0FF;--brand-2:#C4D2FF;--brand-soft:#171B33;--on-brand:#0E1120;--ok:#4cd18a;--ok-bg:#0f2b1e;--warn:#f2c14e;--warn-bg:#2d2410;--bad:#ff8a80;--bad-bg:#341816;--code:#12162c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 14px;border-radius:8px;border:1px solid var(--border)}.skip:focus{left:8px}
+header.bar{border-bottom:1px solid var(--border);background:var(--surface)}
+.bar-in{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;text-decoration:none;color:var(--text)}.brand b{color:var(--brand)}
+.bar-in nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}.bar-in nav a{padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.94rem}.bar-in nav a:hover,.bar-in nav a[aria-current=page]{background:var(--soft);color:var(--text)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px}
+h2{font-size:1.2rem;margin:0 0 12px}
+.lede{color:var(--muted);margin:0 0 20px;max-width:70ch}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;margin-bottom:6px;padding:0}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.field label{font-weight:600;font-size:.94rem}.hint{color:var(--muted);font-size:.84rem}
+input,select,button{font:inherit;color:var(--text)}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg);width:100%}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:var(--on-brand);font-weight:700;cursor:pointer}
+button.alt{background:var(--surface);color:var(--brand)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:420px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}th{background:var(--soft);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.8rem;border:1px solid var(--border-strong);background:var(--soft)}
+.tag.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.tag.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}.tag.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.note{background:var(--brand-soft);border:1px solid var(--border-strong);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.92rem}
+code{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1px 6px;font-size:.88em;overflow-wrap:anywhere}
+ol.opts{padding-left:22px;margin:8px 0}ol.opts li{margin:6px 0}
+.err{color:var(--bad);font-weight:600;min-height:1.4em}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.86rem}
+@media (min-width:900px){.grid{grid-template-columns:minmax(300px,380px) minmax(0,1fr);align-items:start}.card{padding:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in"><a class="brand" href="index.html">Local<b>Sutra</b> AI</a><nav aria-label="Primary"><a href="index.html">Home</a><a href="05-user-guide.html">Docs</a><a href="whatif.html" aria-current="page">What-if</a></nav></div></header>
+<main id="main"><h1>What if I add RAM, a GPU or a smaller quantisation?</h1>
+<p class="lede">Runs entirely in your browser from the same memory formulas as the <code>fit</code> command. Nothing is sent anywhere and nothing is stored. Every number is an estimate. Unknown stays unknown.</p>
+<noscript><p class="note">This calculator needs JavaScript. The command <code>localsutra whatif</code> gives the same answer offline.</p></noscript>
+<div class="grid">
+<section class="card" aria-labelledby="in-h"><h2 id="in-h">Your machine and model</h2>
+<fieldset><legend>Today</legend>
+<div class="field"><label for="ram">Free RAM (GB)</label><input id="ram" type="number" inputmode="decimal" min="0" max="16384" step="0.5" value="16" aria-describedby="ram-h"><span class="hint" id="ram-h">Memory free for the model, not installed total.</span></div>
+<div class="field"><label for="vram">GPU memory today (GB, 0 = none)</label><input id="vram" type="number" inputmode="decimal" min="0" max="2048" step="1" value="0"></div>
+<div class="field"><label for="modelParams">Model size (billions of parameters)</label><input id="modelParams" type="number" inputmode="decimal" min="0.001" max="1000" step="0.1" value="7"></div>
+<div class="field"><label for="modelBits">Model quantisation today</label><select id="modelBits"></select></div></fieldset>
+<fieldset><legend>Try</legend>
+<div class="field"><label for="quant">Quantisation</label><select id="quant"></select></div>
+<div class="field"><label for="context">Context (tokens)</label><input id="context" type="number" inputmode="numeric" min="128" max="262144" step="128" value="8192" aria-describedby="ctx-h"><span class="hint" id="ctx-h">No effect on the verdict until the KV cache size is known.</span></div>
+<div class="field"><label for="addram">Add RAM</label><select id="addram"><option value="0">No change</option><option value="8">8 GB</option><option value="16">16 GB</option><option value="32">32 GB</option><option value="64">64 GB</option></select></div>
+<div class="field"><label for="gpu">GPU from the table</label><select id="gpu"><option value="">No change</option></select><span class="hint">Memory size and bandwidth only. No prices. Not saved in the link.</span></div></fieldset>
+<p class="err" id="err" role="alert"></p>
+<div class="field"><label for="share">Shareable link</label><input id="share" type="text" readonly aria-describedby="share-h"><span class="hint" id="share-h">Holds only RAM, GPU memory, quantisation, context and model size. No personal data.</span></div>
+<div class="row"><button type="button" id="copy" class="alt">Copy link</button><span id="copied" role="status" class="hint"></span></div>
+</section>
+<section class="card" aria-labelledby="out-h" aria-live="polite"><h2 id="out-h">Before and after</h2><div id="result"></div>
+<div class="note">This page has no KV cache size, so the verdict stays <b>unknown</b>. The weights-only line is an indication, not a fit. Add a model descriptor with the command line for a real verdict.</div>
+<h2>Cheapest change</h2><div id="cheapest"></div>
+<p class="hint">Speed formula: <code id="formula"></code>. Shown only when the model fits fully in GPU memory and a table bandwidth is known.</p>
+</section></div></main>
+<footer><p>LocalSutra AI v0.3.0 &middot; Apache-2.0 &middot; Created by Vatsal Shah. Estimates are not guarantees. Added RAM and GPUs are assumed fully free. GPU figures are vendor peaks written from documentation, not measurements.</p></footer>
+<script type="application/json" id="gpu-data">[{"id":"rtx-3060-12gb","name":"GeForce RTX 3060 12GB","vramGB":12,"bandwidthGBs":360},{"id":"rtx-3060-ti-8gb","name":"GeForce RTX 3060 Ti 8GB","vramGB":8,"bandwidthGBs":448},{"id":"rtx-3070-8gb","name":"GeForce RTX 3070 8GB","vramGB":8,"bandwidthGBs":448},{"id":"rtx-3080-10gb","name":"GeForce RTX 3080 10GB","vramGB":10,"bandwidthGBs":760},{"id":"rtx-3090-24gb","name":"GeForce RTX 3090 24GB","vramGB":24,"bandwidthGBs":936},{"id":"rtx-4060-8gb","name":"GeForce RTX 4060 8GB","vramGB":8,"bandwidthGBs":272},{"id":"rtx-4060-ti-16gb","name":"GeForce RTX 4060 Ti 16GB","vramGB":16,"bandwidthGBs":288},{"id":"rtx-4070-12gb","name":"GeForce RTX 4070 12GB","vramGB":12,"bandwidthGBs":504},{"id":"rtx-4070-ti-super-16gb","name":"GeForce RTX 4070 Ti SUPER 16GB","vramGB":16,"bandwidthGBs":672},{"id":"rtx-4080-16gb","name":"GeForce RTX 4080 16GB","vramGB":16,"bandwidthGBs":717},{"id":"rtx-4090-24gb","name":"GeForce RTX 4090 24GB","vramGB":24,"bandwidthGBs":1008},{"id":"rtx-5070-12gb","name":"GeForce RTX 5070 12GB","vramGB":12,"bandwidthGBs":672},{"id":"rtx-5070-ti-16gb","name":"GeForce RTX 5070 Ti 16GB","vramGB":16,"bandwidthGBs":896},{"id":"rtx-5080-16gb","name":"GeForce RTX 5080 16GB","vramGB":16,"bandwidthGBs":960},{"id":"rtx-5090-32gb","name":"GeForce RTX 5090 32GB","vramGB":32,"bandwidthGBs":1792},{"id":"rx-7600-8gb","name":"Radeon RX 7600 8GB","vramGB":8,"bandwidthGBs":288},{"id":"rx-7800-xt-16gb","name":"Radeon RX 7800 XT 16GB","vramGB":16,"bandwidthGBs":624},{"id":"rx-7900-xt-20gb","name":"Radeon RX 7900 XT 20GB","vramGB":20,"bandwidthGBs":800},{"id":"rx-7900-xtx-24gb","name":"Radeon RX 7900 XTX 24GB","vramGB":24,"bandwidthGBs":960},{"id":"nvidia-t4-16gb","name":"NVIDIA T4 16GB","vramGB":16,"bandwidthGBs":320},{"id":"nvidia-a10-24gb","name":"NVIDIA A10 24GB","vramGB":24,"bandwidthGBs":600},{"id":"nvidia-l4-24gb","name":"NVIDIA L4 24GB","vramGB":24,"bandwidthGBs":300},{"id":"nvidia-l40s-48gb","name":"NVIDIA L40S 48GB","vramGB":48,"bandwidthGBs":864},{"id":"nvidia-rtx-a6000-48gb","name":"NVIDIA RTX A6000 48GB","vramGB":48,"bandwidthGBs":768},{"id":"nvidia-a100-40gb","name":"NVIDIA A100 40GB (PCIe)","vramGB":40,"bandwidthGBs":1555},{"id":"nvidia-h100-sxm-80gb","name":"NVIDIA H100 SXM 80GB","vramGB":80,"bandwidthGBs":3350}]</script>
+<script type="module">
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
+// Pure what-if calculator. Plain JavaScript only: no imports, no node: modules, no network, no clock.
+// This file is copied unchanged into the GitHub Pages page, so keep it dependency-free and browser-safe.
+// The memory formulas below are the SAME as fitModel() in hardware.mjs (a test proves equality).
+// Nothing here knows a price. Every figure is an estimate and is labelled so.
+
+export const RESERVE_GB = 0.5;
+export const FACTORS = {best: 1.15, worst: 1.5};
+export const DEFAULT_HEADROOM = 1.35;
+export const QUANT_BITS = {q4_k_m: 4.85, q5_k_m: 5.69, q6_k: 6.56, q8_0: 8.5, f16: 16};
+export const EFFICIENCY = {low: 0.55, likely: 0.70, high: 0.85};
+export const RAM_STEPS_GB = [8, 16, 32, 64];
+export const SPEED_FORMULA = 'decode tokens/s = bandwidth x efficiency (0.55 to 0.85) / bytes read per token';
+const RAM_MAX = 16e12;
+
+function num(v, name, min, max) {
+  const n = typeof v === 'string' && v.trim() === '' ? NaN : Number(v);
+  if (!(Number.isFinite(n) && n >= min && n <= max)) throw new Error(`${name} must be ${min}..${max}`);
+  return n;
+}
+const ok = (v, min, max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+// ---- the fit model (identical arithmetic to fitModel) ----
+export function computeFit(model, hardware, {headroom = DEFAULT_HEADROOM} = {}) {
+  if (!model || typeof model !== 'object') throw new Error('Model descriptor required');
+  const p = num(model.parametersB, 'parametersB', 0.001, 1000);
+  const bits = num(model.bitsPerWeight, 'bitsPerWeight', 1, 32);
+  const context = num(model.contextTokens ?? 4096, 'contextTokens', 128, 262144);
+  num(headroom, 'headroom', 1, 4);
+  const ram = num(hardware?.profile?.ramBytes, 'ramBytes', 1, RAM_MAX);
+  const free = num(hardware.profile.freeRamBytes, 'freeRamBytes', 0, ram);
+  const weightsGB = p * 1e9 * bits / 8 / 1e9;
+  const kvKnown = model.kvBytesPerToken != null;
+  const kvGB = kvKnown ? num(model.kvBytesPerToken, 'kvBytesPerToken', 0, 1e9) * context / 1e9 : null;
+  const overheadGB = num(model.extraOverheadGB ?? 1.0, 'extraOverheadGB', 0, 1024);
+  const bestGB = weightsGB * FACTORS.best + overheadGB + (kvGB ?? 0);
+  const likelyGB = weightsGB * headroom + overheadGB + (kvGB ?? 0);
+  const worstGB = weightsGB * FACTORS.worst + overheadGB + (kvGB ?? 0);
+  const availableGB = free / 1e9;
+  const usableGB = Math.max(0, availableGB - RESERVE_GB);
+  const fitCategory = !kvKnown ? 'unknown' : usableGB >= worstGB ? 'fits_comfortably' : usableGB >= likelyGB ? 'tight' : 'does_not_fit';
+  const gpu = hardware.profile.gpu ?? {status: 'unknown'};
+  let vram;
+  if (!kvKnown) vram = {status: 'not_evaluated', reason: 'KV cache was not supplied, so VRAM fit stays unknown'};
+  else if (gpu.status !== 'detected' || !gpu.freeVramBytes) vram = {status: 'not_evaluated', reason: gpu.status === 'detected' ? 'Free VRAM was not reported' : `GPU status is ${gpu.status ?? 'unknown'}`};
+  else {
+    const freeGB = gpu.freeVramBytes / 1e9;
+    vram = {status: 'evaluated', vramGB: (gpu.vramBytes ?? gpu.freeVramBytes) / 1e9, freeVramGB: freeGB, category: freeGB >= worstGB ? 'fits_vram' : 'exceeds_single_gpu_vram', note: 'Single-GPU, fully offloaded estimate using free VRAM. Partial offload and multi-GPU are not modelled.'};
+  }
+  return {
+    hardware: {os: hardware.profile.os, architecture: hardware.profile.architecture, freeRamGB: availableGB, usableRamGB: usableGB, gpuStatus: gpu.status ?? 'unknown'},
+    estimate: {
+      weightsGB, kvCacheGB: kvGB, overheadGB, multiplier: headroom, reserveGB: RESERVE_GB,
+      rangeGB: {best: bestGB, likely: likelyGB, worst: worstGB}, estimatedRequiredGB: likelyGB,
+      fitCategory, kind: 'heuristic_not_measured',
+      vram, gpuOffloading: vram.status === 'evaluated' ? 'single_gpu_estimate_only' : 'not_evaluated', speed: 'unknown', modelQuality: 'unknown',
+      assumptions: [
+        'best = weights x 1.15 + overhead + KV; likely = weights x headroom + overhead + KV; worst = weights x 1.5 + overhead + KV',
+        'A missing KV cache is unknown, never a fit',
+        '0.5 GB is held back as an OS reserve. Swap is not added',
+        'Headroom, reserve and overhead are assumptions, not measurements'
+      ]
+    }
+  };
+}
+
+// When KV is unknown the fit is `unknown`. This weights-and-overhead-only indication is shown only when the
+// caller asks for it (the Pages page) and is always labelled indicative; it is never a fit verdict.
+export function indicativeCategory(estimate, usableRamGB) {
+  const e = estimate.rangeGB, kv = estimate.kvCacheGB ?? 0;
+  const worst = e.worst - kv, likely = e.likely - kv;
+  return usableRamGB >= worst ? 'fits_comfortably' : usableRamGB >= likely ? 'tight' : 'does_not_fit';
+}
+
+// ---- applying a change ----
+const CHANGE_KEYS = ['ramAddGB', 'ramTotalGB', 'vramGB', 'gpuBandwidthGBs', 'gpuId', 'quant', 'context'];
+export function validateChange(change) {
+  if (change == null) return {};
+  if (typeof change !== 'object' || Array.isArray(change)) throw new Error('change must be an object');
+  for (const k of Object.keys(change)) if (!CHANGE_KEYS.includes(k)) throw new Error(`Unknown change key: ${k}`);
+  const c = {};
+  if (change.ramAddGB != null) c.ramAddGB = num(change.ramAddGB, 'ramAddGB', 0, 16384);
+  if (change.ramTotalGB != null) c.ramTotalGB = num(change.ramTotalGB, 'ramTotalGB', 1, 16384);
+  if (c.ramAddGB != null && c.ramTotalGB != null) throw new Error('Give ramAddGB or ramTotalGB, not both');
+  if (change.vramGB != null) c.vramGB = num(change.vramGB, 'vramGB', 0, 2048);
+  if (change.gpuBandwidthGBs != null) c.gpuBandwidthGBs = num(change.gpuBandwidthGBs, 'gpuBandwidthGBs', 1, 20000);
+  if (change.gpuId != null) {
+    if (typeof change.gpuId !== 'string' || !/^[a-z0-9][a-z0-9-]{1,63}$/.test(change.gpuId)) throw new Error('gpuId is invalid');
+    c.gpuId = change.gpuId;
+  }
+  if (change.quant != null) {
+    if (typeof change.quant !== 'string' || !own(QUANT_BITS, change.quant)) throw new Error(`quant must be one of ${Object.keys(QUANT_BITS).join(', ')}`);
+    c.quant = change.quant;
+  }
+  if (change.context != null) c.context = Math.round(num(change.context, 'context', 128, 262144));
+  return c;
+}
+
+export const hasChange = change => Object.keys(validateChange(change)).length > 0;
+
+// Returns a new hardware object; the input is never mutated. Added RAM is assumed fully free.
+export function applyWhatIf(hardware, change) {
+  const c = validateChange(change);
+  const base = hardware?.profile;
+  if (!base) throw new Error('hardware.profile required');
+  const profile = {...base, gpu: base.gpu ? {...base.gpu} : undefined};
+  if (c.ramAddGB != null) {
+    profile.ramBytes = base.ramBytes + c.ramAddGB * 1e9;
+    profile.freeRamBytes = base.freeRamBytes + c.ramAddGB * 1e9;
+  } else if (c.ramTotalGB != null) {
+    const delta = c.ramTotalGB * 1e9 - base.ramBytes;
+    profile.ramBytes = c.ramTotalGB * 1e9;
+    profile.freeRamBytes = Math.min(profile.ramBytes, Math.max(0, base.freeRamBytes + delta));
+  }
+  if (c.vramGB != null) {
+    if (c.vramGB === 0) profile.gpu = {status: 'none', reason: 'what-if: no GPU'};
+    else profile.gpu = {status: 'detected', hypothetical: true, vramBytes: c.vramGB * 1e9, freeVramBytes: c.vramGB * 1e9, ...(c.gpuBandwidthGBs ? {bandwidthGBs: c.gpuBandwidthGBs} : {})};
+  } else if (c.gpuBandwidthGBs != null && profile.gpu) profile.gpu.bandwidthGBs = c.gpuBandwidthGBs;
+  if (profile.gpu === undefined) delete profile.gpu;
+  return {...hardware, profile};
+}
+
+export function applyModelChange(model, change) {
+  const c = validateChange(change);
+  const next = {...model};
+  if (c.quant) {
+    const bits = QUANT_BITS[c.quant];
+    if (next.activeWeightBytes != null && model.bitsPerWeight > 0) next.activeWeightBytes = next.activeWeightBytes * bits / model.bitsPerWeight;
+    next.bitsPerWeight = bits;
+    next.quantisation = c.quant;
+  }
+  if (c.context) next.contextTokens = c.context;
+  return next;
+}
+
+// ---- speed: only with a table/profile bandwidth. Same formula as the SPEED agent ----
+export function bytesPerToken(model) {
+  if (ok(model.activeWeightBytes, 1, 1e15)) return {value: model.activeWeightBytes, basis: 'activeWeightBytes'};
+  return {value: model.parametersB * 1e9 * model.bitsPerWeight / 8, basis: 'parameters x bits per weight / 8'};
+}
+
+export function estimateSpeed(model, hardware, fit) {
+  const gpu = hardware?.profile?.gpu;
+  const bw = gpu?.bandwidthGBs;
+  const unknown = reason => ({status: 'unknown', label: 'unknown', reason});
+  if (fit.estimate.vram.status !== 'evaluated' || fit.estimate.vram.category !== 'fits_vram') return unknown('Speed is shown only when the model fits fully in GPU memory; partial offload and CPU speed are not modelled here');
+  if (!ok(bw, 1, 20000)) return unknown('No memory bandwidth is known for this GPU (not in the table and not supplied)');
+  const b = bytesPerToken(model);
+  const rate = e => bw * 1e9 * e / b.value;
+  return {
+    status: 'estimated', label: 'estimated', basis: 'gpu memory bandwidth (vendor peak)',
+    decodeTokensPerSecond: {low: rate(EFFICIENCY.low), likely: rate(EFFICIENCY.likely), high: rate(EFFICIENCY.high), label: 'estimated'},
+    bandwidthGBs: bw, bytesPerToken: b.value, bytesPerTokenBasis: b.basis, efficiency: {...EFFICIENCY}, formula: SPEED_FORMULA,
+    note: 'Usable bandwidth is an assumed 0.55 to 0.85 of the vendor peak. Context length, runtime and offload split change real speed.'
+  };
+}
+
+const snapshot = (model, hardware, opts) => {
+  const fit = (opts.fit ?? computeFit)(model, hardware, opts);
+  return {model: {...model}, fit, speed: estimateSpeed(model, hardware, fit)};
+};
+
+// Same model formulas, two hardware states. `modelAfter` defaults to the same model.
+export function compareFit(model, hwBefore, hwAfter, modelAfter = model, opts = {}) {
+  const before = snapshot(model, hwBefore, opts), after = snapshot(modelAfter, hwAfter, opts);
+  const be = before.fit.estimate, ae = after.fit.estimate;
+  return {
+    before, after,
+    delta: {
+      fitCategory: {before: be.fitCategory, after: ae.fitCategory, changed: be.fitCategory !== ae.fitCategory},
+      usableRamGB: after.fit.hardware.usableRamGB - before.fit.hardware.usableRamGB,
+      likelyRequiredGB: ae.rangeGB.likely - be.rangeGB.likely,
+      vramCategory: {before: be.vram.category ?? be.vram.status, after: ae.vram.category ?? ae.vram.status}
+    }
+  };
+}
+
+// whatIf with no change returns after === before (same numbers, same category).
+export function whatIf(model, hardware, change, opts = {}) {
+  const c = validateChange(change);
+  return {change: c, ...compareFit(model, hardware, applyWhatIf(hardware, c), applyModelChange(model, c), opts)};
+}
+
+// ---- cheapest change ----
+// Ordering is unit-free: tier 0 (quant, context: free to try, quality may change), tier 1 (RAM steps),
+// tier 2 (a GPU from the table). Inside a tier the smallest step wins. No prices exist in this module.
+export function cheapestChange(model, hardware, {gpus = [], ramSteps = RAM_STEPS_GB, indicative = false, fit = computeFit, headroom} = {}) {
+  const run = (m, h) => fit(m, h, headroom === undefined ? {} : {headroom});
+  const baseFit = run(model, hardware);
+  const goalOf = f => {
+    const e = f.estimate;
+    if (e.fitCategory !== 'unknown') return e.fitCategory;
+    return indicative ? indicativeCategory(e, f.hardware.usableRamGB) : 'unknown';
+  };
+  const base = goalOf(baseFit);
+  const label = baseFit.estimate.fitCategory === 'unknown' && indicative ? 'indicative_weights_only' : 'estimated';
+  if (base === 'unknown') return {status: 'not_evaluated', reason: 'KV cache size is unknown, so no fit can be claimed and no change is recommended', options: [], cheapest: null};
+  if (base === 'fits_comfortably') return {status: 'already_fits', label, baseline: base, options: [], cheapest: null};
+  const options = [];
+  const test = (tier, order, change, extra = {}) => {
+    const c = validateChange(change);
+    const f = run(applyModelChange(model, c), applyWhatIf(hardware, c));
+    const cat = goalOf(f);
+    const gpuFits = f.estimate.vram.category === 'fits_vram';
+    const reaches = cat === 'fits_comfortably' ? 'fits_comfortably' : (c.vramGB && gpuFits ? 'fits_vram' : null);
+    if (reaches) options.push({tier, order, change: c, reaches, afterCategory: cat, ...extra});
+  };
+  const bits = model.bitsPerWeight;
+  Object.entries(QUANT_BITS).filter(([, b]) => b < bits).sort((a, b) => b[1] - a[1]).forEach(([q, b], i) => test(0, i, {quant: q}, {kind: 'quant', bitsPerWeight: b, note: 'Smaller quantisation changes output quality by an unknown amount'}));
+  const kvKnown = model.kvBytesPerToken != null, ctx = model.contextTokens ?? 4096;
+  if (kvKnown) for (let c = Math.floor(ctx / 2), i = 0; c >= 2048; c = Math.floor(c / 2), i++) test(0, 100 + i, {context: c}, {kind: 'context', note: 'A shorter context holds less of a conversation'});
+  ramSteps.filter(s => ok(s, 1, 4096)).sort((a, b) => a - b).forEach((s, i) => test(1, i, {ramAddGB: s}, {kind: 'ram', note: 'Assumes the added RAM is free and usable'}));
+  [...gpus].filter(g => g && ok(g.vramGB, 1, 1024) && ok(g.bandwidthGBs, 1, 20000)).sort((a, b) => a.vramGB - b.vramGB || a.bandwidthGBs - b.bandwidthGBs || String(a.id).localeCompare(String(b.id)))
+    .forEach((g, i) => test(2, i, {vramGB: g.vramGB, gpuBandwidthGBs: g.bandwidthGBs, gpuId: g.id}, {kind: 'gpu', gpu: g.name ?? g.id, note: 'Single GPU, model fully offloaded, assumes all VRAM is free'}));
+  options.sort((a, b) => a.tier - b.tier || a.order - b.order);
+  return {status: options.length ? 'found' : 'none_found', label, baseline: base, options, cheapest: options[0] ?? null, ordering: 'tier 0: quantisation and context (free); tier 1: RAM steps; tier 2: a GPU. Smallest step first. Unit-free; no prices are used.'};
+}
+
+// ---- shareable link codec: URL hash fragment, base64url JSON of a strict whitelist ----
+const SHARE_KEYS = {ram: [0, 16384], vram: [0, 2048], context: [128, 262144], modelParams: [0.001, 1000], modelBits: [1, 32]};
+export const SHARE_MAX_LENGTH = 400;
+
+export function encodeShare(state) {
+  if (!state || typeof state !== 'object' || Array.isArray(state)) throw new Error('state must be an object');
+  const out = {};
+  for (const k of Object.keys(state)) {
+    if (k === 'quant') { if (typeof state.quant !== 'string' || !own(QUANT_BITS, state.quant)) throw new Error('quant is invalid'); out.quant = state.quant; }
+    else if (own(SHARE_KEYS, k)) { const [a, b] = SHARE_KEYS[k]; out[k] = num(state[k], k, a, b); }
+    else throw new Error(`Unknown share field: ${k}`);
+  }
+  const json = JSON.stringify(out);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+}
+
+export function decodeShare(str) {
+  let s = typeof str === 'string' ? str.replace(/^#/, '') : '';
+  if (!s || s.length > SHARE_MAX_LENGTH || !/^[A-Za-z0-9_-]+$/.test(s)) throw new Error('Share string is invalid');
+  let parsed;
+  try {
+    const bin = atob(s.replaceAll('-', '+').replaceAll('_', '/') + '='.repeat((4 - s.length % 4) % 4));
+    parsed = JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+  } catch { throw new Error('Share string is invalid'); }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Share string is invalid');
+  const clean = {};
+  for (const k of Object.keys(parsed)) {
+    if (k === 'quant') { if (typeof parsed.quant !== 'string' || !own(QUANT_BITS, parsed.quant)) throw new Error('Share string is invalid'); clean.quant = parsed.quant; }
+    else if (own(SHARE_KEYS, k)) { const [a, b] = SHARE_KEYS[k]; if (!ok(parsed[k], a, b)) throw new Error('Share string is invalid'); clean[k] = parsed[k]; }
+    else throw new Error('Share string is invalid');
+  }
+  return clean;
+}
+
+
+const $ = id => document.getElementById(id);
+const GPUS = JSON.parse($('gpu-data').textContent);
+const fields = ['ram', 'vram', 'modelParams', 'modelBits', 'quant', 'context'];
+const QUANTS = Object.keys(QUANT_BITS);
+const fmt = (v, d = 1) => (v == null || !Number.isFinite(v) ? 'unknown' : v.toFixed(d));
+const mk = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const catTag = c => { const k = c === 'fits_comfortably' ? 'ok' : c === 'tight' ? 'warn' : c === 'does_not_fit' ? 'bad' : ''; return mk('span', String(c).replaceAll('_', ' '), 'tag ' + k); };
+
+function readState() {
+  const s = {ram: Number($('ram').value), vram: Number($('vram').value), modelParams: Number($('modelParams').value), modelBits: Number($('modelBits').value), quant: $('quant').value, context: Number($('context').value)};
+  return s;
+}
+function writeState(s) {
+  $('ram').value = s.ram ?? 16; $('vram').value = s.vram ?? 0; $('modelParams').value = s.modelParams ?? 7;
+  $('modelBits').value = String(s.modelBits ?? QUANT_BITS.q8_0); $('quant').value = s.quant ?? 'q4_k_m'; $('context').value = s.context ?? 8192;
+}
+const hw = (ramGB, vramGB, bw) => ({profile: {os: 'user-supplied', architecture: 'user-supplied', ramBytes: ramGB * 1e9, freeRamBytes: ramGB * 1e9, gpu: vramGB > 0 ? {status: 'detected', vramBytes: vramGB * 1e9, freeVramBytes: vramGB * 1e9, ...(bw ? {bandwidthGBs: bw} : {})} : {status: 'none'}}});
+
+function render() {
+  const err = $('err'); err.textContent = '';
+  const s = readState();
+  let enc;
+  try { enc = encodeShare(s); } catch (e) { err.textContent = 'Check the inputs: ' + e.message; return; }
+  history.replaceState(null, '', '#' + enc);
+  $('share').value = location.href.split('#')[0] + '#' + enc;
+  const model = {id: 'your model', parametersB: s.modelParams, bitsPerWeight: s.modelBits, contextTokens: s.context};
+  const gpuSel = GPUS.find(g => g.id === $('gpu').value);
+  const addRam = Number($('addram').value);
+  const change = {quant: s.quant, ...(addRam ? {ramAddGB: addRam} : {}), ...(gpuSel ? {vramGB: gpuSel.vramGB, gpuBandwidthGBs: gpuSel.bandwidthGBs, gpuId: gpuSel.id} : {})};
+  const before = hw(s.ram, s.vram);
+  const r = whatIf(model, before, change);
+  const bE = r.before.fit.estimate, aE = r.after.fit.estimate, bU = r.before.fit.hardware.usableRamGB, aU = r.after.fit.hardware.usableRamGB;
+  const body = $('result'); body.replaceChildren();
+  const rows = [
+    ['Quantisation (bits per weight)', fmt(r.before.model.bitsPerWeight, 2), fmt(r.after.model.bitsPerWeight, 2)],
+    ['Weights', fmt(bE.weightsGB) + ' GB', fmt(aE.weightsGB) + ' GB'],
+    ['Memory need, best to worst', fmt(bE.rangeGB.best) + ' to ' + fmt(bE.rangeGB.worst) + ' GB', fmt(aE.rangeGB.best) + ' to ' + fmt(aE.rangeGB.worst) + ' GB'],
+    ['Usable RAM (after a 0.5 GB reserve)', fmt(bU) + ' GB', fmt(aU) + ' GB'],
+    ['Weights-only indication (KV unknown)', catTag(indicativeCategory(bE, bU)), catTag(indicativeCategory(aE, aU))],
+    ['Fit verdict', catTag(bE.fitCategory), catTag(aE.fitCategory)],
+    ['Decode speed (estimated)', speedText(r.before.speed), speedText(r.after.speed)]
+  ];
+  const tbl = mk('table'); const cap = mk('caption', 'Before and after, all values estimated'); cap.className = 'sr'; cap.style.cssText = 'position:absolute;left:-999px';
+  tbl.append(cap);
+  const hd = mk('tr'); for (const h of ['', 'Now', 'With your change']) { const th = mk('th', h); th.scope = 'col'; hd.append(th); }
+  const thead = mk('thead'); thead.append(hd); tbl.append(thead);
+  const tb = mk('tbody');
+  for (const row of rows) { const tr = mk('tr'); const th = mk('th', row[0]); th.scope = 'row'; tr.append(th); for (const c of row.slice(1)) { const td = mk('td'); if (typeof c === 'string') td.textContent = c; else td.append(c); tr.append(td); } tb.append(tr); }
+  tbl.append(tb);
+  const wrap = mk('div', null, 'tw'); wrap.append(tbl); body.append(wrap);
+
+  const ch = cheapestChange(model, before, {gpus: GPUS, indicative: true});
+  const box = $('cheapest'); box.replaceChildren();
+  if (ch.status === 'already_fits') box.append(mk('p', 'On the weights-only indication this model already fits comfortably. No change needed.'));
+  else if (ch.status === 'none_found') box.append(mk('p', 'No listed change (smaller quantisation, extra RAM up to 64 GB, or a GPU from the table) reaches comfortable fit on this indication.'));
+  else if (ch.status === 'found') {
+    box.append(mk('p', 'Smallest change first (' + ch.label.replaceAll('_', ' ') + '). Free changes come before RAM, RAM before a GPU. The order is by size of change; no prices are used.'));
+    const ol = mk('ol', null, 'opts');
+    for (const o of ch.options.slice(0, 6)) ol.append(mk('li', describe(o) + '. ' + o.note + '.'));
+    box.append(ol);
+  } else box.append(mk('p', ch.reason));
+  $('formula').textContent = SPEED_FORMULA;
+}
+function speedText(sp) {
+  if (sp.status !== 'estimated') return 'unknown';
+  const d = sp.decodeTokensPerSecond;
+  return fmt(d.low, 0) + ' to ' + fmt(d.high, 0) + ' tok/s (estimated; ' + fmt(sp.bandwidthGBs, 0) + ' GB/s peak)';
+}
+function describe(o) {
+  const c = o.change;
+  if (o.kind === 'quant') return 'Use ' + c.quant + ' (' + o.bitsPerWeight + ' bits per weight)';
+  if (o.kind === 'context') return 'Shorten context to ' + c.context + ' tokens';
+  if (o.kind === 'ram') return 'Add ' + c.ramAddGB + ' GB RAM';
+  return 'Use ' + o.gpu + ' (' + c.vramGB + ' GB VRAM, fully offloaded)';
+}
+
+// populate controls
+for (const q of QUANTS) { const o = mk('option', q + ' (' + QUANT_BITS[q] + ' bits)'); o.value = q; $('quant').append(o); const b = mk('option', q + ' (' + QUANT_BITS[q] + ' bits)'); b.value = String(QUANT_BITS[q]); $('modelBits').append(b); }
+for (const g of GPUS) { const o = mk('option', g.name + ', ' + g.vramGB + ' GB, ' + g.bandwidthGBs + ' GB/s'); o.value = g.id; $('gpu').append(o); }
+let start = {};
+try { if (location.hash.length > 1) start = decodeShare(location.hash); } catch (e) { $('err').textContent = 'The shared link was not valid, so defaults are shown.'; }
+writeState(start);
+for (const id of [...fields, 'gpu', 'addram']) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); }
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('share').value); $('copied').textContent = 'Link copied.'; }
+  catch (e) { $('share').select(); $('copied').textContent = 'Press Ctrl+C to copy the selected link.'; }
+});
+render();
+
+</script></body></html>

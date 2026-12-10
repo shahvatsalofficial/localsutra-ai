@@ -1,0 +1,33 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "nvidia-smi reports the software power cap as the active reason.",
+  "expectedTopCause": "power-throttling",
+  "facts": {
+    "os": "win32",
+    "hardware": {
+      "profile": {
+        "os": "win32",
+        "architecture": "x64",
+        "ramBytes": 32000000000,
+        "freeRamBytes": 24000000000,
+        "gpu": {
+          "status": "detected",
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 3080",
+              "vramBytes": 10000000000,
+              "freeVramBytes": 9500000000,
+              "driver": "551.61",
+              "throttleReasons": [
+                "sw_power_cap"
+              ]
+            }
+          ],
+          "vramBytes": 10000000000,
+          "freeVramBytes": 9500000000
+        }
+      }
+    }
+  }
+}

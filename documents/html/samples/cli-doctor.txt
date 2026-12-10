@@ -3,7 +3,7 @@ $ localsutra doctor
 
 {
   "schema": "localsutra.hardware.v1",
-  "source": "node:os + optional nvidia-smi",
+  "source": "node:os + optional vendor GPU tools",
   "profile": {
     "os": "win32",
     "architecture": "x64",
@@ -11,20 +11,76 @@ $ localsutra doctor
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 4003508224,
-    "memorySource": "windows-free-physical",
-    "systemMemoryBytesEstimate": 29763973120,
+    "freeRamBytes": 1333358592,
+    "memorySource": "os.freemem",
+    "systemMemoryBytesEstimate": 32434122752,
     "gpu": {
-      "status": "unknown",
-      "reason": "No supported GPU probe found (only nvidia-smi is implemented)."
+      "status": "detected",
+      "source": "vulkaninfo",
+      "devices": [
+        {
+          "vendor": "intel",
+          "name": "Intel(R) Graphics",
+          "vramBytes": null,
+          "freeVramBytes": null,
+          "driver": "101.6874",
+          "label": "runtime-reported",
+          "index": 0,
+          "deviceType": "integrated",
+          "apiVersion": "1.4.312"
+        }
+      ],
+      "vramBytes": null,
+      "freeVramBytes": null,
+      "totals": {
+        "deviceCount": 1,
+        "vramBytes": null,
+        "freeVramBytes": null,
+        "vramComplete": false,
+        "label": "unknown"
+      },
+      "probes": [
+        {
+          "tool": "nvidia-smi",
+          "result": "not_on_path"
+        },
+        {
+          "tool": "rocm-smi",
+          "result": "not_on_path"
+        },
+        {
+          "tool": "amd-smi",
+          "result": "not_on_path"
+        },
+        {
+          "tool": "xpu-smi",
+          "result": "not_on_path"
+        },
+        {
+          "tool": "sycl-ls",
+          "result": "not_on_path"
+        },
+        {
+          "tool": "vulkaninfo",
+          "result": "parsed"
+        },
+        {
+          "tool": "powershell",
+          "result": "failed_or_empty"
+        },
+        {
+          "tool": "powershell",
+          "result": "failed_or_empty"
+        }
+      ]
     },
     "npu": {
       "status": "unknown",
-      "reason": "No portable NPU probe is implemented"
+      "reason": "No NPU was detected by the available probes (Windows PnP, sycl-ls, Apple Silicon inference). Absence is not proven; capacity is never claimed."
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 155564134400,
+      "freeBytes": 155554316288,
       "scope": "working directory volume"
     },
     "tools": {
@@ -36,7 +92,9 @@ $ localsutra doctor
   },
   "limitations": [
     "Node reports host properties, not the capability of a different target device",
-    "GPU detection covers NVIDIA via nvidia-smi only; AMD, Intel, Apple and NPUs are reported unknown, not absent",
+    "GPU detection tries nvidia-smi, rocm-smi, amd-smi, xpu-smi, sycl-ls, vulkaninfo, Apple sysctl/system_profiler and Windows CIM. The extended NVIDIA query and the AMD, Intel, Apple, Vulkan, Windows CIM and NPU parsers are written from vendor documentation and tested on fixtures only; the maintainers have not verified them on real hardware",
+    "A GPU or NPU that cannot be read is reported unknown, not absent. NPUs are detection only; no capacity is claimed",
+    "Apple Silicon uses unified memory: its GPU memory figure is an estimate unless iogpu.wired_limit_mb is set. Windows AdapterRAM is a 32-bit field and is unreliable for cards of 4 GiB or more; Vulkan and sycl-ls report no VRAM size",
     "No virtualisation restriction detected",
     "Available memory prefers MemAvailable, vm_stat or Windows free physical memory, then falls back to os.freemem. Swap is not counted. A 0.5 GB reserve is applied only in fit.",
     "A tool found on PATH is not proof it is installed correctly or can run a model",
@@ -46,6 +104,6 @@ $ localsutra doctor
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "43780ecc7599eb7a96734584b6c0e335d638db1328d49f18b649480a2a4f3f2e"
+    "sha256": "df9c20e4df16cc8c867d67fa0b5378a656b40abce098883078c5658c327b7406"
   }
 }

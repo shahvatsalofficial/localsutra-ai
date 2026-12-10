@@ -10,7 +10,7 @@ Node.js 22 or newer. No runtime or development dependencies. Optional: `nvidia-s
 | `packages/cli/index.mjs` | command parser and dispatcher |
 | `packages/reporting/index.mjs` | JSON, Markdown, HTML renderers |
 | `packages/server/index.mjs` | read-only report API |
-| `skills/` | 25 `SKILL.md` files; `agents/manifest.json` lists roles |
+| `skills/` | 20 `SKILL.md` files; `agents/manifest.json` lists roles |
 | `schemas/`, `rules/`, `policies/`, `workflows/` | contracts and operating rules |
 | `tests/` | `core.test.mjs`, `features.test.mjs` (node:test) |
 | `scripts/` | `run-tests`, `demo`, `proof` |

@@ -1,0 +1,509 @@
+{
+ "schema": "localsutra.intel-gpus.v1",
+ "notice": "Format sample written from vendor documentation. Memory size and peak memory bandwidth only. No prices. Source URLs are vendor product-family pages; retrieved is the review date, not an automated fetch. Only figures known with confidence are listed; anything uncertain is omitted, and a missing GPU does not mean it is unsupported. Bandwidth is a vendor peak, not what a runtime achieves. Apple chips list base bandwidth for the stated memory options; higher-core variants of Pro/Max/Ultra chips are omitted where bandwidth differs.",
+ "entries": [
+  {
+   "id": "rtx-3060-12gb",
+   "name": "GeForce RTX 3060 12GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 12,
+   "bandwidthGBs": 360,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-3060-ti-8gb",
+   "name": "GeForce RTX 3060 Ti 8GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-3070-8gb",
+   "name": "GeForce RTX 3070 8GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-3080-10gb",
+   "name": "GeForce RTX 3080 10GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 10,
+   "bandwidthGBs": 760,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-3090-24gb",
+   "name": "GeForce RTX 3090 24GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 24,
+   "bandwidthGBs": 936,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-4060-8gb",
+   "name": "GeForce RTX 4060 8GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 8,
+   "bandwidthGBs": 272,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-4060-ti-16gb",
+   "name": "GeForce RTX 4060 Ti 16GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 16,
+   "bandwidthGBs": 288,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-4070-12gb",
+   "name": "GeForce RTX 4070 12GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 12,
+   "bandwidthGBs": 504,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-4070-ti-super-16gb",
+   "name": "GeForce RTX 4070 Ti SUPER 16GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 16,
+   "bandwidthGBs": 672,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-4080-16gb",
+   "name": "GeForce RTX 4080 16GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 16,
+   "bandwidthGBs": 717,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-4090-24gb",
+   "name": "GeForce RTX 4090 24GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 24,
+   "bandwidthGBs": 1008,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-5070-12gb",
+   "name": "GeForce RTX 5070 12GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 12,
+   "bandwidthGBs": 672,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-5070-ti-16gb",
+   "name": "GeForce RTX 5070 Ti 16GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 16,
+   "bandwidthGBs": 896,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-5080-16gb",
+   "name": "GeForce RTX 5080 16GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 16,
+   "bandwidthGBs": 960,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rtx-5090-32gb",
+   "name": "GeForce RTX 5090 32GB",
+   "vendor": "nvidia",
+   "class": "consumer",
+   "vramGB": 32,
+   "bandwidthGBs": 1792,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rx-7600-8gb",
+   "name": "Radeon RX 7600 8GB",
+   "vendor": "amd",
+   "class": "consumer",
+   "vramGB": 8,
+   "bandwidthGBs": 288,
+   "source": {
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon.html",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rx-7800-xt-16gb",
+   "name": "Radeon RX 7800 XT 16GB",
+   "vendor": "amd",
+   "class": "consumer",
+   "vramGB": 16,
+   "bandwidthGBs": 624,
+   "source": {
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon.html",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rx-7900-xt-20gb",
+   "name": "Radeon RX 7900 XT 20GB",
+   "vendor": "amd",
+   "class": "consumer",
+   "vramGB": 20,
+   "bandwidthGBs": 800,
+   "source": {
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon.html",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "rx-7900-xtx-24gb",
+   "name": "Radeon RX 7900 XTX 24GB",
+   "vendor": "amd",
+   "class": "consumer",
+   "vramGB": 24,
+   "bandwidthGBs": 960,
+   "source": {
+    "url": "https://www.amd.com/en/products/graphics/desktops/radeon.html",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "nvidia-t4-16gb",
+   "name": "NVIDIA T4 16GB",
+   "vendor": "nvidia",
+   "class": "datacenter",
+   "vramGB": 16,
+   "bandwidthGBs": 320,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/data-center/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "nvidia-a10-24gb",
+   "name": "NVIDIA A10 24GB",
+   "vendor": "nvidia",
+   "class": "datacenter",
+   "vramGB": 24,
+   "bandwidthGBs": 600,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/data-center/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "nvidia-l4-24gb",
+   "name": "NVIDIA L4 24GB",
+   "vendor": "nvidia",
+   "class": "datacenter",
+   "vramGB": 24,
+   "bandwidthGBs": 300,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/data-center/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "nvidia-l40s-48gb",
+   "name": "NVIDIA L40S 48GB",
+   "vendor": "nvidia",
+   "class": "datacenter",
+   "vramGB": 48,
+   "bandwidthGBs": 864,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/data-center/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "nvidia-rtx-a6000-48gb",
+   "name": "NVIDIA RTX A6000 48GB",
+   "vendor": "nvidia",
+   "class": "datacenter",
+   "vramGB": 48,
+   "bandwidthGBs": 768,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/data-center/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "nvidia-a100-40gb",
+   "name": "NVIDIA A100 40GB (PCIe)",
+   "vendor": "nvidia",
+   "class": "datacenter",
+   "vramGB": 40,
+   "bandwidthGBs": 1555,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/data-center/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "nvidia-h100-sxm-80gb",
+   "name": "NVIDIA H100 SXM 80GB",
+   "vendor": "nvidia",
+   "class": "datacenter",
+   "vramGB": 80,
+   "bandwidthGBs": 3350,
+   "source": {
+    "url": "https://www.nvidia.com/en-us/data-center/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m1",
+   "name": "Apple M1",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    8,
+    16
+   ],
+   "bandwidthGBs": 68.25,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m2",
+   "name": "Apple M2",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    8,
+    16,
+    24
+   ],
+   "bandwidthGBs": 100,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m3",
+   "name": "Apple M3",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    8,
+    16,
+    24
+   ],
+   "bandwidthGBs": 100,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m4",
+   "name": "Apple M4",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    16,
+    24,
+    32
+   ],
+   "bandwidthGBs": 120,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m1-pro",
+   "name": "Apple M1 Pro",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    16,
+    32
+   ],
+   "bandwidthGBs": 200,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m2-pro",
+   "name": "Apple M2 Pro",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    16,
+    32
+   ],
+   "bandwidthGBs": 200,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m3-pro",
+   "name": "Apple M3 Pro",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    18,
+    36
+   ],
+   "bandwidthGBs": 150,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m4-pro",
+   "name": "Apple M4 Pro",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    24,
+    48
+   ],
+   "bandwidthGBs": 273,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m1-max",
+   "name": "Apple M1 Max",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    32,
+    64
+   ],
+   "bandwidthGBs": 400,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m2-max",
+   "name": "Apple M2 Max",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    32,
+    64,
+    96
+   ],
+   "bandwidthGBs": 400,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m1-ultra",
+   "name": "Apple M1 Ultra",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    64,
+    128
+   ],
+   "bandwidthGBs": 800,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  },
+  {
+   "id": "apple-m2-ultra",
+   "name": "Apple M2 Ultra",
+   "vendor": "apple",
+   "class": "apple-silicon",
+   "unifiedMemoryGB": [
+    64,
+    128,
+    192
+   ],
+   "bandwidthGBs": 800,
+   "source": {
+    "url": "https://www.apple.com/mac/",
+    "retrieved": "2026-12-10"
+   }
+  }
+ ],
+ "canonicalVersion": 1,
+ "evidence": {
+  "algorithm": "sha256",
+  "canonicalVersion": 1,
+  "sha256": "82e4fba0b3a801614cdb4020b17bc080d20332a3ceab3845f8ec84f62f82c9c3"
+ }
+}

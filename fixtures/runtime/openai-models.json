@@ -1,0 +1,10 @@
+{
+    "notice":  "Format sample written from the runtime public API documentation. Not recorded from a machine.",
+    "object":  "list",
+    "data":  [
+                 {
+                     "id":  "sample-model",
+                     "object":  "model"
+                 }
+             ]
+}

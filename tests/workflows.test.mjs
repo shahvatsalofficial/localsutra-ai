@@ -10,7 +10,7 @@ const DIR = path.join(ROOT, '.github/workflows');
 const flows = Object.fromEntries(fs.readdirSync(DIR).filter(f => f.endsWith('.yml')).map(f => [f, fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r/g, '')]));
 
 test('the expected workflows exist', () => {
-  for (const f of ['ci.yml', 'codeql.yml', 'gitleaks.yml', 'pages.yml', 'quality.yml', 'release.yml', 'scorecard.yml', 'security.yml']) assert.ok(flows[f], f);
+  for (const f of ['ci.yml', 'codeql.yml', 'evidence.yml', 'gitleaks.yml', 'pages.yml', 'quality.yml', 'release.yml', 'scorecard.yml', 'security.yml']) assert.ok(flows[f], f);
 });
 
 test('every action is pinned to a full commit SHA with a version comment', () => {
