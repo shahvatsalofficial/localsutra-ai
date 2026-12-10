@@ -376,7 +376,7 @@ function parseDirectives(file, lines) {
   lines.forEach((raw, i) => {
     const m = DIRECTIVE.exec(raw.slice(0, MAX_LINE));
     if (!m) return;
-    const reason = m[2].replace(/(?:-->|\*\/|\*\)|"""|-}|#}})\s*$/, '').replace(/^[\s:,\-–—]+/, '').trim();
+    const reason = m[2].replace(/(?:--!?>|\*\/|\*\)|"""|-}|#}})\s*$/, '').replace(/^[\s:,\-–—]+/, '').trim();
     const col = m.index + 1;
     if (!RULE_IDS.has(m[1]) || m[1] === 'LS-SUP-001') bad.push(finding('LS-SUP-001', 'warning', file, i + 1, col, `Suppression names unknown or non-suppressible rule ${m[1]}.`, {fingerprint: lineFp('LS-SUP-001', file, raw), excerpt: excerptOf(raw)}));
     else if (reason.length < 3) bad.push(finding('LS-SUP-001', 'warning', file, i + 1, col, `Suppression of ${m[1]} has no reason and is ignored.`, {fingerprint: lineFp('LS-SUP-001', file, raw), excerpt: excerptOf(raw)}));
