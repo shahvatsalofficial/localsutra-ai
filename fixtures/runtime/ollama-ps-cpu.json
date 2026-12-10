@@ -1,0 +1,11 @@
+{
+    "notice":  "Format sample written from the runtime public API documentation. Not recorded from a machine.",
+    "models":  [
+                   {
+                       "name":  "llama3.2:3b",
+                       "model":  "llama3.2:3b",
+                       "size":  3300000000,
+                       "size_vram":  0
+                   }
+               ]
+}

@@ -1,0 +1,1223 @@
+{
+  "schema": "localsutra.intel-models.v1",
+  "bundleVersion": "2026.12.1",
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "previousBundle": null,
+  "notice": "Rows were written by hand from the linked vendor model cards on 2026-12-10. They are a dated snapshot, not a live feed. This bundle is sealed (SHA-256) and hash-listed in SHA256SUMS.txt; that is NOT a cryptographic signature and proves no author. There are no benchmark or quality scores. Null means unknown. Check the original licence and model card before use.",
+  "licenceWarnings": [
+    {
+      "id": "gated",
+      "when": {
+        "gated": true
+      },
+      "text": "Gated on the source host: you must accept the terms or request access there before downloading. Check the original licence."
+    },
+    {
+      "id": "gated-unknown",
+      "when": {
+        "gated": null
+      },
+      "text": "Whether the source host gates this model is not confirmed in this catalog. Check the original licence and access terms."
+    },
+    {
+      "id": "non-commercial",
+      "when": {
+        "commercialUse": false
+      },
+      "text": "Not licensed for commercial use. Check the original licence."
+    },
+    {
+      "id": "commercial-conditional",
+      "when": {
+        "commercialUse": "conditional"
+      },
+      "text": "Commercial use comes with conditions (for example user-count thresholds or use restrictions). Check the original licence."
+    },
+    {
+      "id": "commercial-unknown",
+      "when": {
+        "commercialUse": "unknown"
+      },
+      "text": "Commercial-use terms are unknown here. Check the original licence."
+    },
+    {
+      "id": "llama-community",
+      "when": {
+        "nameContains": [
+          "Llama"
+        ]
+      },
+      "text": "Llama community licences set thresholds (for example a monthly-active-user limit above which you need a separate licence from Meta), require attribution and carry an acceptable-use policy. Check the original licence."
+    },
+    {
+      "id": "custom-use-restrictions",
+      "when": {
+        "nameContains": [
+          "Gemma",
+          "DeepSeek",
+          "RAIL"
+        ]
+      },
+      "text": "Custom or RAIL-style terms restrict certain uses and may require passing the restrictions on to users. Check the original licence."
+    }
+  ],
+  "rows": [
+    {
+      "id": "llama-3.1-8b-instruct-q4_k_m",
+      "family": "Llama 3.1",
+      "parametersB": 8.03,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 131072,
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Llama 3.1 Community License",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "source": {
+        "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Meta model card: 8B, 128K context, grouped-query attention. Gated on Hugging Face. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "llama-3.1-8b-instruct-q8_0",
+      "family": "Llama 3.1",
+      "parametersB": 8.03,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 131072,
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Llama 3.1 Community License",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "source": {
+        "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Meta model card: 8B, 128K context, grouped-query attention. Gated on Hugging Face. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "llama-3.1-8b-instruct-f16",
+      "family": "Llama 3.1",
+      "parametersB": 8.03,
+      "quantisation": "f16",
+      "bitsPerWeightEffective": 16,
+      "contextTokens": 131072,
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Llama 3.1 Community License",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "source": {
+        "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Meta model card: 8B, 128K context, grouped-query attention. Gated on Hugging Face. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "llama-3.2-3b-instruct-q4_k_m",
+      "family": "Llama 3.2",
+      "parametersB": 3.21,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 131072,
+      "layers": 28,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Llama 3.2 Community License",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "source": {
+        "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Meta model card: 3B, 128K context. Gated on Hugging Face. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "llama-3.2-3b-instruct-q8_0",
+      "family": "Llama 3.2",
+      "parametersB": 3.21,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 131072,
+      "layers": 28,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Llama 3.2 Community License",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "source": {
+        "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Meta model card: 3B, 128K context. Gated on Hugging Face. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-3b-instruct-q4_k_m",
+      "family": "Qwen2.5",
+      "parametersB": 3.09,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 36,
+      "kvHeads": 2,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat"
+      ],
+      "license": {
+        "name": "Qwen Research License",
+        "spdx": null,
+        "commercialUse": false,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: the 3B size is released under the Qwen Research License, not Apache 2.0. Context is the 32K trained length. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-3b-instruct-q8_0",
+      "family": "Qwen2.5",
+      "parametersB": 3.09,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 32768,
+      "layers": 36,
+      "kvHeads": 2,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat"
+      ],
+      "license": {
+        "name": "Qwen Research License",
+        "spdx": null,
+        "commercialUse": false,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: the 3B size is released under the Qwen Research License, not Apache 2.0. Context is the 32K trained length. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-7b-instruct-q4_k_m",
+      "family": "Qwen2.5",
+      "parametersB": 7.61,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 28,
+      "kvHeads": 4,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: 7.61B, 32K context by default; the card describes up to 128K with YaRN, not assumed here. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-7b-instruct-q8_0",
+      "family": "Qwen2.5",
+      "parametersB": 7.61,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 32768,
+      "layers": 28,
+      "kvHeads": 4,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: 7.61B, 32K context by default; the card describes up to 128K with YaRN, not assumed here. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-14b-instruct-q4_k_m",
+      "family": "Qwen2.5",
+      "parametersB": 14.7,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 48,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: 14.7B, 32K context by default. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-14b-instruct-q8_0",
+      "family": "Qwen2.5",
+      "parametersB": 14.7,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 32768,
+      "layers": 48,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: 14.7B, 32K context by default. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-32b-instruct-q4_k_m",
+      "family": "Qwen2.5",
+      "parametersB": 32.5,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 64,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: 32.5B, 32K context by default. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-coder-7b-instruct-q4_k_m",
+      "family": "Qwen2.5-Coder",
+      "parametersB": 7.61,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 28,
+      "kvHeads": 4,
+      "headDim": 128,
+      "modality": [
+        "text",
+        "code"
+      ],
+      "tasks": [
+        "code",
+        "chat"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: code-specific 7B. 32K trained context. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-coder-7b-instruct-q8_0",
+      "family": "Qwen2.5-Coder",
+      "parametersB": 7.61,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 32768,
+      "layers": 28,
+      "kvHeads": 4,
+      "headDim": 128,
+      "modality": [
+        "text",
+        "code"
+      ],
+      "tasks": [
+        "code",
+        "chat"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: code-specific 7B. 32K trained context. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-coder-14b-instruct-q4_k_m",
+      "family": "Qwen2.5-Coder",
+      "parametersB": 14.7,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 48,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text",
+        "code"
+      ],
+      "tasks": [
+        "code",
+        "chat"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: code-specific 14B. 32K trained context. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-coder-14b-instruct-q8_0",
+      "family": "Qwen2.5-Coder",
+      "parametersB": 14.7,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 32768,
+      "layers": 48,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text",
+        "code"
+      ],
+      "tasks": [
+        "code",
+        "chat"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: code-specific 14B. 32K trained context. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2.5-coder-32b-instruct-q4_k_m",
+      "family": "Qwen2.5-Coder",
+      "parametersB": 32.5,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 64,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text",
+        "code"
+      ],
+      "tasks": [
+        "code",
+        "chat"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: code-specific 32B. 32K trained context. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "mistral-7b-instruct-v0.3-q4_k_m",
+      "family": "Mistral 7B",
+      "parametersB": 7.25,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": null
+      },
+      "source": {
+        "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Mistral model card: v0.3, 32K vocabulary-extended. Hugging Face gating not confirmed, left unknown. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "mistral-7b-instruct-v0.3-q8_0",
+      "family": "Mistral 7B",
+      "parametersB": 7.25,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 32768,
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": null
+      },
+      "source": {
+        "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Mistral model card: v0.3, 32K vocabulary-extended. Hugging Face gating not confirmed, left unknown. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "mixtral-8x7b-instruct-v0.1-q4_k_m",
+      "family": "Mixtral",
+      "parametersB": 46.7,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "code"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": null
+      },
+      "source": {
+        "url": "https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Mixture of experts: all 46.7B parameters must be resident in memory even though fewer are active per token. Gating not confirmed. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "mistral-small-24b-instruct-2501-q4_k_m",
+      "family": "Mistral Small",
+      "parametersB": 23.6,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 40,
+      "kvHeads": 8,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag",
+        "code"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": null
+      },
+      "source": {
+        "url": "https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Mistral model card: Small 3 (24B), Apache 2.0. Gating not confirmed. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "gemma-2-9b-it-q4_k_m",
+      "family": "Gemma 2",
+      "parametersB": 9.24,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 8192,
+      "layers": 42,
+      "kvHeads": 8,
+      "headDim": 256,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Gemma Terms of Use",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "source": {
+        "url": "https://huggingface.co/google/gemma-2-9b-it",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Google model card: 8K context. Alternating local/global attention means the full-attention KV figure used here overestimates. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "gemma-2-9b-it-q8_0",
+      "family": "Gemma 2",
+      "parametersB": 9.24,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 8192,
+      "layers": 42,
+      "kvHeads": 8,
+      "headDim": 256,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Gemma Terms of Use",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "source": {
+        "url": "https://huggingface.co/google/gemma-2-9b-it",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Google model card: 8K context. Alternating local/global attention means the full-attention KV figure used here overestimates. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "gemma-2-27b-it-q4_k_m",
+      "family": "Gemma 2",
+      "parametersB": 27.2,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 8192,
+      "layers": 46,
+      "kvHeads": 16,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "Gemma Terms of Use",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "source": {
+        "url": "https://huggingface.co/google/gemma-2-27b-it",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Google model card: 8K context. Alternating local/global attention means the full-attention KV figure used here overestimates. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "gemma-3-4b-it-q4_k_m",
+      "family": "Gemma 3",
+      "parametersB": 4.3,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 131072,
+      "layers": null,
+      "kvHeads": null,
+      "headDim": null,
+      "modality": [
+        "text",
+        "vision"
+      ],
+      "tasks": [
+        "chat",
+        "vision",
+        "rag"
+      ],
+      "license": {
+        "name": "Gemma Terms of Use",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "source": {
+        "url": "https://huggingface.co/google/gemma-3-4b-it",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Google model card: multimodal, 128K context. Sliding-window attention: KV geometry not confirmed here, so fit stays unknown. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "gemma-3-12b-it-q4_k_m",
+      "family": "Gemma 3",
+      "parametersB": 12.2,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 131072,
+      "layers": null,
+      "kvHeads": null,
+      "headDim": null,
+      "modality": [
+        "text",
+        "vision"
+      ],
+      "tasks": [
+        "chat",
+        "vision",
+        "rag"
+      ],
+      "license": {
+        "name": "Gemma Terms of Use",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": true
+      },
+      "source": {
+        "url": "https://huggingface.co/google/gemma-3-12b-it",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Google model card: multimodal, 128K context. Sliding-window attention: KV geometry not confirmed here, so fit stays unknown. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "phi-3-mini-4k-instruct-q4_k_m",
+      "family": "Phi-3",
+      "parametersB": 3.82,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 4096,
+      "layers": 32,
+      "kvHeads": 32,
+      "headDim": 96,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat"
+      ],
+      "license": {
+        "name": "MIT License",
+        "spdx": "MIT",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Microsoft model card: 3.8B, 4K context, multi-head attention (no GQA), so KV is large per token. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "phi-3-mini-4k-instruct-q8_0",
+      "family": "Phi-3",
+      "parametersB": 3.82,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 4096,
+      "layers": 32,
+      "kvHeads": 32,
+      "headDim": 96,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat"
+      ],
+      "license": {
+        "name": "MIT License",
+        "spdx": "MIT",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Microsoft model card: 3.8B, 4K context, multi-head attention (no GQA), so KV is large per token. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "phi-3.5-mini-instruct-q4_k_m",
+      "family": "Phi-3.5",
+      "parametersB": 3.82,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 131072,
+      "layers": 32,
+      "kvHeads": 32,
+      "headDim": 96,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "MIT License",
+        "spdx": "MIT",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Microsoft model card: 3.8B, 128K context, multi-head attention, so long contexts need a lot of KV memory. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "phi-3.5-mini-instruct-q8_0",
+      "family": "Phi-3.5",
+      "parametersB": 3.82,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 131072,
+      "layers": 32,
+      "kvHeads": 32,
+      "headDim": 96,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "rag"
+      ],
+      "license": {
+        "name": "MIT License",
+        "spdx": "MIT",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Microsoft model card: 3.8B, 128K context, multi-head attention, so long contexts need a lot of KV memory. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "phi-4-q4_k_m",
+      "family": "Phi-4",
+      "parametersB": 14.7,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 16384,
+      "layers": 40,
+      "kvHeads": 10,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "code"
+      ],
+      "license": {
+        "name": "MIT License",
+        "spdx": "MIT",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/microsoft/phi-4",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Microsoft model card: 14B, 16K context. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "phi-4-q8_0",
+      "family": "Phi-4",
+      "parametersB": 14.7,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 16384,
+      "layers": 40,
+      "kvHeads": 10,
+      "headDim": 128,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "chat",
+        "code"
+      ],
+      "license": {
+        "name": "MIT License",
+        "spdx": "MIT",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/microsoft/phi-4",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Microsoft model card: 14B, 16K context. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "deepseek-coder-v2-lite-instruct-q4_k_m",
+      "family": "DeepSeek-Coder-V2-Lite",
+      "parametersB": 15.7,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 131072,
+      "layers": null,
+      "kvHeads": null,
+      "headDim": null,
+      "modality": [
+        "text",
+        "code"
+      ],
+      "tasks": [
+        "code",
+        "chat"
+      ],
+      "license": {
+        "name": "DeepSeek Model License",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Mixture of experts (15.7B total). Uses latent attention, so the standard KV formula does not apply and fit stays unknown. Licence permits commercial use with use-based restrictions. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "llava-1.5-7b-hf-q4_k_m",
+      "family": "LLaVA 1.5",
+      "parametersB": 7.06,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 4096,
+      "layers": 32,
+      "kvHeads": 32,
+      "headDim": 128,
+      "modality": [
+        "text",
+        "vision"
+      ],
+      "tasks": [
+        "vision",
+        "chat"
+      ],
+      "license": {
+        "name": "Llama 2 Community License",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/llava-hf/llava-1.5-7b-hf",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Vision-language model on a Llama 2 base: the Llama 2 licence terms apply. Image tokens also use context; the fit here covers the language model only. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "llava-1.5-7b-hf-q8_0",
+      "family": "LLaVA 1.5",
+      "parametersB": 7.06,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 4096,
+      "layers": 32,
+      "kvHeads": 32,
+      "headDim": 128,
+      "modality": [
+        "text",
+        "vision"
+      ],
+      "tasks": [
+        "vision",
+        "chat"
+      ],
+      "license": {
+        "name": "Llama 2 Community License",
+        "spdx": null,
+        "commercialUse": "conditional",
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/llava-hf/llava-1.5-7b-hf",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Vision-language model on a Llama 2 base: the Llama 2 licence terms apply. Image tokens also use context; the fit here covers the language model only. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2-vl-7b-instruct-q4_k_m",
+      "family": "Qwen2-VL",
+      "parametersB": 8.29,
+      "quantisation": "Q4_K_M",
+      "bitsPerWeightEffective": 4.85,
+      "contextTokens": 32768,
+      "layers": 28,
+      "kvHeads": 4,
+      "headDim": 128,
+      "modality": [
+        "text",
+        "vision"
+      ],
+      "tasks": [
+        "vision",
+        "chat"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: 7B vision-language model; the parameter count includes the vision encoder (approximate). Image tokens also use context. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "qwen2-vl-7b-instruct-q8_0",
+      "family": "Qwen2-VL",
+      "parametersB": 8.29,
+      "quantisation": "Q8_0",
+      "bitsPerWeightEffective": 8.5,
+      "contextTokens": 32768,
+      "layers": 28,
+      "kvHeads": 4,
+      "headDim": 128,
+      "modality": [
+        "text",
+        "vision"
+      ],
+      "tasks": [
+        "vision",
+        "chat"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/Qwen/Qwen2-VL-7B-Instruct",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Qwen model card: 7B vision-language model; the parameter count includes the vision encoder (approximate). Image tokens also use context. Bits per weight for K-quants and Q8_0 are llama.cpp nominal averages and vary slightly by model."
+    },
+    {
+      "id": "nomic-embed-text-v1.5-f16",
+      "family": "nomic-embed",
+      "parametersB": 0.137,
+      "quantisation": "f16",
+      "bitsPerWeightEffective": 16,
+      "contextTokens": 8192,
+      "layers": null,
+      "kvHeads": null,
+      "headDim": null,
+      "kvNotApplicable": true,
+      "modality": [
+        "text"
+      ],
+      "tasks": [
+        "rag"
+      ],
+      "license": {
+        "name": "Apache License 2.0",
+        "spdx": "Apache-2.0",
+        "commercialUse": true,
+        "gated": false
+      },
+      "source": {
+        "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+        "retrieved": "2026-12-10"
+      },
+      "fileSha256": null,
+      "notes": "Embedding (encoder) model: it produces vectors for retrieval and does not generate answers, so pair it with a chat model. No autoregressive KV cache, hence kvNotApplicable. 8K context per model card."
+    }
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "baff81329ae4198ab48e21876e49f99b25056c9498fa76c43e41a4abd8dd893b"
+  }
+}

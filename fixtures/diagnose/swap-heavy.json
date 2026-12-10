@@ -1,0 +1,24 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "Linux box with 6 GB of 8 GB swap used and almost no free RAM.",
+  "expectedTopCause": "swap-in-use",
+  "facts": {
+    "os": "linux",
+    "hardware": {
+      "profile": {
+        "os": "linux",
+        "architecture": "x64",
+        "ramBytes": 16000000000,
+        "freeRamBytes": 1200000000,
+        "gpu": {
+          "status": "unknown"
+        }
+      }
+    },
+    "system": {
+      "swapTotalBytes": 8000000000,
+      "swapUsedBytes": 6000000000
+    }
+  }
+}

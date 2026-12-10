@@ -1,0 +1,22 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "Something that is not Ollama answers on 11434.",
+  "expectedTopCause": "port-conflict",
+  "facts": {
+    "os": "win32",
+    "runtime": {
+      "runtime": "ollama",
+      "status": "unavailable",
+      "failureCode": "invalid_payload",
+      "endpoint": "http://127.0.0.1:11434/api/tags"
+    },
+    "listeningPorts": [
+      {
+        "port": 11434,
+        "address": "127.0.0.1",
+        "process": "example-dev-server"
+      }
+    ]
+  }
+}

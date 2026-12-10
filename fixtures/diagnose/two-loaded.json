@@ -1,0 +1,37 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "Three models allowed and two resident, sharing the GPU.",
+  "expectedTopCause": "ollama-max-loaded-models",
+  "facts": {
+    "os": "win32",
+    "hardware": {
+      "profile": {
+        "os": "win32",
+        "architecture": "x64",
+        "ramBytes": 32000000000,
+        "freeRamBytes": 24000000000,
+        "gpu": {
+          "status": "detected",
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 4070",
+              "vramBytes": 12000000000,
+              "freeVramBytes": 12000000000,
+              "driver": "551.61"
+            }
+          ],
+          "vramBytes": 12000000000,
+          "freeVramBytes": 12000000000
+        }
+      }
+    },
+    "env": {
+      "OLLAMA_MAX_LOADED_MODELS": "3"
+    },
+    "loadedModels": [
+      "example-8b",
+      "example-14b"
+    ]
+  }
+}

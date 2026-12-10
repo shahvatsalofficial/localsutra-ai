@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {assert, number, seal, cleanText, verifySeal, hash, canonical} from './util.mjs';
+import {parseNvidiaSmi, detectAccelerators, runTool} from './gpus.mjs';
 
 // Finds an executable on PATH without running it. "On PATH" is not "installed and working".
 export function findCommand(name, {env = process.env, platform = process.platform} = {}) {
@@ -15,28 +16,8 @@ export function findCommand(name, {env = process.env, platform = process.platfor
   return false;
 }
 
-// Fixed argv, no shell, short timeout, bounded output. Returns stdout text or null.
-function runNvidiaSmi() {
-  try {
-    return execFileSync('nvidia-smi', ['--query-gpu=name,memory.total,memory.free,driver_version', '--format=csv,noheader,nounits'], {timeout: 4000, encoding: 'utf8', windowsHide: true, maxBuffer: 65536, stdio: ['ignore', 'pipe', 'ignore']});
-  } catch { return null; }
-}
-
-// Parses nvidia-smi CSV strictly. Anything unexpected yields "unknown", never a guessed GPU.
-export function parseNvidiaSmi(text) {
-  if (typeof text !== 'string' || !text.trim()) return {status: 'unknown', reason: 'nvidia-smi produced no output'};
-  const devices = [];
-  for (const line of text.trim().split(/\r?\n/).slice(0, 16)) {
-    const parts = line.split(',').map(s => s.trim());
-    const [name, total, free, driver] = parts;
-    if (parts.length !== 4 || !name || name.length > 120 || !/^[A-Za-z0-9 ._()+\/-]+$/.test(name) || !/^\d{2,7}$/.test(total) || !/^\d{1,7}$/.test(free) || !/^[\d.]{1,16}$/.test(driver)) {
-      return {status: 'unknown', reason: 'nvidia-smi output did not match the expected format'};
-    }
-    devices.push({name: cleanText(name), vramBytes: Number(total) * 1024 * 1024, freeVramBytes: Number(free) * 1024 * 1024, driver});
-  }
-  const top = devices.reduce((a, b) => (a.vramBytes >= b.vramBytes ? a : b));
-  return {status: 'detected', source: 'nvidia-smi', devices, vramBytes: top.vramBytes, freeVramBytes: top.freeVramBytes};
-}
+// GPU and NPU parsing lives in gpus.mjs. parseNvidiaSmi stays exported from here for compatibility.
+export {parseNvidiaSmi};
 
 export function parseMemAvailable(text) {
   if (typeof text !== 'string') return null;
@@ -68,7 +49,7 @@ function availableBytes(system) {
       const text = execFileSync('vm_stat', {timeout: 2000, encoding: 'utf8', maxBuffer: 65536});
       const bytes = parseVmStat(text, page);
       if (bytes != null) return {bytes, source: 'macos-vm_stat'};
-    } else if (process.platform === 'win32') {
+    } else if (process.platform === 'win32' && process.env.LOCALSUTRA_SKIP_SLOW_PROBES !== '1') {
       const text = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', '(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory'], {timeout: 4000, encoding: 'utf8', windowsHide: true, maxBuffer: 4096});
       const kb = Number(String(text).trim());
       if (Number.isSafeInteger(kb) && kb > 0) return {bytes: kb * 1024, source: 'windows-free-physical'};
@@ -77,11 +58,9 @@ function availableBytes(system) {
   return {bytes: system.freemem?.() || 0, source: 'os.freemem'};
 }
 
-function detectGpu({commands, exec, system}) {
-  if (commands('nvidia-smi')) return parseNvidiaSmi(exec());
-  const apple = system.platform?.() === 'darwin' && system.arch?.() === 'arm64';
-  const hint = apple ? ' Apple Silicon uses unified memory; this adapter does not measure it.' : '';
-  return {status: 'unknown', reason: 'No supported GPU probe found (only nvidia-smi is implemented).' + hint};
+// Every external command goes through the one injectable exec(file, args). `probes` optionally replaces named probes (see gpus.mjs DEFAULT_PROBES).
+function detectAccel({commands, exec, system, probes}) {
+  return detectAccelerators({platform: system.platform?.(), arch: system.arch?.(), commands, exec, probes});
 }
 
 function diskInfo(disk) {
@@ -90,26 +69,29 @@ function diskInfo(disk) {
 }
 const defaultDisk = () => { const s = fs.statfsSync(process.cwd()); return {freeBytes: Number(s.bavail) * Number(s.bsize)}; };
 
-export function profileHost({system = os, commands = findCommand, exec = runNvidiaSmi, disk = defaultDisk} = {}) {
+export function profileHost({system = os, commands = findCommand, exec = runTool, disk = defaultDisk, probes = {}} = {}) {
   const cpu = system.cpus?.() || [];
   const total = system.totalmem?.() || 0;
   const mem = availableBytes(system);
   const free = total > 0 ? Math.min(mem.bytes, total) : mem.bytes;
   const release = String(system.release?.() || '');
   const wsl = system.platform?.() === 'linux' && /microsoft|wsl/i.test(release);
+  const accel = detectAccel({commands, exec, system, probes});
   return seal({
-    schema: 'localsutra.hardware.v1', source: 'node:os + optional nvidia-smi',
+    schema: 'localsutra.hardware.v1', source: 'node:os + optional vendor GPU tools',
     profile: {
       os: system.platform(), architecture: system.arch(), wsl, cpuLogical: cpu.length, cpuModel: cleanText(cpu[0]?.model || 'unknown'),
       ramBytes: total, freeRamBytes: free, memorySource: mem.source, systemMemoryBytesEstimate: total - free,
-      gpu: detectGpu({commands, exec, system}),
-      npu: {status: 'unknown', reason: 'No portable NPU probe is implemented'},
+      gpu: accel.gpu,
+      npu: accel.npu,
       storage: diskInfo(disk),
       tools: {ollama: commands('ollama'), llamaServer: commands('llama-server'), nvidiaSmi: commands('nvidia-smi'), node: true}
     },
     limitations: [
       'Node reports host properties, not the capability of a different target device',
-      'GPU detection covers NVIDIA via nvidia-smi only; AMD, Intel, Apple and NPUs are reported unknown, not absent',
+      'GPU detection tries nvidia-smi, rocm-smi, amd-smi, xpu-smi, sycl-ls, vulkaninfo, Apple sysctl/system_profiler and Windows CIM. The extended NVIDIA query and the AMD, Intel, Apple, Vulkan, Windows CIM and NPU parsers are written from vendor documentation and tested on fixtures only; the maintainers have not verified them on real hardware',
+      'A GPU or NPU that cannot be read is reported unknown, not absent. NPUs are detection only; no capacity is claimed',
+      'Apple Silicon uses unified memory: its GPU memory figure is an estimate unless iogpu.wired_limit_mb is set. Windows AdapterRAM is a 32-bit field and is unreliable for cards of 4 GiB or more; Vulkan and sycl-ls report no VRAM size',
       wsl ? 'Running under WSL: GPU, memory and disk figures may differ from the Windows host' : 'No virtualisation restriction detected',
       'Available memory prefers MemAvailable, vm_stat or Windows free physical memory, then falls back to os.freemem. Swap is not counted. A 0.5 GB reserve is applied only in fit.',
       'A tool found on PATH is not proof it is installed correctly or can run a model',

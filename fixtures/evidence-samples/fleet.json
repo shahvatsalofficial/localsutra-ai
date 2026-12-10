@@ -1,0 +1,128 @@
+{
+  "schema": "localsutra.fleet.v1",
+  "inputs": {
+    "submitted": 1,
+    "accepted": 1,
+    "refused": 0,
+    "duplicates": 0,
+    "overCap": 0,
+    "trustUnsealed": false,
+    "maxReports": 5000,
+    "attachments": {
+      "attached": 0,
+      "unmatched": 0
+    }
+  },
+  "summary": {
+    "machines": 1,
+    "ramGB": {
+      "min": 33.767481344,
+      "median": 33.767481344,
+      "max": 33.767481344,
+      "distribution": {
+        "<8 GB": 0,
+        "8-15 GB": 0,
+        "16-31 GB": 0,
+        "32-63 GB": 1,
+        "64+ GB": 0
+      },
+      "label": "measured (node:os in each profile)"
+    },
+    "vramGB": {
+      "distribution": {
+        "none or unknown": 1,
+        "<8 GB": 0,
+        "8-15 GB": 0,
+        "16-23 GB": 0,
+        "24+ GB": 0
+      },
+      "label": "measured where nvidia-smi reported it; other vendors count as none or unknown"
+    },
+    "osMix": {
+      "win32/x64": 1
+    },
+    "gpuVendors": {
+      "none_or_unknown": 1
+    },
+    "toolsPresent": {
+      "ollama": 0,
+      "llamaServer": 0,
+      "nvidiaSmi": 0,
+      "label": "found on PATH, not proof they work"
+    },
+    "trust": {
+      "sealed": 1
+    }
+  },
+  "machines": [
+    {
+      "id": "b89c695d5e8c",
+      "name": "hardware.json",
+      "profileSha256": "b89c695d5e8c65cbbb4f7bd8eed2608375b24cd080269f87a0c3a9c9ffe19104",
+      "trust": "sealed",
+      "os": "win32",
+      "architecture": "x64",
+      "wsl": false,
+      "cpuLogical": 14,
+      "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
+      "ramBytes": 33767481344,
+      "freeRamBytes": 5424009216,
+      "gpuStatus": "unknown",
+      "gpuVendor": "none_or_unknown",
+      "gpuName": "unknown",
+      "vramBytes": null,
+      "freeVramBytes": null,
+      "tools": {
+        "ollama": false,
+        "llamaServer": false,
+        "nvidiaSmi": false
+      }
+    }
+  ],
+  "canRun": {
+    "model": {
+      "id": "7B-4bit",
+      "parametersB": 7,
+      "bitsPerWeight": 4,
+      "contextTokens": 4096,
+      "license": "unknown",
+      "source": "unspecified"
+    },
+    "label": "estimated (heuristic memory fit, not a load test)",
+    "counts": {
+      "fits_comfortably": 0,
+      "tight": 0,
+      "does_not_fit": 0,
+      "unknown": 1
+    },
+    "kvCacheKnown": false,
+    "results": [
+      {
+        "id": "b89c695d5e8c",
+        "name": "hardware.json",
+        "category": "unknown",
+        "vram": "not_evaluated",
+        "usableRamGB": 4.924009216,
+        "requiredGB": 5.7250000000000005,
+        "reason": null
+      }
+    ]
+  },
+  "refused": [],
+  "refusedListTruncated": false,
+  "duplicates": [],
+  "limitations": [
+    "Only sealed localsutra.hardware.v1 reports are merged unless --trust-unsealed is set. A seal detects change, not who made the file, so a machine can still describe itself wrongly.",
+    "Machines are deduplicated by the SHA-256 of the profile content. Two different snapshots of one machine count as two entries.",
+    "Free RAM is the value at the time each profile was taken. It changes constantly.",
+    "GPU detection covers NVIDIA via nvidia-smi only. Other GPUs and NPUs show as none or unknown, not absent.",
+    "Which-machine-can-run answers are heuristic memory estimates. They need a KV cache figure (kvBytesPerToken) to be anything but unknown.",
+    "At most 5000 reports are read per merge."
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "218c9d5b9c8d88757edac5bc0ed8c481dee324dd30104162d73c334322a086f2"
+  }
+}

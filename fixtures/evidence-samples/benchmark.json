@@ -1,0 +1,91 @@
+{
+  "schema": "localsutra.benchmark.v1",
+  "type": "synthetic_cpu_workload_not_ai_inference",
+  "runs": 5,
+  "iterations": 50000,
+  "warmupDiscarded": true,
+  "environment": {
+    "node": "v24.15.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "statistics": {
+    "wallMs": {
+      "samples": 5,
+      "mean": 0.5193999999999999,
+      "median": 0.4181,
+      "p95": 0.8422,
+      "min": 0.3267,
+      "max": 0.8422,
+      "stdev": 0.21448428846887593
+    },
+    "cpuUserMs": {
+      "samples": 5,
+      "mean": 3,
+      "median": 0,
+      "p95": 15,
+      "min": 0,
+      "max": 15,
+      "stdev": 6.708203932499369
+    },
+    "rssBytes": {
+      "samples": 5,
+      "mean": 67892838.4,
+      "median": 67899392,
+      "p95": 67899392,
+      "min": 67866624,
+      "max": 67899392,
+      "stdev": 14654.29509734262
+    }
+  },
+  "samples": [
+    {
+      "wallMs": 0.8422,
+      "cpuUserMs": 0,
+      "cpuSystemMs": 0,
+      "processRssBytes": 67866624,
+      "checksum": 35980960
+    },
+    {
+      "wallMs": 0.6315,
+      "cpuUserMs": 0,
+      "cpuSystemMs": 0,
+      "processRssBytes": 67899392,
+      "checksum": 35980960
+    },
+    {
+      "wallMs": 0.4181,
+      "cpuUserMs": 15,
+      "cpuSystemMs": 0,
+      "processRssBytes": 67899392,
+      "checksum": 35980960
+    },
+    {
+      "wallMs": 0.3267,
+      "cpuUserMs": 0,
+      "cpuSystemMs": 0,
+      "processRssBytes": 67899392,
+      "checksum": 35980960
+    },
+    {
+      "wallMs": 0.3785,
+      "cpuUserMs": 0,
+      "cpuSystemMs": 0,
+      "processRssBytes": 67899392,
+      "checksum": 35980960
+    }
+  ],
+  "limits": [
+    "Not an LLM or runtime benchmark",
+    "Process RSS is not GPU VRAM",
+    "Host load and thermal state affect results",
+    "No power, energy or model quality measured",
+    "Small sample counts give wide uncertainty; see stdev"
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "390e109faa26148096d8fcdca52f90fe4b495b5cb2b52c466faa07782b2f6a13"
+  }
+}

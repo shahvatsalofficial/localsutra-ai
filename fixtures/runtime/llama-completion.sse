@@ -1,0 +1,6 @@
+: notice: format sample written from public API docs, not recorded from a machine
+data: {"content":"One","stop":false}
+
+data: {"content":", two","stop":false}
+
+data: {"content":"","stop":true,"timings":{"prompt_n":24,"prompt_ms":120.0,"prompt_per_second":200.0,"predicted_n":40,"predicted_ms":800.0,"predicted_per_second":50.0}}

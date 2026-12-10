@@ -1,4 +1,4 @@
 $ localsutra --version
 (exit 0)
 
-LocalSutra AI 0.2.4
+LocalSutra AI 0.3.0

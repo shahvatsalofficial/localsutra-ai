@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Vatsal Shah
+name: LocalSutra AI scan
+description: Offline scan of repository files for exposed local AI servers, committed secrets, unsafe Modelfiles, pickle loads and over-permissive agent configs. No network, no secrets.
+author: Vatsal Shah
+branding:
+  icon: shield
+  color: green
+inputs:
+  path:
+    description: Directory to scan, relative to the workspace.
+    required: false
+    default: '.'
+  fail-on:
+    description: Lowest severity that fails the step (error, warning or none).
+    required: false
+    default: error
+  changed-since:
+    description: Git ref. Scan only files changed since it (needs fetch-depth 0). Empty scans everything.
+    required: false
+    default: ''
+  sarif-file:
+    description: Where to write the SARIF report, relative to the workspace.
+    required: false
+    default: localsutra.sarif
+  summary-file:
+    description: Where to write the Markdown summary (used for the job summary and a PR comment).
+    required: false
+    default: localsutra-summary.md
+  version:
+    description: npm version of localsutra-ai to run (a semver or latest). Ignored when the action runs from its own checkout (uses ./).
+    required: false
+    default: latest
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: '22'
+    - name: Run LocalSutra scan
+      shell: bash
+      env:
+        LS_PATH: ${{ inputs.path }}
+        LS_FAIL_ON: ${{ inputs.fail-on }}
+        LS_CHANGED: ${{ inputs.changed-since }}
+        LS_SARIF: ${{ inputs.sarif-file }}
+        LS_SUMMARY: ${{ inputs.summary-file }}
+        LS_VERSION: ${{ inputs.version }}
+        LS_ACTION_PATH: ${{ github.action_path }}
+        LS_WORKSPACE: ${{ github.workspace }}
+      run: |
+        set -u
+        case "$LS_FAIL_ON" in error|warning|none) ;; *) echo "fail-on must be error, warning or none" >&2; exit 2 ;; esac
+        if ! printf '%s' "$LS_VERSION" | grep -Eq '^(latest|[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?)$'; then echo "invalid version input" >&2; exit 2; fi
+        args=(scan --path "$LS_PATH" --fail-on "$LS_FAIL_ON" --sarif "$LS_SARIF" --summary-md "$LS_SUMMARY" --force --quiet)
+        if [ -n "$LS_CHANGED" ]; then args+=(--changed-since "$LS_CHANGED"); fi
+        set +e
+        if [ "$LS_ACTION_PATH" = "$LS_WORKSPACE" ] && [ -f "$LS_ACTION_PATH/packages/cli/index.mjs" ]; then
+          node "$LS_ACTION_PATH/packages/cli/index.mjs" "${args[@]}"
+        else
+          npx --yes "localsutra-ai@$LS_VERSION" "${args[@]}"
+        fi
+        rc=$?
+        set -e
+        if [ -f "$LS_SUMMARY" ]; then cat "$LS_SUMMARY" >> "$GITHUB_STEP_SUMMARY"; fi
+        exit $rc

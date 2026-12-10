@@ -1,0 +1,10 @@
+: notice: format sample written from public API docs, not recorded from a machine
+data: {"choices":[{"text":"One"}]}
+
+data: {"choices":[{"text":", two"}]}
+
+data: {"choices":[{"text":" three"}]}
+
+data: {"choices":[],"usage":{"prompt_tokens":12,"completion_tokens":30,"total_tokens":42}}
+
+data: [DONE]

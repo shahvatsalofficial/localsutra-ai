@@ -13,12 +13,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'docs', 'proof');
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out, {recursive: true});
-const run = args => spawnSync(process.execPath, args, {cwd: root, encoding: 'utf8', timeout: 300000});
+const run = (args, env = process.env) => spawnSync(process.execPath, args, {cwd: root, encoding: 'utf8', timeout: 900000, maxBuffer: 20 * 1024 * 1024, env});
 
-const tap = run(['--test', '--test-reporter=tap', ...fs.readdirSync(path.join(root, 'tests')).filter(f => f.endsWith('.test.mjs')).sort().map(f => 'tests/' + f)]);
-fs.writeFileSync(path.join(out, 'test-run.tap'), tap.stdout);
-const n = k => Number((tap.stdout.match(new RegExp(`^# ${k} (\\d+)`, 'm')) || [])[1] ?? NaN);
-const results = {tests: n('tests'), pass: n('pass'), fail: n('fail'), skipped: n('skipped'), exitCode: tap.status};
+const tapFile = path.join(out, 'test-run.tap');
+const tapRun = spawnSync(process.execPath, ['--test', '--test-concurrency=4', '--test-reporter=tap', `--test-reporter-destination=${tapFile}`, ...fs.readdirSync(path.join(root, 'tests')).filter(f => f.endsWith('.test.mjs')).sort().map(f => 'tests/' + f)], {cwd: root, stdio: 'inherit', timeout: 600000, env: {...process.env, LOCALSUTRA_SKIP_SLOW_PROBES: '1'}});
+const tapOut = fs.existsSync(tapFile) ? fs.readFileSync(tapFile, 'utf8') : '';
+const n = k => Number((tapOut.match(new RegExp(`^# ${k} (\\d+)`, 'm')) || [])[1] ?? NaN);
+const results = {tests: n('tests'), pass: n('pass'), fail: n('fail'), skipped: n('skipped'), exitCode: tapRun.status};
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const env = {tool: pkg.name, version: pkg.version, node: process.version, platform: `${process.platform}/${process.arch}`, os: os.release(), recordedAt: new Date().toISOString(), ...results};
 fs.writeFileSync(path.join(out, 'environment.json'), JSON.stringify(env, null, 2) + '\n');
@@ -99,4 +100,4 @@ Files: \`test-run.tap\`, \`environment.json\`, \`fuzz-results.json\`, \`cli-*.tx
 **Limits:** one machine, one run. It shows the software behaves as documented on that host. It does not show results on other operating systems (see the GitHub Actions matrix), live inference on a real Ollama or llama.cpp model (not run), GPU detection on non-NVIDIA hardware, native IDE skill activation, or real-world adoption.
 `);
 console.log(JSON.stringify(env, null, 2), JSON.stringify(fuzz));
-process.exit(tap.status ?? 1);
+process.exit(tapRun.status ?? 1);

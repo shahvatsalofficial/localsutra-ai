@@ -20,7 +20,7 @@ An offline-first CLI that profiles local hardware, estimates model memory fit, c
 | Path | What it is | Edit by hand? |
 |---|---|---|
 | `packages/core/`, `packages/cli/`, `packages/reporting/`, `packages/server/` | The program | Yes, with a test |
-| `skills/` | The 25 product skills (canonical) | Yes |
+| `skills/` | The 20 product skills (canonical) | Yes |
 | `agents/manifest.json`, `.claude/agents/` | Role definitions shipped with the product | Yes |
 | `tests/` | The test suite (`node:test`) | Yes |
 | `fixtures/`, `schemas/`, `rules/`, `policies/`, `workflows/` | Contracts and examples | Yes |

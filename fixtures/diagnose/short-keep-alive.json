@@ -1,0 +1,39 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "OLLAMA_KEEP_ALIVE=10s and a first run ten times slower than warm runs.",
+  "expectedTopCause": "ollama-keep-alive",
+  "facts": {
+    "os": "linux",
+    "hardware": {
+      "profile": {
+        "os": "linux",
+        "architecture": "x64",
+        "ramBytes": 32000000000,
+        "freeRamBytes": 24000000000,
+        "gpu": {
+          "status": "unknown"
+        }
+      }
+    },
+    "env": {
+      "OLLAMA_KEEP_ALIVE": "10s"
+    },
+    "inference": {
+      "samples": [
+        {
+          "phase": "cold_or_first",
+          "wallMs": 14000
+        },
+        {
+          "phase": "warm",
+          "wallMs": 1400
+        },
+        {
+          "phase": "warm",
+          "wallMs": 1500
+        }
+      ]
+    }
+  }
+}

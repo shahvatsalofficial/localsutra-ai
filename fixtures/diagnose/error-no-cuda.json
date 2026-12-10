@@ -1,0 +1,12 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "Only the runtime error text is known: no CUDA-capable device.",
+  "expectedTopCause": "driver-mismatch",
+  "facts": {
+    "os": "linux",
+    "errors": [
+      "CUDA error: no CUDA-capable device is detected"
+    ]
+  }
+}

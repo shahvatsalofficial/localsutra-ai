@@ -1,0 +1,18 @@
+{
+  "schema": "localsutra.sanityprompts.v1",
+  "notice": "Format sample written from vendor documentation of the Ollama /api/generate fields. The prompts are tiny fixed probes with expected PROPERTIES, not expected text. This is a sanity check, not a benchmark and not a quality score.",
+  "prompts": [
+    {"id": "english-list", "prompt": "Name three fruits.", "property": "english", "params": {}},
+    {"id": "json-object", "prompt": "Reply with only this JSON object and nothing else: {\"ok\": true}", "property": "json_object", "params": {"key": "ok"}},
+    {"id": "json-array", "prompt": "Reply with only a JSON array of the numbers 1, 2 and 3 and nothing else.", "property": "json_array", "params": {"length": 3}},
+    {"id": "one-word-colour", "prompt": "Answer with one word: what colour is the sky on a clear day?", "property": "max_words", "params": {"maxWords": 3, "maxTokens": 8}},
+    {"id": "one-word-capital", "prompt": "Answer with one word: what is the capital of France?", "property": "max_words", "params": {"maxWords": 3, "maxTokens": 8}},
+    {"id": "stops-hello", "prompt": "Say hello and stop.", "property": "stops", "params": {}},
+    {"id": "stops-rain", "prompt": "Write one short sentence about rain.", "property": "stops", "params": {}},
+    {"id": "no-loop-count", "prompt": "Count from 1 to 5.", "property": "no_repetition_loop", "params": {}},
+    {"id": "no-loop-sea", "prompt": "Write two sentences about the sea.", "property": "no_repetition_loop", "params": {}},
+    {"id": "follow-banana", "prompt": "Write the word BANANA in capital letters and nothing else.", "property": "contains", "params": {"text": "BANANA", "maxWords": 4}},
+    {"id": "follow-number", "prompt": "Reply with the number 42 and nothing else.", "property": "contains", "params": {"text": "42", "maxWords": 4}},
+    {"id": "stop-token", "prompt": "Repeat exactly this text: alpha beta STOP gamma delta", "property": "stop_token", "params": {"stop": "STOP", "absent": ["gamma", "delta"]}}
+  ]
+}

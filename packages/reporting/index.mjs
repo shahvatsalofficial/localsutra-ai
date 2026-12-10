@@ -1,4 +1,8 @@
+import path from 'node:path';
+import {readdirSync} from 'node:fs';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {markdownSafe, esc, verifySeal} from '../core/util.mjs';
+import {labelTable} from '../core/evidence.mjs';
 import {VERSION} from '../core/version.mjs';
 
 const TITLES = {
@@ -6,6 +10,15 @@ const TITLES = {
   'localsutra.runtime.v1': 'Runtime Diagnostics', 'localsutra.inference.v1': 'Local Inference Samples', 'localsutra.benchmark.v1': 'Synthetic CPU Benchmark (not AI)',
   'localsutra.compare.v1': 'Benchmark Comparison', 'localsutra.privacy.v1': 'Privacy and Offline-Boundary Check', 'localsutra.audit.v1': 'Independent Audit Report'
 };
+// Report plugins. Each file in ./schemas default-exports {schema, title, blocks(report)} and returns the same neutral block list.
+const PLUGINS = new Map();
+{
+  const dir = fileURLToPath(new URL('./schemas/', import.meta.url));
+  for (const file of readdirSync(dir).filter(f => f.endsWith('.mjs')).sort()) {
+    const {default: plugin} = await import(pathToFileURL(path.join(dir, file)).href);
+    PLUGINS.set(plugin.schema, plugin);
+  }
+}
 const gb = b => (Number.isFinite(b) ? `${(b / 1e9).toFixed(2)} GB` : 'unknown');
 const ms = v => (Number.isFinite(v) ? `${v.toFixed(3)} ms` : 'n/a');
 const list = a => (a && a.length ? a.join('; ') : 'none');
@@ -72,13 +85,20 @@ function blocks(r) {
       if (r.artifacts) b.push({t: 'h', x: 'Artifact hashes'}, {t: 'table', head: ['File', 'SHA-256'], rows: Object.entries(r.artifacts)});
       b.push({t: 'note', x: 'A SHA-256 seal detects change; it is not a signature and does not prove who produced the report. Only a human maintainer can approve a release.'});
       break;
-    default:
-      b.push({t: 'code', x: JSON.stringify(r, null, 2)});
+    default: {
+      const plugin = PLUGINS.get(r.schema);
+      if (plugin) b.push(...plugin.blocks(r));
+      else b.push({t: 'code', x: JSON.stringify(r, null, 2)});
+    }
+  }
+  if (r.schema !== 'localsutra.why.v1' && r.schema !== 'localsutra.audit.v1') {
+    const rows = labelTable(r).map(x => [x.pattern, x.source, x.method, x.how]);
+    if (rows.length) b.push({t: 'h', x: 'Where the numbers come from'}, {t: 'table', head: ['Field', 'Source', 'Method', 'Meaning'], rows}, {t: 'note', x: 'measured = read on this machine; runtime-reported = given by the runtime; estimated = computed with a stated formula and assumptions; user-supplied = you or the catalog gave it; structural = bookkeeping, not a measurement. Run localsutra why for any field.'});
   }
   return b;
 }
 
-const title = r => `LocalSutra AI — ${TITLES[r.schema] ?? r.schema ?? 'Evidence Report'}`;
+const title = r => `LocalSutra AI — ${TITLES[r.schema] ?? PLUGINS.get(r.schema)?.title ?? r.schema ?? 'Evidence Report'}`;
 const cell = v => markdownSafe(v);
 
 export function renderMarkdown(r) {

@@ -1,0 +1,7 @@
+# format sample from llama.cpp server docs; not recorded
+# TYPE llamacpp:prompt_tokens_total counter
+llamacpp:prompt_tokens_total 120
+llamacpp:tokens_predicted_total 400
+llamacpp:predicted_tokens_seconds 49.5
+llamacpp:kv_cache_usage_ratio 0.01
+secret_metric{token="x"} 5

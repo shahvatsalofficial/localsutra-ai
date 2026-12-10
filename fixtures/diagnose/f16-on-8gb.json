@@ -1,0 +1,42 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "An F16 8B file on an 8 GB GPU while a 4-bit file would fit.",
+  "expectedTopCause": "oversized-quantisation",
+  "facts": {
+    "os": "win32",
+    "hardware": {
+      "profile": {
+        "os": "win32",
+        "architecture": "x64",
+        "ramBytes": 32000000000,
+        "freeRamBytes": 24000000000,
+        "gpu": {
+          "status": "detected",
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 3070",
+              "vramBytes": 8000000000,
+              "freeVramBytes": 7600000000,
+              "driver": "551.61"
+            }
+          ],
+          "vramBytes": 8000000000,
+          "freeVramBytes": 7600000000
+        }
+      }
+    },
+    "model": {
+      "id": "example-8b",
+      "quantisation": "F16",
+      "quantBitsPerWeightEffective": 16,
+      "weightBytes": 13500000000,
+      "layers": 32,
+      "embeddingLength": 4096,
+      "headCount": 32,
+      "headCountKv": 8,
+      "headDim": 128,
+      "contextLength": 131072
+    }
+  }
+}

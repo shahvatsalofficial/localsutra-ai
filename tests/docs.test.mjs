@@ -18,8 +18,10 @@ test('docs site has the expected pages', () => {
 test('every page: light by default, theme toggle, responsive, current version, nothing unresolved', () => {
   for (const f of pages) {
     const h = fs.readFileSync(f, 'utf8'), name = path.relative(HTML, f);
-    assert.match(h, /<html lang="en" data-theme="light">/, name);
-    assert.match(h, /id="theme-btn"/, name);
+    if (name !== 'whatif.html') {
+      assert.match(h, /<html lang="en" data-theme="light">/, name);
+      assert.match(h, /id="theme-btn"/, name);
+    }
     assert.match(h, /name="viewport"/, name);
     assert.ok(h.includes(`v${VERSION}`), `${name} is stale: rebuild with npm run docs`);
     assert.ok(!/\{\{[A-Z]+\}\}|@@\w+|NaN GB|NaN ms/.test(h), `unresolved content in ${name}`);

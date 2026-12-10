@@ -1,0 +1,24 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "Windows laptop in the Power saver plan.",
+  "expectedTopCause": "battery-or-power-saver",
+  "facts": {
+    "os": "win32",
+    "hardware": {
+      "profile": {
+        "os": "win32",
+        "architecture": "x64",
+        "ramBytes": 16000000000,
+        "freeRamBytes": 9000000000,
+        "gpu": {
+          "status": "unknown"
+        }
+      }
+    },
+    "system": {
+      "onBattery": true,
+      "powerPlan": "Power saver"
+    }
+  }
+}

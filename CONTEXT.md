@@ -6,7 +6,7 @@ Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in 
 
 | Thing | State | How to check |
 |---|---|---|
-| Version on `main` | 0.2.4 | `package.json` |
+| Version on `main` | 0.3.0 | `package.json` |
 | npm `latest` | 0.2.3 until the `v0.2.4` tag publish succeeds; confirm before relying | `npm view localsutra-ai version` |
 | GitHub Release | one per published tag | `gh release list` |
 | CI on `main` | 0.2.3 passed, macOS included, on pull request 3. 0.2.4 is not merged yet | `gh run list -w CI` |

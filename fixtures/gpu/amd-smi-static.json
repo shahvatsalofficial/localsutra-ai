@@ -1,0 +1,1 @@
+[{"gpu": 0, "asic": {"market_name": "AMD Radeon RX 7900 XTX"}, "vram": {"type": "GDDR6", "size": {"value": 24560, "unit": "MB"}}, "driver": {"name": "amdgpu", "version": "6.8.5"}}]

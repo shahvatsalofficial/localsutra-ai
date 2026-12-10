@@ -1,0 +1,52 @@
+{
+  "schema": "localsutra.policycheck.v1",
+  "verdict": "PASS_WITH_GAPS",
+  "policy": {
+    "name": "unnamed",
+    "sha256": "db9fd7c4e32ce9ebbfe5bd4342f2f512810586cbc6134bc3f4572246ebd20542",
+    "rules": {
+      "schema": "localsutra.policy.v1",
+      "noExposedPorts": true,
+      "noSecrets": true,
+      "minRamGB": 4
+    }
+  },
+  "inputs": {
+    "policy": {
+      "file": "policy.json"
+    },
+    "profile": {
+      "source": "sealed file hardware.json",
+      "trust": "sealed",
+      "sha256": "b89c695d5e8c65cbbb4f7bd8eed2608375b24cd080269f87a0c3a9c9ffe19104"
+    }
+  },
+  "violations": [],
+  "evaluated": [
+    "hardware.min_ram"
+  ],
+  "notEvaluated": [
+    {
+      "rule": "ports.no_exposed",
+      "reason": "No exposure information was supplied"
+    },
+    {
+      "rule": "secrets.none",
+      "reason": "No scan report was supplied"
+    }
+  ],
+  "exitCode": 0,
+  "limitations": [
+    "A seal detects change after sealing. It does not prove who made a report or that the machine was honest.",
+    "Only rules with matching facts are evaluated. Rules without facts are listed under notEvaluated, never passed silently.",
+    "A version that cannot be read is \"unknown\". It fails only when the policy sets strictVersions.",
+    "Exposure and scan facts come from separate reports. This check does not scan the network or the disk itself.",
+    "Secret findings are counted and located. Secret values are never copied into this report."
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "fa65437ab8fca53ae9f6c7da7566a2a6cc1799860e168dd7492fc0c80deac43f"
+  }
+}

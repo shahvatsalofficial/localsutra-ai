@@ -1,0 +1,269 @@
+{
+  "schema": "localsutra.whatif.v1",
+  "inputs": {
+    "profileSource": "sealed file hardware.json",
+    "profileSha256": "b89c695d5e8c65cbbb4f7bd8eed2608375b24cd080269f87a0c3a9c9ffe19104",
+    "trust": "sealed",
+    "change": {
+      "ramAddGB": 16
+    },
+    "changeApplied": true,
+    "gpuTable": {
+      "sha256": "82e4fba0b3a801614cdb4020b17bc080d20332a3ceab3845f8ec84f62f82c9c3",
+      "trust": "sealed",
+      "entries": 38
+    },
+    "catalog": {
+      "models": 3
+    }
+  },
+  "summary": {
+    "total": 3,
+    "before": {
+      "fitsComfortably": 1,
+      "tight": 0,
+      "doesNotFit": 0,
+      "unknown": 2
+    },
+    "after": {
+      "fitsComfortably": 1,
+      "tight": 0,
+      "doesNotFit": 0,
+      "unknown": 2
+    }
+  },
+  "results": [
+    {
+      "id": "EXAMPLE-3B-Q4",
+      "before": {
+        "fitCategory": "fits_comfortably",
+        "usableRamGB": 4.924009216,
+        "rangeGB": {
+          "best": 3.361870912,
+          "likely": 3.6618709120000004,
+          "worst": 3.886870912
+        },
+        "weightsGB": 1.5,
+        "kvCacheGB": 0.536870912,
+        "vram": {
+          "status": "not_evaluated",
+          "reason": "GPU status is unknown"
+        },
+        "bitsPerWeight": 4,
+        "contextTokens": 4096,
+        "speed": {
+          "status": "unknown",
+          "label": "unknown",
+          "reason": "Speed is shown only when the model fits fully in GPU memory; partial offload and CPU speed are not modelled here"
+        },
+        "label": "estimated"
+      },
+      "after": {
+        "fitCategory": "fits_comfortably",
+        "usableRamGB": 20.924009216,
+        "rangeGB": {
+          "best": 3.361870912,
+          "likely": 3.6618709120000004,
+          "worst": 3.886870912
+        },
+        "weightsGB": 1.5,
+        "kvCacheGB": 0.536870912,
+        "vram": {
+          "status": "not_evaluated",
+          "reason": "GPU status is unknown"
+        },
+        "bitsPerWeight": 4,
+        "contextTokens": 4096,
+        "speed": {
+          "status": "unknown",
+          "label": "unknown",
+          "reason": "Speed is shown only when the model fits fully in GPU memory; partial offload and CPU speed are not modelled here"
+        },
+        "label": "estimated"
+      },
+      "delta": {
+        "fitCategory": {
+          "before": "fits_comfortably",
+          "after": "fits_comfortably",
+          "changed": false
+        },
+        "usableRamGB": 16,
+        "likelyRequiredGB": 0,
+        "vramCategory": {
+          "before": "not_evaluated",
+          "after": "not_evaluated"
+        }
+      },
+      "fitSha256": {
+        "before": "c95eaf9696e8e2f8768800ec4681a2a87c30081b375eb00adde2c30cdc0dde73",
+        "after": "e1c084b72d1e7f655becda5c471f8a3c39536c702b960b296f4b9103755ad207"
+      },
+      "cheapest": {
+        "status": "already_fits",
+        "baseline": "fits_comfortably",
+        "option": null,
+        "alternatives": []
+      }
+    },
+    {
+      "id": "EXAMPLE-7B-Q4",
+      "before": {
+        "fitCategory": "unknown",
+        "usableRamGB": 4.924009216,
+        "rangeGB": {
+          "best": 5.5249999999999995,
+          "likely": 6.2250000000000005,
+          "worst": 6.75
+        },
+        "weightsGB": 3.5,
+        "kvCacheGB": null,
+        "vram": {
+          "status": "not_evaluated",
+          "reason": "KV cache was not supplied, so VRAM fit stays unknown"
+        },
+        "bitsPerWeight": 4,
+        "contextTokens": 4096,
+        "speed": {
+          "status": "unknown",
+          "label": "unknown",
+          "reason": "Speed is shown only when the model fits fully in GPU memory; partial offload and CPU speed are not modelled here"
+        },
+        "label": "estimated"
+      },
+      "after": {
+        "fitCategory": "unknown",
+        "usableRamGB": 20.924009216,
+        "rangeGB": {
+          "best": 5.5249999999999995,
+          "likely": 6.2250000000000005,
+          "worst": 6.75
+        },
+        "weightsGB": 3.5,
+        "kvCacheGB": null,
+        "vram": {
+          "status": "not_evaluated",
+          "reason": "KV cache was not supplied, so VRAM fit stays unknown"
+        },
+        "bitsPerWeight": 4,
+        "contextTokens": 4096,
+        "speed": {
+          "status": "unknown",
+          "label": "unknown",
+          "reason": "Speed is shown only when the model fits fully in GPU memory; partial offload and CPU speed are not modelled here"
+        },
+        "label": "estimated"
+      },
+      "delta": {
+        "fitCategory": {
+          "before": "unknown",
+          "after": "unknown",
+          "changed": false
+        },
+        "usableRamGB": 16,
+        "likelyRequiredGB": 0,
+        "vramCategory": {
+          "before": "not_evaluated",
+          "after": "not_evaluated"
+        }
+      },
+      "fitSha256": {
+        "before": "586124a3c236cea167becab1e723879c15719d5791b8270b9f68d9e5584236c8",
+        "after": "199af8ec304e5b62bce4f7f2841b3e025e5d775fa026a9e4fd335aa9d0f2eeb5"
+      },
+      "cheapest": {
+        "status": "not_evaluated",
+        "reason": "KV cache size is unknown, so no fit can be claimed and no change is recommended",
+        "option": null,
+        "alternatives": []
+      }
+    },
+    {
+      "id": "EXAMPLE-8B-Q8",
+      "before": {
+        "fitCategory": "unknown",
+        "usableRamGB": 4.924009216,
+        "rangeGB": {
+          "best": 11.2,
+          "likely": 12.8,
+          "worst": 14
+        },
+        "weightsGB": 8,
+        "kvCacheGB": null,
+        "vram": {
+          "status": "not_evaluated",
+          "reason": "KV cache was not supplied, so VRAM fit stays unknown"
+        },
+        "bitsPerWeight": 8,
+        "contextTokens": 8192,
+        "speed": {
+          "status": "unknown",
+          "label": "unknown",
+          "reason": "Speed is shown only when the model fits fully in GPU memory; partial offload and CPU speed are not modelled here"
+        },
+        "label": "estimated"
+      },
+      "after": {
+        "fitCategory": "unknown",
+        "usableRamGB": 20.924009216,
+        "rangeGB": {
+          "best": 11.2,
+          "likely": 12.8,
+          "worst": 14
+        },
+        "weightsGB": 8,
+        "kvCacheGB": null,
+        "vram": {
+          "status": "not_evaluated",
+          "reason": "KV cache was not supplied, so VRAM fit stays unknown"
+        },
+        "bitsPerWeight": 8,
+        "contextTokens": 8192,
+        "speed": {
+          "status": "unknown",
+          "label": "unknown",
+          "reason": "Speed is shown only when the model fits fully in GPU memory; partial offload and CPU speed are not modelled here"
+        },
+        "label": "estimated"
+      },
+      "delta": {
+        "fitCategory": {
+          "before": "unknown",
+          "after": "unknown",
+          "changed": false
+        },
+        "usableRamGB": 16,
+        "likelyRequiredGB": 0,
+        "vramCategory": {
+          "before": "not_evaluated",
+          "after": "not_evaluated"
+        }
+      },
+      "fitSha256": {
+        "before": "5cf4fafca096f0d7eacd84399d3106e3e1b5db9e7d69384cac8dc58563c18981",
+        "after": "5c1e289e771852e28fd72bc43f58a79a083579ca36a55bca1aa0ef06b0685df3"
+      },
+      "cheapest": {
+        "status": "not_evaluated",
+        "reason": "KV cache size is unknown, so no fit can be claimed and no change is recommended",
+        "option": null,
+        "alternatives": []
+      }
+    }
+  ],
+  "limitations": [
+    "Every figure is a heuristic estimate computed with the same formulas as fit; none is measured",
+    "A model with no KV cache size stays unknown before and after; what-if never turns unknown into a fit",
+    "Added RAM and a hypothetical GPU are assumed fully free and usable. Real systems reserve more",
+    "Speed is shown only when the model fits fully in GPU memory and a vendor-table bandwidth is known; it is a range from usable bandwidth / bytes per token, not a measurement",
+    "Smaller quantisation and shorter context change output quality and capability by an unknown amount",
+    "Single GPU, full offload only. Partial offload, multi-GPU and unified memory behaviour are not modelled",
+    "The GPU table holds memory size and peak bandwidth only. It contains no prices and nothing was looked up online",
+    "RAM steps tried: 8, 16, 32, 64 GB"
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "4576fc68f92060a396cd924ecf57b39df5a1616611e607f3bfcf97ce739ffa04"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "localsutra.costfixture.v1",
+  "notice": "FORMAT SAMPLE written from vendor documentation. It was NOT recorded from a real machine or a real model run. The token counts, timings, power text and prices are invented to show the shape of a run. Replace every number with your own before you rely on any result.",
+  "inference": {
+    "schema": "localsutra.inference.v1",
+    "runtime": "ollama",
+    "model": "example-8b:q4",
+    "endpoint": "http://127.0.0.1:11434/",
+    "mode": "explicit_opt_in",
+    "runs": 3,
+    "promptHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "samples": [
+      {
+        "run": 1,
+        "phase": "cold_or_first",
+        "wallMs": 11800,
+        "evalTokens": 256,
+        "evalDurationNs": 9600000000,
+        "reportedTokensPerSecond": 26.666666666666668
+      },
+      {
+        "run": 2,
+        "phase": "warm",
+        "wallMs": 6700,
+        "evalTokens": 256,
+        "evalDurationNs": 6400000000,
+        "reportedTokensPerSecond": 40
+      },
+      {
+        "run": 3,
+        "phase": "warm",
+        "wallMs": 6500,
+        "evalTokens": 256,
+        "evalDurationNs": 6200000000,
+        "reportedTokensPerSecond": 41.29032258064516
+      }
+    ],
+    "limitations": [
+      "Format sample, see notice"
+    ],
+    "canonicalVersion": 1,
+    "evidence": {
+      "algorithm": "sha256",
+      "canonicalVersion": 1,
+      "sha256": "b5295fec23424d82d418491bdd4ef559f78199fa43da9ab8812f5d25b5052670"
+    }
+  },
+  "nvidiaSmiPowerDraw": "212.40\n",
+  "user": {
+    "currency": "EUR",
+    "electricityPerKWh": 0.3,
+    "apiPricePerMTokIn": 0.5,
+    "apiPricePerMTokOut": 1.5,
+    "gridGCO2PerKWh": 400,
+    "hoursPerDay": 4,
+    "hardwareCost": 1500,
+    "note": "Prices and the grid factor are placeholders for the example. They are not real prices or real grid data."
+  }
+}

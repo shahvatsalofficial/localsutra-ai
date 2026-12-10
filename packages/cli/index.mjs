@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import path from 'node:path';
 import {randomBytes} from 'node:crypto';
-import {fileURLToPath} from 'node:url';
+import {readdirSync} from 'node:fs';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {lstat, mkdir, rename, rm, writeFile, realpath} from 'node:fs/promises';
 import {profileHost, fitCatalog, acceptHardwareProfile} from '../core/hardware.mjs';
 import {probeRuntime, inferOllama} from '../core/runtime.mjs';
@@ -18,7 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const GLOBAL_BOOL = new Set(['force', 'quiet', 'dry-run', 'trust-unsealed', 'allow-port', 'update', 'json']);
 const SPECS = {
   doctor: {bool: ['force', 'quiet', 'json'], value: ['out', 'format']},
-  fit: {bool: ['force', 'quiet', 'json', 'trust-unsealed'], value: ['catalog', 'profile', 'out', 'format']},
+  fit: {bool: ['force', 'quiet', 'json', 'trust-unsealed', 'flash-attention'], value: ['catalog', 'profile', 'out', 'format', 'model', 'ollama', 'context', 'kv', 'config', 'what-if']},
   probe: {bool: ['force', 'quiet', 'json', 'allow-port'], value: ['runtime', 'endpoint', 'timeout', 'out', 'format']},
   infer: {bool: ['force', 'quiet', 'json', 'allow-port'], value: ['model', 'runs', 'prompt', 'endpoint', 'timeout', 'out', 'format']},
   benchmark: {bool: ['force', 'quiet', 'json'], value: ['runs', 'iterations', 'out', 'format']},
@@ -34,6 +35,19 @@ const SPECS = {
 
 export class UsageError extends Error { constructor(message) { super(message); this.exitCode = 2; } }
 export class UnsafeError extends Error { constructor(message) { super(message); this.exitCode = 3; } }
+
+// Command plugins. Each file in ./commands default-exports
+// {name, bool: [...], value: [...], help: 'one or more help lines', async run(options, helpers)}.
+// run returns a report (saved or printed like every other report) or undefined when it printed itself.
+const PLUGINS = {};
+{
+  const dir = fileURLToPath(new URL('./commands/', import.meta.url));
+  for (const file of readdirSync(dir).filter(f => f.endsWith('.mjs')).sort()) {
+    const {default: plugin} = await import(pathToFileURL(path.join(dir, file)).href);
+    PLUGINS[plugin.name] = plugin;
+    SPECS[plugin.name] = {bool: ['force', 'quiet', 'json', ...(plugin.bool ?? [])], value: ['out', 'format', ...(plugin.value ?? [])]};
+  }
+}
 
 function distance(a, b) {
   const row = Array.from({length: b.length + 1}, (_, j) => j);
@@ -162,6 +176,8 @@ Know your hardware. Choose your model. Keep AI local. No API keys. No cloud. Loo
 Reports (JSON + Markdown + HTML when --out is given; otherwise printed. --format json|md|html):
   doctor    [--out FILE]                                      hardware profile (CPU/RAM/disk/GPU if nvidia-smi)
   fit       --catalog FILE [--profile FILE] [--out FILE]      approximate model-memory fit (heuristic)
+  fit       --model FILE|--ollama NAME [--context N] [--kv f16|q8_0|q4_0]   exact fit read from the model file header
+  fit       --catalog FILE --what-if "ram=+16GB,vram=24GB,quant=q4_k_m,context=32k"   before and after, no prices
   probe     --runtime ollama|llama [--endpoint URL] [--out]   loopback runtime health (not inference)
   infer     --model NAME [--runs 2] [--prompt TEXT] [--out]   OPT-IN real Ollama timing, prompt/output not stored
   benchmark [--runs 5] [--iterations 100000] [--out FILE]     synthetic CPU loop (NOT AI inference)
@@ -182,13 +198,35 @@ Options: --key=value works. A value may start with -- when written as --key=--va
 export async function main(args = process.argv.slice(2)) {
   const command = args[0] ?? 'help';
   if (command === '--version' || command === '-v' || command === 'version') { console.log(`LocalSutra AI ${VERSION}`); return; }
-  if (command === 'help' || command === '--help' || command === '-h') { console.log(HELP); return; }
+  if (command === 'help' || command === '--help' || command === '-h') {
+    const extra = Object.values(PLUGINS).map(p => p.help).join('\n');
+    console.log(extra ? HELP.replace('\nOptions: ', `\nMore commands:\n${extra}\n\nOptions: `) : HELP);
+    return;
+  }
   if (!SPECS[command]) throw new UsageError(`Unknown command: ${command}. Run "localsutra help".`);
   const o = parse(args.slice(1), command);
   let report;
   switch (command) {
     case 'doctor': report = profileHost(); break;
     case 'fit': {
+      const helpers = {required, int, UsageError, UnsafeError, loadJSON, profileHost, acceptHardwareProfile, root: ROOT};
+      if (o.model || o.ollama) {
+        if (o.model && o.ollama) throw new UsageError('Use --model or --ollama, not both');
+        if (o.catalog || o['what-if']) throw new UsageError('--model and --ollama cannot be combined with --catalog or --what-if');
+        report = await PLUGINS.modelinfo.run({...o, model: o.model ?? `ollama:${o.ollama}`}, helpers);
+        break;
+      }
+      if (o['what-if']) {
+        const change = {};
+        for (const part of String(o['what-if']).split(/[\s,]+/).filter(Boolean)) {
+          const eq = part.indexOf('=');
+          const key = part.slice(0, eq);
+          if (eq < 1 || !['ram', 'vram', 'quant', 'context', 'gpu'].includes(key) || Object.hasOwn(change, key)) throw new UsageError('--what-if takes ram=, vram=, quant=, context=, gpu= pairs, for example "ram=+16GB,quant=q4_k_m"');
+          change[key] = part.slice(eq + 1);
+        }
+        report = await PLUGINS.whatif.run({...o, ...change}, helpers);
+        break;
+      }
       const catalog = await loadJSON(required(o, 'catalog'));
       let hw, meta;
       if (o.profile) {
@@ -259,7 +297,12 @@ export async function main(args = process.argv.slice(2)) {
       if (final.verdict === 'BLOCKED_UNSAFE') process.exitCode = 1;
       return;
     }
-    default: throw new UsageError(`Unknown command: ${command}. Run "localsutra help".`);
+    default: {
+      const plugin = PLUGINS[command];
+      if (!plugin) throw new UsageError(`Unknown command: ${command}. Run "localsutra help".`);
+      report = await plugin.run(o, {required, int, UsageError, UnsafeError, loadJSON, profileHost, acceptHardwareProfile, root: ROOT});
+      if (report === undefined) return;
+    }
   }
   if (o.out) console.log(`Report: ${await save(o.out, report, {force: Boolean(o.force)})}.{json,md,html}`); else emit(report, o);
 }

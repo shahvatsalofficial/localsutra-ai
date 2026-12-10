@@ -1,0 +1,606 @@
+{
+ "schema": "localsutra.routing-eval.v1",
+ "notice": "Questions written by hand for this project before any router score was seen. expectedSkill and expectedCommand are the author's judgement, not a measurement. The set checks how distinguishable the skill descriptions are; it is not user data.",
+ "questions": [
+  {
+   "question": "Can my machine handle local AI at all? I have no idea where to begin.",
+   "expectedSkill": "localsutra-prime",
+   "expectedCommand": "doctor",
+   "kind": "vague"
+  },
+  {
+   "question": "Do a full readiness check of this computer for running LLMs locally",
+   "expectedSkill": "localsutra-prime",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "Which of your skills should I use for my situation?",
+   "expectedSkill": "localsutra-prime",
+   "expectedCommand": "doctor",
+   "kind": "vague"
+  },
+  {
+   "question": "Give me the big picture on my local LLM setup",
+   "expectedSkill": "localsutra-prime",
+   "expectedCommand": "doctor",
+   "kind": "vague"
+  },
+  {
+   "question": "Something is off with my local AI stuff but I can't say what",
+   "expectedSkill": "localsutra-prime",
+   "expectedCommand": "doctor",
+   "kind": "vague"
+  },
+  {
+   "question": "What graphics card is in this laptop?",
+   "expectedSkill": "localsutra-hardware-atlas",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "How much memory does my GPU have?",
+   "expectedSkill": "localsutra-hardware-atlas",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "Tell me my processor, RAM and free disk space",
+   "expectedSkill": "localsutra-hardware-atlas",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "Which driver version is my Nvidia card running?",
+   "expectedSkill": "localsutra-hardware-atlas",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "Does this PC have a neural processing unit?",
+   "expectedSkill": "localsutra-hardware-atlas",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "Will a 70B model fit on my 32 GB of RAM?",
+   "expectedSkill": "localsutra-model-fit",
+   "expectedCommand": "fit",
+   "kind": "direct"
+  },
+  {
+   "question": "I downloaded a .gguf file, how much memory will it need exactly?",
+   "expectedSkill": "localsutra-model-fit",
+   "expectedCommand": "modelinfo",
+   "kind": "direct"
+  },
+  {
+   "question": "Pick me a good model for 16 GB of memory",
+   "expectedSkill": "localsutra-model-fit",
+   "expectedCommand": "recommend",
+   "kind": "direct"
+  },
+  {
+   "question": "What would change if I bought an RTX 4090 next month?",
+   "expectedSkill": "localsutra-model-fit",
+   "expectedCommand": "whatif",
+   "kind": "multi-intent"
+  },
+  {
+   "question": "How long a context can I use with this model before it no longer fits?",
+   "expectedSkill": "localsutra-model-fit",
+   "expectedCommand": "modelinfo",
+   "kind": "direct"
+  },
+  {
+   "question": "What's the difference between Q4_K_M and Q5_K_M?",
+   "expectedSkill": "localsutra-quantization-lens",
+   "expectedCommand": "modelinfo",
+   "kind": "direct"
+  },
+  {
+   "question": "How much worse is 4-bit than 8-bit for answer quality?",
+   "expectedSkill": "localsutra-quantization-lens",
+   "expectedCommand": "fit",
+   "kind": "direct"
+  },
+  {
+   "question": "Does quantizing a model reduce its accuracy?",
+   "expectedSkill": "localsutra-quantization-lens",
+   "expectedCommand": "fit",
+   "kind": "vague"
+  },
+  {
+   "question": "Is fp16 worth it over a quantized version?",
+   "expectedSkill": "localsutra-quantization-lens",
+   "expectedCommand": "fit",
+   "kind": "direct"
+  },
+  {
+   "question": "Should I quantize the KV cache, and does it hurt quality?",
+   "expectedSkill": "localsutra-quantization-lens",
+   "expectedCommand": "modelinfo",
+   "kind": "multi-intent"
+  },
+  {
+   "question": "Ollama won't respond on localhost",
+   "expectedSkill": "localsutra-runtime-doctor",
+   "expectedCommand": "probe",
+   "kind": "direct"
+  },
+  {
+   "question": "llama-server crashed on startup, what is wrong?",
+   "expectedSkill": "localsutra-runtime-doctor",
+   "expectedCommand": "diagnose",
+   "kind": "direct"
+  },
+  {
+   "question": "Generation is crawling, why is it so slow?",
+   "expectedSkill": "localsutra-runtime-doctor",
+   "expectedCommand": "diagnose",
+   "kind": "vague"
+  },
+  {
+   "question": "Is my model using the GPU or falling back to the CPU?",
+   "expectedSkill": "localsutra-runtime-doctor",
+   "expectedCommand": "measure",
+   "kind": "direct"
+  },
+  {
+   "question": "Check whether my Ollama server is healthy",
+   "expectedSkill": "localsutra-runtime-doctor",
+   "expectedCommand": "probe",
+   "kind": "direct"
+  },
+  {
+   "question": "How fast will an 8B model run, in tokens per second?",
+   "expectedSkill": "localsutra-benchmark-lab",
+   "expectedCommand": "speed",
+   "kind": "direct"
+  },
+  {
+   "question": "Is my real speed matching the prediction?",
+   "expectedSkill": "localsutra-benchmark-lab",
+   "expectedCommand": "speed",
+   "kind": "direct"
+  },
+  {
+   "question": "Run a quick benchmark of this machine",
+   "expectedSkill": "localsutra-benchmark-lab",
+   "expectedCommand": "benchmark",
+   "kind": "direct"
+  },
+  {
+   "question": "Compare my benchmark from before and after the BIOS update",
+   "expectedSkill": "localsutra-benchmark-lab",
+   "expectedCommand": "compare",
+   "kind": "multi-intent"
+  },
+  {
+   "question": "What does running this model cost me per month?",
+   "expectedSkill": "localsutra-benchmark-lab",
+   "expectedCommand": "cost",
+   "kind": "direct"
+  },
+  {
+   "question": "Run a real prompt through my Ollama model and time it",
+   "expectedSkill": "localsutra-inference-witness",
+   "expectedCommand": "infer",
+   "kind": "direct"
+  },
+  {
+   "question": "I need evidence the model really generated text, without keeping the text",
+   "expectedSkill": "localsutra-inference-witness",
+   "expectedCommand": "infer",
+   "kind": "direct"
+  },
+  {
+   "question": "Record runtime tokens per second from one actual generation",
+   "expectedSkill": "localsutra-inference-witness",
+   "expectedCommand": "infer",
+   "kind": "direct"
+  },
+  {
+   "question": "Test llama3 with two timed runs",
+   "expectedSkill": "localsutra-inference-witness",
+   "expectedCommand": "infer",
+   "kind": "direct"
+  },
+  {
+   "question": "Do a generation check but don't store my prompt",
+   "expectedSkill": "localsutra-inference-witness",
+   "expectedCommand": "infer",
+   "kind": "direct"
+  },
+  {
+   "question": "Why does Task Manager show 20 GB when the model file is only 8 GB?",
+   "expectedSkill": "localsutra-memory-guardian",
+   "expectedCommand": "measure",
+   "kind": "direct"
+  },
+  {
+   "question": "What's the difference between RSS and VRAM usage?",
+   "expectedSkill": "localsutra-memory-guardian",
+   "expectedCommand": "measure",
+   "kind": "direct"
+  },
+  {
+   "question": "How much RAM is my loaded model using right now?",
+   "expectedSkill": "localsutra-memory-guardian",
+   "expectedCommand": "measure",
+   "kind": "direct"
+  },
+  {
+   "question": "Is the model spilling out of VRAM into system RAM?",
+   "expectedSkill": "localsutra-memory-guardian",
+   "expectedCommand": "measure",
+   "kind": "direct"
+  },
+  {
+   "question": "Explain the memory numbers I'm seeing for the process",
+   "expectedSkill": "localsutra-memory-guardian",
+   "expectedCommand": "doctor",
+   "kind": "vague"
+  },
+  {
+   "question": "Is my Ollama server reachable from other computers on my network?",
+   "expectedSkill": "localsutra-security-scan",
+   "expectedCommand": "scan",
+   "kind": "direct"
+  },
+  {
+   "question": "Look for API keys left in my project files",
+   "expectedSkill": "localsutra-security-scan",
+   "expectedCommand": "scan",
+   "kind": "direct"
+  },
+  {
+   "question": "Are any of my model files pickles?",
+   "expectedSkill": "localsutra-security-scan",
+   "expectedCommand": "scan",
+   "kind": "direct"
+  },
+  {
+   "question": "I need scan output in SARIF for my CI pipeline",
+   "expectedSkill": "localsutra-security-scan",
+   "expectedCommand": "scan",
+   "kind": "direct"
+  },
+  {
+   "question": "Does anything I run send my prompts to the internet?",
+   "expectedSkill": "localsutra-security-scan",
+   "expectedCommand": "privacy",
+   "kind": "direct"
+  },
+  {
+   "question": "Can I honestly tell my client this runs air-gapped?",
+   "expectedSkill": "localsutra-offline-proof",
+   "expectedCommand": "privacy",
+   "kind": "direct"
+  },
+  {
+   "question": "How should I test that nothing leaves the machine when Wi-Fi is off?",
+   "expectedSkill": "localsutra-offline-proof",
+   "expectedCommand": "privacy",
+   "kind": "direct"
+  },
+  {
+   "question": "Help me write a truthful 'works offline' statement",
+   "expectedSkill": "localsutra-offline-proof",
+   "expectedCommand": "verify",
+   "kind": "direct"
+  },
+  {
+   "question": "What would make my offline claim invalid?",
+   "expectedSkill": "localsutra-offline-proof",
+   "expectedCommand": "privacy",
+   "kind": "vague"
+  },
+  {
+   "question": "I want to unplug the network and show it still works",
+   "expectedSkill": "localsutra-offline-proof",
+   "expectedCommand": "verify",
+   "kind": "direct"
+  },
+  {
+   "question": "Which license does this model have?",
+   "expectedSkill": "localsutra-model-provenance",
+   "expectedCommand": "modelinfo",
+   "kind": "direct"
+  },
+  {
+   "question": "Give me the SHA-256 of my model file",
+   "expectedSkill": "localsutra-model-provenance",
+   "expectedCommand": "modelinfo",
+   "kind": "direct"
+  },
+  {
+   "question": "My download might be corrupt, how do I check?",
+   "expectedSkill": "localsutra-model-provenance",
+   "expectedCommand": "modelinfo",
+   "kind": "direct"
+  },
+  {
+   "question": "Where did this GGUF come from originally?",
+   "expectedSkill": "localsutra-model-provenance",
+   "expectedCommand": "modelinfo",
+   "kind": "vague"
+  },
+  {
+   "question": "How do I record the source and version of my models in a catalog?",
+   "expectedSkill": "localsutra-model-provenance",
+   "expectedCommand": "fit",
+   "kind": "direct"
+  },
+  {
+   "question": "The model produces nonsense text after loading",
+   "expectedSkill": "localsutra-model-sanity",
+   "expectedCommand": "sanity",
+   "kind": "direct"
+  },
+  {
+   "question": "It keeps repeating the same sentence",
+   "expectedSkill": "localsutra-model-sanity",
+   "expectedCommand": "sanity",
+   "kind": "direct"
+  },
+  {
+   "question": "The chat template seems wrong for this model",
+   "expectedSkill": "localsutra-model-sanity",
+   "expectedCommand": "sanity",
+   "kind": "direct"
+  },
+  {
+   "question": "The response never ends, there is no stop token",
+   "expectedSkill": "localsutra-model-sanity",
+   "expectedCommand": "sanity",
+   "kind": "direct"
+  },
+  {
+   "question": "Is the tokenizer in this file okay?",
+   "expectedSkill": "localsutra-model-sanity",
+   "expectedCommand": "sanity",
+   "kind": "direct"
+  },
+  {
+   "question": "How do I install Ollama on Linux?",
+   "expectedSkill": "localsutra-install-steward",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "Walk me through building llama.cpp with CUDA",
+   "expectedSkill": "localsutra-install-steward",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "What's the safe way to update my GPU driver?",
+   "expectedSkill": "localsutra-install-steward",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "Give me a rollback plan before I change anything",
+   "expectedSkill": "localsutra-install-steward",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "What are the install steps for a first local model on macOS?",
+   "expectedSkill": "localsutra-install-steward",
+   "expectedCommand": "doctor",
+   "kind": "direct"
+  },
+  {
+   "question": "I'm a total beginner, can you explain this report?",
+   "expectedSkill": "localsutra-setup-mentor",
+   "expectedCommand": "demo",
+   "kind": "direct"
+  },
+  {
+   "question": "Explain the doctor output in plain English",
+   "expectedSkill": "localsutra-setup-mentor",
+   "expectedCommand": "demo",
+   "kind": "direct"
+  },
+  {
+   "question": "Show me a demo of what this tool outputs",
+   "expectedSkill": "localsutra-setup-mentor",
+   "expectedCommand": "demo",
+   "kind": "direct"
+  },
+  {
+   "question": "What does GGUF even mean in simple words?",
+   "expectedSkill": "localsutra-setup-mentor",
+   "expectedCommand": "demo",
+   "kind": "direct"
+  },
+  {
+   "question": "I don't understand any of this jargon, help",
+   "expectedSkill": "localsutra-setup-mentor",
+   "expectedCommand": "demo",
+   "kind": "vague"
+  },
+  {
+   "question": "Can Ollama run safetensors files directly?",
+   "expectedSkill": "localsutra-compatibility-bridge",
+   "expectedCommand": "modelinfo",
+   "kind": "direct"
+  },
+  {
+   "question": "Does llama.cpp support ONNX?",
+   "expectedSkill": "localsutra-compatibility-bridge",
+   "expectedCommand": "probe",
+   "kind": "direct"
+  },
+  {
+   "question": "Which runtimes can load GGUF?",
+   "expectedSkill": "localsutra-compatibility-bridge",
+   "expectedCommand": "modelinfo",
+   "kind": "direct"
+  },
+  {
+   "question": "Is LM Studio compatible with Ollama models?",
+   "expectedSkill": "localsutra-compatibility-bridge",
+   "expectedCommand": "probe",
+   "kind": "direct"
+  },
+  {
+   "question": "What model formats work with ONNX Runtime?",
+   "expectedSkill": "localsutra-compatibility-bridge",
+   "expectedCommand": "modelinfo",
+   "kind": "direct"
+  },
+  {
+   "question": "Install the skills into my project for Cursor",
+   "expectedSkill": "localsutra-ide-bridge",
+   "expectedCommand": "install-skills",
+   "kind": "direct"
+  },
+  {
+   "question": "How do I add these to Claude Code?",
+   "expectedSkill": "localsutra-ide-bridge",
+   "expectedCommand": "install-skills",
+   "kind": "direct"
+  },
+  {
+   "question": "Update the skills I installed earlier",
+   "expectedSkill": "localsutra-ide-bridge",
+   "expectedCommand": "install-skills",
+   "kind": "direct"
+  },
+  {
+   "question": "Remove the skills from my repo",
+   "expectedSkill": "localsutra-ide-bridge",
+   "expectedCommand": "uninstall-skills",
+   "kind": "direct"
+  },
+  {
+   "question": "Show what install-skills would write without changing anything",
+   "expectedSkill": "localsutra-ide-bridge",
+   "expectedCommand": "install-skills",
+   "kind": "direct"
+  },
+  {
+   "question": "Where does this number in the report come from?",
+   "expectedSkill": "localsutra-evidence-ledger",
+   "expectedCommand": "why",
+   "kind": "direct"
+  },
+  {
+   "question": "Has someone modified this report?",
+   "expectedSkill": "localsutra-evidence-ledger",
+   "expectedCommand": "verify",
+   "kind": "direct"
+  },
+  {
+   "question": "Check the seal on my report file",
+   "expectedSkill": "localsutra-evidence-ledger",
+   "expectedCommand": "verify",
+   "kind": "direct"
+  },
+  {
+   "question": "What do the labels measured and estimated mean?",
+   "expectedSkill": "localsutra-evidence-ledger",
+   "expectedCommand": "why",
+   "kind": "direct"
+  },
+  {
+   "question": "Serve the report read-only on localhost",
+   "expectedSkill": "localsutra-evidence-ledger",
+   "expectedCommand": "serve",
+   "kind": "direct"
+  },
+  {
+   "question": "Run the independent audit",
+   "expectedSkill": "localsutra-release-auditor",
+   "expectedCommand": "audit",
+   "kind": "direct"
+  },
+  {
+   "question": "Which claims has the audit not tested?",
+   "expectedSkill": "localsutra-release-auditor",
+   "expectedCommand": "audit",
+   "kind": "direct"
+  },
+  {
+   "question": "Is this public release claim backed by evidence?",
+   "expectedSkill": "localsutra-release-auditor",
+   "expectedCommand": "audit",
+   "kind": "direct"
+  },
+  {
+   "question": "Create the audit report files",
+   "expectedSkill": "localsutra-release-auditor",
+   "expectedCommand": "audit",
+   "kind": "direct"
+  },
+  {
+   "question": "Can I publish this release, what is still unverified?",
+   "expectedSkill": "localsutra-release-auditor",
+   "expectedCommand": "audit",
+   "kind": "multi-intent"
+  },
+  {
+   "question": "Check all our team laptops against our hardware policy",
+   "expectedSkill": "localsutra-fleet-policy",
+   "expectedCommand": "check",
+   "kind": "direct"
+  },
+  {
+   "question": "Which of these machines have at least 32 GB RAM?",
+   "expectedSkill": "localsutra-fleet-policy",
+   "expectedCommand": "fleet",
+   "kind": "direct"
+  },
+  {
+   "question": "Help me write a policy that requires 24 GB VRAM",
+   "expectedSkill": "localsutra-fleet-policy",
+   "expectedCommand": "check",
+   "kind": "direct"
+  },
+  {
+   "question": "Does this machine satisfy the policy file?",
+   "expectedSkill": "localsutra-fleet-policy",
+   "expectedCommand": "check",
+   "kind": "direct"
+  },
+  {
+   "question": "Summarize readiness across many computers",
+   "expectedSkill": "localsutra-fleet-policy",
+   "expectedCommand": "fleet",
+   "kind": "direct"
+  },
+  {
+   "question": "What changed since last week on this machine?",
+   "expectedSkill": "localsutra-history-trends",
+   "expectedCommand": "history",
+   "kind": "vague"
+  },
+  {
+   "question": "Speed dropped after the driver update, show me the difference",
+   "expectedSkill": "localsutra-history-trends",
+   "expectedCommand": "history",
+   "kind": "direct"
+  },
+  {
+   "question": "Diff these two saved reports",
+   "expectedSkill": "localsutra-history-trends",
+   "expectedCommand": "history",
+   "kind": "direct"
+  },
+  {
+   "question": "List my saved report history",
+   "expectedSkill": "localsutra-history-trends",
+   "expectedCommand": "history",
+   "kind": "direct"
+  },
+  {
+   "question": "Did anything get worse after I upgraded Ollama?",
+   "expectedSkill": "localsutra-history-trends",
+   "expectedCommand": "history",
+   "kind": "direct"
+  }
+ ]
+}

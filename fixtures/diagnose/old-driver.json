@@ -1,0 +1,35 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "Driver 472.12 with a build that needs CUDA 12.4.",
+  "expectedTopCause": "driver-mismatch",
+  "facts": {
+    "os": "win32",
+    "hardware": {
+      "profile": {
+        "os": "win32",
+        "architecture": "x64",
+        "ramBytes": 32000000000,
+        "freeRamBytes": 24000000000,
+        "gpu": {
+          "status": "detected",
+          "devices": [
+            {
+              "name": "NVIDIA GeForce GTX 1660",
+              "vramBytes": 6000000000,
+              "freeVramBytes": 5800000000,
+              "driver": "472.12"
+            }
+          ],
+          "vramBytes": 6000000000,
+          "freeVramBytes": 5800000000
+        }
+      }
+    },
+    "runtimeBuild": {
+      "name": "llama.cpp",
+      "backend": "cuda",
+      "cudaVersion": "12.4"
+    }
+  }
+}

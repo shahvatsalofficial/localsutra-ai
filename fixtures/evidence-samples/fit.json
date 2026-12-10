@@ -1,0 +1,212 @@
+{
+  "schema": "localsutra.catalog.v1",
+  "inputs": {
+    "profileSource": "supplied profile",
+    "profileSha256": null,
+    "trust": "unspecified"
+  },
+  "summary": {
+    "total": 3,
+    "fitsComfortably": 1,
+    "tight": 0,
+    "doesNotFit": 0,
+    "unknown": 2
+  },
+  "results": [
+    {
+      "schema": "localsutra.fit.v1",
+      "inputs": {
+        "profileSource": "supplied profile",
+        "profileSha256": null
+      },
+      "model": {
+        "id": "EXAMPLE-3B-Q4",
+        "parametersB": 3,
+        "bitsPerWeight": 4,
+        "contextTokens": 4096,
+        "license": "unknown",
+        "source": "unspecified"
+      },
+      "hardware": {
+        "os": "linux",
+        "architecture": "x64",
+        "freeRamGB": 8,
+        "usableRamGB": 7.5,
+        "gpuStatus": "unknown"
+      },
+      "estimate": {
+        "weightsGB": 1.5,
+        "kvCacheGB": 0.536870912,
+        "overheadGB": 1.1,
+        "multiplier": 1.35,
+        "reserveGB": 0.5,
+        "rangeGB": {
+          "best": 3.361870912,
+          "likely": 3.6618709120000004,
+          "worst": 3.886870912
+        },
+        "estimatedRequiredGB": 3.6618709120000004,
+        "fitCategory": "fits_comfortably",
+        "kind": "heuristic_not_measured",
+        "vram": {
+          "status": "not_evaluated",
+          "reason": "GPU status is unknown"
+        },
+        "gpuOffloading": "not_evaluated",
+        "speed": "unknown",
+        "modelQuality": "unknown",
+        "assumptions": [
+          "best = weights x 1.15 + overhead + KV; likely = weights x headroom + overhead + KV; worst = weights x 1.5 + overhead + KV",
+          "A missing KV cache is unknown, never a fit",
+          "0.5 GB is held back as an OS reserve. Swap is not added",
+          "Headroom, reserve and overhead are assumptions, not measurements"
+        ]
+      },
+      "limitations": [
+        "A static fit estimate is not a load, compatibility or performance guarantee",
+        "KV cache is unknown unless kvBytesPerToken is supplied",
+        "Fragmentation, runtime implementation, quantisation format and acceleration must be checked separately",
+        "Model license and source are copied from the supplied descriptor and are not verified",
+        "Free VRAM is used when nvidia-smi reports it. Total VRAM alone is not a fit"
+      ],
+      "canonicalVersion": 1,
+      "evidence": {
+        "algorithm": "sha256",
+        "canonicalVersion": 1,
+        "sha256": "735388ee029c11f15b6f9c349ca546d179e0f26b8c2001ddb1ec0b1cdbc07514"
+      }
+    },
+    {
+      "schema": "localsutra.fit.v1",
+      "inputs": {
+        "profileSource": "supplied profile",
+        "profileSha256": null
+      },
+      "model": {
+        "id": "EXAMPLE-7B-Q4",
+        "parametersB": 7,
+        "bitsPerWeight": 4,
+        "contextTokens": 4096,
+        "license": "unknown",
+        "source": "unspecified"
+      },
+      "hardware": {
+        "os": "linux",
+        "architecture": "x64",
+        "freeRamGB": 8,
+        "usableRamGB": 7.5,
+        "gpuStatus": "unknown"
+      },
+      "estimate": {
+        "weightsGB": 3.5,
+        "kvCacheGB": null,
+        "overheadGB": 1.5,
+        "multiplier": 1.35,
+        "reserveGB": 0.5,
+        "rangeGB": {
+          "best": 5.5249999999999995,
+          "likely": 6.2250000000000005,
+          "worst": 6.75
+        },
+        "estimatedRequiredGB": 6.2250000000000005,
+        "fitCategory": "unknown",
+        "kind": "heuristic_not_measured",
+        "vram": {
+          "status": "not_evaluated",
+          "reason": "KV cache was not supplied, so VRAM fit stays unknown"
+        },
+        "gpuOffloading": "not_evaluated",
+        "speed": "unknown",
+        "modelQuality": "unknown",
+        "assumptions": [
+          "best = weights x 1.15 + overhead + KV; likely = weights x headroom + overhead + KV; worst = weights x 1.5 + overhead + KV",
+          "A missing KV cache is unknown, never a fit",
+          "0.5 GB is held back as an OS reserve. Swap is not added",
+          "Headroom, reserve and overhead are assumptions, not measurements"
+        ]
+      },
+      "limitations": [
+        "A static fit estimate is not a load, compatibility or performance guarantee",
+        "KV cache is unknown unless kvBytesPerToken is supplied",
+        "Fragmentation, runtime implementation, quantisation format and acceleration must be checked separately",
+        "Model license and source are copied from the supplied descriptor and are not verified",
+        "Free VRAM is used when nvidia-smi reports it. Total VRAM alone is not a fit"
+      ],
+      "canonicalVersion": 1,
+      "evidence": {
+        "algorithm": "sha256",
+        "canonicalVersion": 1,
+        "sha256": "0c97f6f7e39ba1d10c18143d5e38196475027d4ce7c654330cf9ade433183e46"
+      }
+    },
+    {
+      "schema": "localsutra.fit.v1",
+      "inputs": {
+        "profileSource": "supplied profile",
+        "profileSha256": null
+      },
+      "model": {
+        "id": "EXAMPLE-8B-Q8",
+        "parametersB": 8,
+        "bitsPerWeight": 8,
+        "contextTokens": 8192,
+        "license": "unknown",
+        "source": "unspecified"
+      },
+      "hardware": {
+        "os": "linux",
+        "architecture": "x64",
+        "freeRamGB": 8,
+        "usableRamGB": 7.5,
+        "gpuStatus": "unknown"
+      },
+      "estimate": {
+        "weightsGB": 8,
+        "kvCacheGB": null,
+        "overheadGB": 2,
+        "multiplier": 1.35,
+        "reserveGB": 0.5,
+        "rangeGB": {
+          "best": 11.2,
+          "likely": 12.8,
+          "worst": 14
+        },
+        "estimatedRequiredGB": 12.8,
+        "fitCategory": "unknown",
+        "kind": "heuristic_not_measured",
+        "vram": {
+          "status": "not_evaluated",
+          "reason": "KV cache was not supplied, so VRAM fit stays unknown"
+        },
+        "gpuOffloading": "not_evaluated",
+        "speed": "unknown",
+        "modelQuality": "unknown",
+        "assumptions": [
+          "best = weights x 1.15 + overhead + KV; likely = weights x headroom + overhead + KV; worst = weights x 1.5 + overhead + KV",
+          "A missing KV cache is unknown, never a fit",
+          "0.5 GB is held back as an OS reserve. Swap is not added",
+          "Headroom, reserve and overhead are assumptions, not measurements"
+        ]
+      },
+      "limitations": [
+        "A static fit estimate is not a load, compatibility or performance guarantee",
+        "KV cache is unknown unless kvBytesPerToken is supplied",
+        "Fragmentation, runtime implementation, quantisation format and acceleration must be checked separately",
+        "Model license and source are copied from the supplied descriptor and are not verified",
+        "Free VRAM is used when nvidia-smi reports it. Total VRAM alone is not a fit"
+      ],
+      "canonicalVersion": 1,
+      "evidence": {
+        "algorithm": "sha256",
+        "canonicalVersion": 1,
+        "sha256": "df6e3401f8301a11144997d29fa0adf1c83cb23a9a091972523a91f3a79233a3"
+      }
+    }
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "e4a7fdc6f30ecb1dbd992a13611d74119a984d8fec1db59babd4ddb8d6e11f85"
+  }
+}

@@ -35,7 +35,7 @@ test('every skill folder has frontmatter whose name equals the folder and is lis
   const m = JSON.parse(await readFile(path.join(ROOT, 'agents/manifest.json'), 'utf8'));
   const listed = new Set([...m.roles.map(r => r.id), ...m.capability_skills.map(s => s.id ?? s)]);
   const dirs = (await readdir(path.join(ROOT, 'skills'), {withFileTypes: true})).filter(d => d.isDirectory()).map(d => d.name);
-  assert.equal(dirs.length, 25);
+  assert.equal(dirs.length, 20);
   for (const d of dirs) {
     const text = await readFile(path.join(ROOT, 'skills', d, 'SKILL.md'), 'utf8');
     assert.match(text, new RegExp(`^name:\\s*${d}\\s*$`, 'm'), d);
@@ -108,11 +108,11 @@ test('probe against a real loopback server that redirects, times out and sends j
   } finally { server.closeAllConnections(); await new Promise(ok => server.close(ok)); }
 });
 
-test('installer dry-run lists files and writes nothing; plan covers 25 skills', async () => {
+test('installer dry-run lists files and writes nothing; plan covers 20 skills', async () => {
   const d = await mkdtemp(path.join(os.tmpdir(), 'ls-dry-'));
   try {
     const r = await installSkills(d, 'gemini', {dryRun: true});
-    assert.equal(r.planned, 25); assert.equal(r.written, 0); assert.equal(r.files.length, 25);
+    assert.equal(r.planned, 20); assert.equal(r.written, 0); assert.equal(r.files.length, 20);
     assert.deepEqual(await readdir(d), []);
   } finally { await rm(d, {recursive: true, force: true}); }
 });

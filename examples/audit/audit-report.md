@@ -1,13 +1,13 @@
 # LocalSutra AI — Independent Audit Report
 
 **Schema:** localsutra.audit.v1  
-**Integrity:** SHA-256 seal verified (8ae61906dcca809b…)  
+**Integrity:** SHA-256 seal verified (daa55f51a44cca8a…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 > **Verdict: APPROVED_WITH_EVIDENCE** — BLOCKED_UNSAFE if any safety-gate check fails; REVIEW_REQUIRED if every check passed but some were skipped on this host; APPROVED_WITH_EVIDENCE if all ran and passed. Even then this is evidence for a human reviewer, not certification, and live model inference is always listed as not tested.
 
-**Tool:** LocalSutra AI 0.2.4  
-**Recorded:** 2026-12-09T19:35:10.652Z  
+**Tool:** LocalSutra AI 0.3.0  
+**Recorded:** 2026-12-10T14:46:37.225Z  
 **Environment:** Node v24.15.0 · win32/x64 · Intel(R) Core(TM) Ultra 7 155U  
 **Assurance checks:** 44 passed · 0 failed · 0 skipped of 44  
 
@@ -42,11 +42,11 @@
 | F01 | Benchmark is labelled non-AI and bounded | type=synthetic_cpu_workload_not_ai_inference | synthetic_cpu_workload_not_ai_inference; samples=3; oversize run rejected: runs must be 2..30 | pass |
 | F02 | Unlike workloads are refused as not comparable | error | rejected: Workloads are not comparable | pass |
 | G01 | Privacy audit does not claim runtime egress is safe | modelRuntimeEgress=not_tested | egress=not_tested; remote allowed=false | pass |
-| H01 | Skill installer is idempotent and never overwrites | second run skips; custom file kept | first written=24/skipped=1; second written=0; custom kept=true | pass |
-| H02 | Installer writes the documented path for all six IDEs | 6 layouts, 25 skills each | claude:25 cursor:25 codex:25 gemini:25 copilot:25 opencode:25 | pass |
+| H01 | Skill installer is idempotent and never overwrites | second run skips; custom file kept | first written=19/skipped=1; second written=0; custom kept=true | pass |
+| H02 | Installer writes the documented path for all six IDEs | 6 layouts, 20 skills each | claude:20 cursor:20 codex:20 gemini:20 copilot:20 opencode:20 | pass |
 | H03 | Installer refuses a symlinked project root | error (or skipped when the OS forbids symlinks) | rejected: Project must be a real directory (not a symlink) | pass |
 | H04 | Installer refuses a symlinked .claude directory | error (or skipped) | rejected: Refusing to traverse a symlink or non-directory: .claude | pass |
-| H05 | Installer dry-run writes nothing | no files created | planned=25; file exists=false | pass |
+| H05 | Installer dry-run writes nothing | no files created | planned=20; file exists=false | pass |
 | I01 | Report server: 401 without token, 405 for POST, 127.0.0.1 only | 401 / 200 / 405 / 127.0.0.1 | none=401; wrong=401; valid=200; POST=405; bind=127.0.0.1 | pass |
 | I02 | Server refuses a weak token and an unsealed report | both refused | weak token: [REDACTED:assignment] A strong 24+ character token required; bad seal: rejected: Not a valid sealed LocalSutra report | pass |
 | J01 | Negative control: unsupported runtime kind is refused | error | rejected: Runtime must be ollama or llama | pass |
@@ -64,10 +64,10 @@
 
 | Capability | Result |
 |---|---|
-| Hardware profile (this host) | win32/x64, 14 logical CPUs, GPU unknown |
+| Hardware profile (this host) | win32/x64, 14 logical CPUs, GPU detected |
 | Model fit (fixture host, 8 GB free RAM, synthetic catalog) | undefined of 3 possibly fit; heuristic only |
 | Runtime probe (mock loopback Ollama, not a real runtime) | status responding; 1 model listed; inference not tested |
-| Synthetic CPU benchmark (not AI) | 5 runs, median 0.34 ms, stdev 2.99 ms |
+| Synthetic CPU benchmark (not AI) | 5 runs, median 0.41 ms, stdev 0.22 ms |
 | Privacy boundary | loopback endpoint allowed=true; runtime egress not_tested |
 
 ## Evidence tiers
@@ -93,13 +93,13 @@
 
 | File | SHA-256 |
 |---|---|
-| artifacts/hardware-profile.json | 595bad8af911b0effce1e5babe5560392a73326f7993566118d76e7f4198be8a |
+| artifacts/hardware-profile.json | ebf48e354c5676be839633ccb57a205e79bc0ab3b5d35e51d60d811817b98daa |
 | artifacts/model-fit-report.json | 8598860fc03070defb14d8a91a6f053f936fa1736691ae01962679df9c49a7dd |
-| artifacts/runtime-diagnostics.json | 9da64fb929e3c5a837c366fd3240573371b109213f1f6654355b71947270a87d |
-| artifacts/benchmark-results.json | 1b7710a9219b8faad8c7a760558dfd1427a36699881d936bbf813ff1b8b561e3 |
+| artifacts/runtime-diagnostics.json | ecbccc1ddeb66ad0cfab7cfceff4f10698d407a0327cb8be916cfb2cef1cdabe |
+| artifacts/benchmark-results.json | 6ed642ccf0beab3ed5877660a00694f877637f5f32d89818426a0db9484eaaf9 |
 | artifacts/privacy-check.json | 1fa52c673672c9bb5f925d2e1ee93fa14d1fa816a34561361bfe9d4afbedad4b |
 
 _A SHA-256 seal detects change; it is not a signature and does not prove who produced the report. Only a human maintainer can approve a release._
 
 ---
-LocalSutra AI 0.2.4 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.3.0 · created by Vatsal Shah · Apache-2.0

@@ -2,7 +2,7 @@
 
 | Host | Target path | File placement | Native discovery/activation |
 |---|---|---|---|
-| Claude Code | `.claude/skills` | tested (25 skills) | not verified |
+| Claude Code | `.claude/skills` | tested (20 skills) | not verified |
 | Cursor | `.cursor/skills` | tested | not verified |
 | OpenAI Codex | `.agents/skills` | tested | not verified |
 | Gemini CLI | `.gemini/skills` | tested | not verified |

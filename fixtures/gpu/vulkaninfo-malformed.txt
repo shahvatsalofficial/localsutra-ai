@@ -1,0 +1,2 @@
+Cannot create Vulkan instance.
+ERROR: VK_ERROR_INCOMPATIBLE_DRIVER

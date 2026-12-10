@@ -13,4 +13,5 @@ paths = [
   '''(^|/)documents/html/''',
   '''(^|/)brand/''',
   '''packages/core/audit\.mjs''',
+  '''packages/core/evidence\.mjs''',
 ]

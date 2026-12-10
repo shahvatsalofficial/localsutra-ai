@@ -1,0 +1,48 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "OLLAMA_NUM_PARALLEL=4 multiplies a 1 GB KV cache to 4 GB.",
+  "expectedTopCause": "ollama-num-parallel",
+  "facts": {
+    "os": "win32",
+    "hardware": {
+      "profile": {
+        "os": "win32",
+        "architecture": "x64",
+        "ramBytes": 32000000000,
+        "freeRamBytes": 24000000000,
+        "gpu": {
+          "status": "detected",
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 4060",
+              "vramBytes": 8000000000,
+              "freeVramBytes": 7000000000,
+              "driver": "551.61"
+            }
+          ],
+          "vramBytes": 8000000000,
+          "freeVramBytes": 7000000000
+        }
+      }
+    },
+    "model": {
+      "id": "example-8b",
+      "quantisation": "Q4_K_M",
+      "quantBitsPerWeightEffective": 4.9,
+      "weightBytes": 4700000000,
+      "layers": 32,
+      "embeddingLength": 4096,
+      "headCount": 32,
+      "headCountKv": 8,
+      "headDim": 128,
+      "contextLength": 131072
+    },
+    "settings": {
+      "contextTokens": 8192
+    },
+    "env": {
+      "OLLAMA_NUM_PARALLEL": "4"
+    }
+  }
+}

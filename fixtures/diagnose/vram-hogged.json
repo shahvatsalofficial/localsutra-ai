@@ -1,0 +1,41 @@
+{
+  "schema": "localsutra.diagnose-fixture.v1",
+  "notice": "Format sample written from documented behaviour of nvidia-smi, Ollama and llama.cpp. Not captured from a real machine. Figures are illustrative.",
+  "scenario": "Only 2 GB of 12 GB VRAM is free and no model is loaded.",
+  "expectedTopCause": "vram-taken-by-other-apps",
+  "facts": {
+    "os": "win32",
+    "hardware": {
+      "profile": {
+        "os": "win32",
+        "architecture": "x64",
+        "ramBytes": 32000000000,
+        "freeRamBytes": 24000000000,
+        "gpu": {
+          "status": "detected",
+          "devices": [
+            {
+              "name": "NVIDIA GeForce RTX 4070",
+              "vramBytes": 12000000000,
+              "freeVramBytes": 2000000000,
+              "driver": "551.61"
+            }
+          ],
+          "vramBytes": 12000000000,
+          "freeVramBytes": 2000000000
+        }
+      }
+    },
+    "loadedModels": [],
+    "gpuProcesses": [
+      {
+        "name": "example-browser.exe",
+        "usedBytes": 4000000000
+      },
+      {
+        "name": "example-game.exe",
+        "usedBytes": 6000000000
+      }
+    ]
+  }
+}
