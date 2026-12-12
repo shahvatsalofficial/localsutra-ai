@@ -347,7 +347,12 @@ export async function detectCloud({env = process.env, fs = null, dmi = null, cgr
   if (metadata) {
     meta = await probeMetadata(fetchGet, fetchPut);
     if (meta.instanceType && !instanceType) instanceType = meta.instanceType;
-    const gpuMeta = lookupGpuVram(instanceType, providers.find(p => p.id === 'aws') ? 'aws' : providers[0]?.id);
+    // AWS IMDS instance-type strings (g5.xlarge, …) must look up AWS rows even when the
+    // host also looks like Azure/GCP (common on hosted CI runners).
+    const gpuMeta = lookupGpuVram(instanceType, 'aws')
+      || lookupGpuVram(instanceType, providers.find(p => p.id === 'aws')?.id)
+      || lookupGpuVram(instanceType, providers[0]?.id)
+      || lookupGpuVram(instanceType, null);
     if (gpuMeta) gpu = gpuMeta;
   }
   return {

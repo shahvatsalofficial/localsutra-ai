@@ -12,7 +12,8 @@ import {BUNDLE_FILE, SIG_FILE, SUMS_FILE, BUNDLE_SCHEMA, verifyBundle} from '../
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'fixtures', 'intel', 'bundle');
 const SIGN_DIR = path.join(OUT, 'signing');
-const PRIV = path.join(SIGN_DIR, 'fixture-private.pem');
+// Private fixture key lives under tests/ so npm pack never ships it. Public key stays in fixtures for verify.
+const PRIV = path.join(ROOT, 'tests', 'fixtures', 'intel-signing', 'fixture-private.pem');
 const PUB = path.join(SIGN_DIR, 'fixture-public.pem');
 
 export function sampleBundleBody(generatedAt = '2026-12-01T00:00:00Z') {

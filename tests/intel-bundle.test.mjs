@@ -89,7 +89,7 @@ test('bundleStatus reports age and stale level', async () => {
     await copyFile(path.join(FIXTURE, 'SHA256SUMS.txt'), path.join(dir, 'SHA256SUMS.txt'));
     const old = seal({...sampleBundleBody('2020-01-01T00:00:00Z')});
     await writeFile(path.join(dir, BUNDLE_FILE), JSON.stringify(old, null, 2) + '\n');
-    const priv = await readFile(path.join(FIXTURE, 'signing', 'fixture-private.pem'), 'utf8');
+    const priv = await readFile(path.join(ROOT, 'tests', 'fixtures', 'intel-signing', 'fixture-private.pem'), 'utf8');
     const sig = sign(null, Buffer.from(old.evidence.sha256, 'utf8'), createPrivateKey(priv)).toString('base64');
     await writeFile(path.join(dir, SIG_FILE), `${sig}\n`);
     const st = await bundleStatus(path.join(dir, BUNDLE_FILE), {

@@ -15,4 +15,6 @@ paths = [
   '''packages/core/audit\.mjs''',
   '''packages/core/evidence\.mjs''',
   '''(^|/)fixtures/intel/secrets/''',
+  '''(^|/)fixtures/intel/bundle/signing/''',
+  '''(^|/)tests/fixtures/''',
 ]

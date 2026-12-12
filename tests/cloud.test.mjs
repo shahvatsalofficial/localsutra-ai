@@ -82,7 +82,7 @@ test('linkLocalAllowed rejects public hosts', async () => {
   await assert.rejects(() => httpLinkLocalGet('8.8.8.8', '/latest/meta-data/'), /link-local/);
   await assert.rejects(() => httpLinkLocalPutToken('1.2.3.4'), /link-local/);
   await assert.rejects(() => httpLinkLocalGet('169.254.169.254', 'bad'), /Invalid metadata/);
-  await assert.rejects(() => httpLinkLocalGet('169.254.169.254', '/latest/meta-data/', {timeoutMs: 50}), /timed out|ECONNREFUSED|ETIMEDOUT|Metadata/);
+  await assert.rejects(() => httpLinkLocalGet('169.254.169.254', '/latest/meta-data/', {timeoutMs: 50}), /timed out|ECONNREFUSED|ETIMEDOUT|EHOSTUNREACH|ENETUNREACH|EHOST|Metadata/);
 });
 
 test('probeMetadata: IMDSv2-only and unreachable paths', async () => {
