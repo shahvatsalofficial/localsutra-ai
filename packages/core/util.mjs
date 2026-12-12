@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 import {createHash, timingSafeEqual} from 'node:crypto';
 import {open, lstat, mkdir, writeFile} from 'node:fs/promises';
 import {constants} from 'node:fs';

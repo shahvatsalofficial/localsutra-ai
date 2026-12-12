@@ -1,0 +1,6 @@
+[
+  {"name": "torch", "version": "2.4.0"},
+  {"name": "transformers", "version": "4.44.0"},
+  {"name": "llama-cpp-python", "version": "0.2.90"},
+  {"name": "requests", "version": "2.32.0"}
+]

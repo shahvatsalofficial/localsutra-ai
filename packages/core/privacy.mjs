@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 import {seal, safeUrl} from './util.mjs';
 
 export const DATA_INVENTORY = [

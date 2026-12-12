@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 // Bumps the version everywhere and regenerates all evidence. Never commits, tags or publishes.
 // Usage: npm run release:prep -- X.Y.Z   (write the CHANGELOG section first)
 import fs from 'node:fs';

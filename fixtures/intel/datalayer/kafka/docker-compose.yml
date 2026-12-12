@@ -1,0 +1,5 @@
+services:
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    ports:
+      - "0.0.0.0:9092:9092"

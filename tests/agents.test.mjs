@@ -23,7 +23,7 @@ test('every tool entry file points to the shared rules and context and stays sho
 
 test('AGENTS.md only names npm scripts that exist and files that exist', () => {
   const agents = read('AGENTS.md'), scripts = JSON.parse(read('package.json')).scripts;
-  for (const [, name] of agents.matchAll(/npm run ([a-z:]+)/g)) assert.ok(scripts[name], `missing script ${name}`);
+  for (const [, name] of agents.matchAll(/npm run ([a-z0-9:-]+)/g)) assert.ok(scripts[name], `missing script ${name}`);
   for (const [, link] of agents.matchAll(/\]\(([^)#:]+)\)/g)) assert.ok(fs.existsSync(path.join(ROOT, link)), `missing ${link}`);
 });
 

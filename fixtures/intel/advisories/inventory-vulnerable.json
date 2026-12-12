@@ -1,0 +1,46 @@
+{
+  "schema": "localsutra.inventory.v1",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "notice": "format sample / labelled corpus fixture",
+  "components": [
+    {
+      "id": "llama-cpp-python",
+      "name": "llama-cpp-python",
+      "version": "0.2.55",
+      "versionLabel": "user-supplied"
+    },
+    {
+      "id": "langflow",
+      "name": "Langflow",
+      "version": "1.0.0",
+      "versionLabel": "user-supplied"
+    },
+    {
+      "id": "llama.cpp",
+      "name": "llama.cpp",
+      "version": "b3400",
+      "versionLabel": "user-supplied"
+    },
+    {
+      "id": "gradio",
+      "name": "Gradio",
+      "version": "4.44.0",
+      "versionLabel": "user-supplied"
+    },
+    {
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "version": "0.3.0",
+      "versionLabel": "user-supplied"
+    }
+  ],
+  "limitations": [
+    "Labelled fixture inventory for advisory matching tests."
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "d351fb47af27f1ec6746675961cea9536f03ea14d05ae3dfa41ea263ce871f6d"
+  }
+}

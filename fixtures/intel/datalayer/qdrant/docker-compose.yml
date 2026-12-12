@@ -1,0 +1,7 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.8.2
+    ports:
+      - "0.0.0.0:6333:6333"
+    volumes:
+      - ./storage:/qdrant/storage

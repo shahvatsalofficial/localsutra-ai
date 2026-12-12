@@ -20,7 +20,7 @@
 
 **LocalSutra AI** is an offline-first command-line tool that answers the questions people ask before running an LLM on their own machine: *Can my computer run this model? Why does it (not) fit? Is my Ollama or llama.cpp server really local? How fast is it on my hardware? What does the report actually prove?*
 
-It needs **no API key, no account and no network** (the only network calls are explicit requests to a service on `127.0.0.1`). It has **zero npm dependencies**. Every result states whether it is *measured*, *estimated*, *reported by the runtime*, *not run* or *unknown*, so you never mistake a guess for a benchmark.
+It needs **no API key, no account and no network by default** (loopback probes stay on `127.0.0.1`; the only intentional outbound path is opt-in `intel --sync` to allow-listed hosts). It has **zero npm dependencies**. Every result states whether it is *measured*, *estimated*, *reported by the runtime*, *not run* or *unknown*, so you never mistake a guess for a benchmark. Intel answers say **“no known issue in bundle dated X”**, never “safe”.
 
 It also ships **20 portable Agent Skills** (`SKILL.md`) for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and OpenCode (with a 100-question routing eval at 92% accuracy), an **offline What-If calculator** on GitHub Pages, and an **independent audit command** that runs 44 adversarial checks against its own safety rules and writes the result as **HTML, Markdown and JSON**.
 
@@ -50,6 +50,16 @@ Install globally if you prefer: `npm install -g localsutra-ai`, then use `locals
 | `sanity` | Opt-in loopback Ollama smoke checks (empty/garbled/loop detection) | Tested on mock servers; no prompt/output stored |
 | `whatif` | RAM/VRAM/GPU/quant/context upgrade comparison + [online offline calculator](https://shahvatsalofficial.github.io/localsutra-ai/whatif.html) | **Estimated** from GPU spec table |
 | `why --report FILE` | Explains where any number in a report came from (label, method, formula, inputs) | Enforced by contract test across 15 report schemas |
+| `intel --status\|--verify\|--import\|--sync` | Signed/sealed offline intel bundle status, air-gap import, allow-listed sync | Only `--sync` may use the network |
+| `inventory` | Local-AI stack inventory + CycloneDX/SPDX SBOM | Offline; no root required |
+| `advisories` | Match installed versions to KEV/EPSS/sourced advisories | Bundle-dated; unknown version = cannot tell |
+| `exposure` | Bind/LAN/compose/K8s/proxy exposure indicators for AI ports | Read-only; optional local `--probe-address` |
+| `scan-model --path` | GGUF/pickle/template/Ollama digest heuristics | Verdict `no_known_bad_pattern` only |
+| `secrets` / `publish-check` | Secret pattern scan + pre-publish filename checks | Never prints secret values |
+| `cloud` | Cloud/WSL/K8s detection + IaC/Docker pattern scan | Offline unless `--metadata` (link-local only) |
+| `datalayer` | RAG/vector/SQL/cache store config exposure checks | Config/socket heuristics; no live DB auth |
+| `supplychain` | Skills/rules/MCP/plugin supply-chain patterns | Pattern detection, not proof of safety |
+| `brief` / `watch` / `ask` | Stack diff, schedule text, offline Q&A from bundle | Watch does not auto-install OS schedules |
 | `probe --runtime ollama\|llama` | Is a loopback Ollama/llama.cpp server up, which models are listed, stable failure codes | Service health only. Inference is *not tested* |
 | `infer --model NAME` | Opt-in timing of a real, already-installed Ollama model (cold vs warm runs, runtime-reported tokens/s) | Prompt and output text are **never stored** (hash only) |
 | `benchmark` | Synthetic CPU loop with median, p95, stdev | Explicitly **not AI inference** |

@@ -1,0 +1,5 @@
+{
+  "notice": "format sample / labelled corpus fixture",
+  "schema": "localsutra.datalayer.fixture.v1",
+  "description": "Planted misconfigurations per data-store family for offline tests only."
+}

@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-01",
+  "notice": "format sample / labelled corpus fixture",
+  "advisories": [
+    {
+      "id": "CVE-2025-3248",
+      "rule": "advisories.pypi.langflow",
+      "package": "langflow",
+      "affectedRange": "<1.0.12",
+      "kev": true,
+      "summary": "Langflow unauthenticated remote code execution (CISA KEV)",
+      "sources": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3248",
+          "retrieved": "2026-12-01"
+        },
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "retrieved": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

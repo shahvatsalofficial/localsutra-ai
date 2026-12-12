@@ -5,7 +5,7 @@
 @@html:trust@@
 
 1. **Read-only by default.** No installs, downloads, driver changes, listening ports or telemetry.
-2. **Loopback only.** One policy function validates every endpoint before any network call.
+2. **Loopback by default.** One policy function validates every runtime endpoint before any network call. The only intentional outbound path is opt-in `intel --sync` to allow-listed hosts (signature and size checked).
 3. **Everything external is untrusted data:** runtime responses, model names, catalogs, `nvidia-smi` text, README content.
 4. **Bounded.** Timeouts, byte caps, run and size limits.
 5. **No fabricated results.** Unknown stays unknown.

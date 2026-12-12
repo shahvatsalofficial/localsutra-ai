@@ -16,9 +16,12 @@ It updates `package.json`, `packages/core/version.mjs`, `.claude-plugin/plugin.j
 
 ## 2. Check
 - `npm test` reports 0 failed; `docs/proof/fuzz-results.json` shows 0 unexpected crashes.
+- `npm run intel:cve-verify` reports `ok: true` (no unsourced CVE-2026-* in shipping fixtures).
 - The audit verdict is not `BLOCKED_UNSAFE`; explain any skipped check.
 - `npm pack --dry-run` lists only intended files.
+- README and Pages show brand assets from `brand/` / `docs/brand/` (synced from the owner brand kit).
 - Read the diff. Look at the built site in a browser if documentation changed.
+- One ClickUp epic per release: do not split a planned epic across multiple npm versions.
 
 ## 3. Merge
 5. Commit, push the branch, open a pull request.

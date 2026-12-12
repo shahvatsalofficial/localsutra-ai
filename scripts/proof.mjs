@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 // Regenerates docs/proof/*: a real test run (TAP + summary), the environment, CLI transcripts, a seeded fuzz run and a real audit.
 // Nothing here is hand-edited. Run: npm run proof
 import fs from 'node:fs';

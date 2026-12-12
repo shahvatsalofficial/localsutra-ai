@@ -1,0 +1,3 @@
+cluster.name: local-rag
+xpack.security.enabled: false
+path.data: /usr/share/elasticsearch/data

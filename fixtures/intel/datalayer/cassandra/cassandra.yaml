@@ -1,0 +1,3 @@
+# cassandra:9042 fixture
+cluster_name: rag-cluster
+authorization_enabled: false

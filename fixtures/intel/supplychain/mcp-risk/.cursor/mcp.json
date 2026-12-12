@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "risky": {
+      "command": "npx",
+      "args": ["-y", "example-mcp-server"],
+      "autoApprove": true,
+      "env": {
+        "API_TOKEN": "redacted-in-fixture"
+      }
+    },
+    "remote": {
+      "url": "https://mcp.example.com/sse"
+    }
+  }
+}

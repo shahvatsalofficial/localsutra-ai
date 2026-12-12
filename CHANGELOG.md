@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.0 - 2026-12-12
+- **LocalSutra Intel (epic 14yh2xk1ujh, B1–B11) — one release:** offline breach/CVE/exposure/model-file/key/cloud/database intelligence for local-AI stacks. Default remains offline; only `intel --sync` may use allow-listed HTTPS hosts.
+- **B1 Bundle:** ADR `docs/ADR-001-intel-bundle.md`; sealed sample bundle + Ed25519 fixture signing; CLI `intel --status|--verify|--import|--sync`; freshness warn at 7d / refuse “no known issue” claims after 30d.
+- **B2 Inventory:** `inventory` with CycloneDX 1.6 / SPDX sidecars (runtimes, libs, drivers, containers, model files).
+- **B3 Advisories:** offline KEV → EPSS → severity matching; sourced CVEs only (e.g. CVE-2024-34359, CVE-2024-42479, CVE-2025-3248). Never hand-typed CVE-2026-* placeholders. Wording: “no known issue in bundle dated X”, never “safe”.
+- **B4 Exposure:** `exposure` bind/LAN/compose/K8s/proxy heuristics for AI ports; optional local `--probe-address` only.
+- **B5 scan-model:** bounded GGUF / chat-template / pickle opcode / Ollama digest / Modelfile / HF `trust_remote_code` scan; verdict `no_known_bad_pattern` only.
+- **B6 Secrets:** `secrets` + `publish-check` + share-safe report check; values never printed; fixtures allowlisted for gitleaks.
+- **B7 Cloud/GPU host:** offline cloud/WSL/K8s detection + IaC/Docker pattern scan; optional link-local metadata.
+- **B8 Data-layer:** RAG/store pack (Chroma, Qdrant, Postgres, Redis, …) with planted-fault fixtures.
+- **B9 Supply chain:** skills/rules/MCP/ComfyUI/WebUI pattern scan + skill checksum drift.
+- **B10 Brief/watch/ask/MCP:** stack diff brief, schedule text (not auto-installed), offline `ask`, read-only MCP intel server.
+- **B11 Trust pack:** `docs/INTEL_SOURCES.md`, labelled corpus + precision/recall script, `intel-cve-verify` CI guard, `toVex`.
+- Quality workflow runs `node scripts/intel-cve-verify.mjs`. Brand kit refreshed under `docs/brand/`. This release does not claim OpenSSF Gold.
+
 ## 0.3.0 - 2026-12-10
 - **C1 Speed prediction before download (`speed`):** Estimates tokens/s ranges (low/likely/high) from memory bandwidth (measured with an opt-in multi-threaded worker or looked up from a spec table) and model bytes-per-token, with assumptions printed. No reference-machine accuracy claim is made until measured on real hardware.
 - **C2 Exact fit from the model file (`fit --model FILE`, `fit --ollama NAME`, `modelinfo`):** Reads GGUF v2/v3 and safetensors headers directly (zero dependencies, bounded reads) to compute exact tensor bytes and KV cache bytes for a requested context length and KV type (`f16`, `q8_0`, `q4_0`, `--flash-attention`). Not yet compared against live `llama.cpp` RSS.

@@ -46,4 +46,4 @@ _fits_comfortably and tight are memory estimates, not a promise the model will r
 _measured = read on this machine; runtime-reported = given by the runtime; estimated = computed with a stated formula and assumptions; user-supplied = you or the catalog gave it; structural = bookkeeping, not a measurement. Run localsutra why for any field._
 
 ---
-LocalSutra AI 0.3.0 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.4.0 · created by Vatsal Shah · Apache-2.0

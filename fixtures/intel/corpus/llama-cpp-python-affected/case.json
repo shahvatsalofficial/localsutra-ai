@@ -1,0 +1,6 @@
+{
+  "id": "llama-cpp-python-affected",
+  "rule": "advisories.pypi.llama-cpp-python",
+  "maturity": "tested",
+  "notice": "format sample / labelled corpus fixture"
+}

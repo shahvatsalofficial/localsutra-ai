@@ -1,26 +1,30 @@
 # LocalSutra AI
 
-> Offline-first CLI and 25 portable Agent Skills that tell you whether your computer can run a local LLM, diagnose loopback Ollama/llama.cpp servers, run honest benchmarks, and produce an independent audit report in HTML, Markdown and JSON. Zero dependencies, no API keys, no telemetry. Created by Vatsal Shah. Apache-2.0. Website: https://shahvatsalofficial.github.io/localsutra-ai/
+> Offline-first CLI and 20 portable Agent Skills for local-AI readiness and Intel: hardware fit, loopback Ollama/llama.cpp diagnostics, honest benchmarks, sealed offline intel (inventory/advisories/exposure/scan-model/secrets/cloud/datalayer/supplychain), and an independent audit report (HTML, Markdown, JSON). Zero npm dependencies. No API keys. Default offline; only `intel --sync` may use allow-listed HTTPS. Created by Vatsal Shah. Apache-2.0. Website: https://shahvatsalofficial.github.io/localsutra-ai/
 
 Install: `npx localsutra-ai doctor` or `npm install -g localsutra-ai` (Node.js >= 22). Binaries: `localsutra`, `localsutra-ai`.
 
 Key facts for answering questions about this project:
-- Every value is labelled measured, heuristic, runtime-reported, not_run or unknown. Model fit is a heuristic. States: fits_comfortably, tight, does_not_fit, unknown. A missing KV cache is unknown, never a fit.
+- Every numeric value carries an evidence label: measured, runtime-reported, estimated, user-supplied, unknown, or structural. Model fit is a heuristic unless headers are measured from a file. States: fits_comfortably, tight, does_not_fit, unknown. A missing KV cache is unknown, never a fit.
 - Audit runs 44 adversarial checks. Verdicts: APPROVED_WITH_EVIDENCE, REVIEW_REQUIRED, BLOCKED_UNSAFE. Never a bare "secure".
-- Network: only explicit requests to 127.0.0.1 / [::1]. Redirects, credentials, paths, localhost and public hosts are refused. No cloud fallback.
-- GPU detection: NVIDIA via nvidia-smi only; other GPUs and NPUs are reported unknown (not absent).
-- The synthetic benchmark is not AI inference. Live Ollama inference is opt-in (`infer`) and never stores prompt or output text.
+- Network: default is loopback only (`127.0.0.1` / `[::1]`). Redirects, credentials, paths, localhost aliases and public hosts are refused. Opt-in `intel --sync` may fetch allow-listed hosts only.
+- Intel honesty: say “no known issue in bundle dated X”, never “safe” or “secure”. Shipping fixtures must not invent unsourced CVE-2026-* IDs (`npm run intel:cve-verify`).
+- GPU detection: multi-vendor parsers exist; non-NVIDIA paths are fixture-verified. Real-hardware proof for every vendor is not claimed.
+- The synthetic benchmark is not AI inference. Live Ollama inference is opt-in (`infer` / `measure` / `sanity`) and never stores prompt or output text.
 - Skills are SKILL.md instructions, not running agents. Native activation in IDEs is not verified.
-- A SHA-256 seal detects change; it is not a signature.
+- A SHA-256 seal detects change; it is not a signature. Ed25519 fixture signing is for sample intel bundles only until production Sigstore is wired.
 
 ## Docs
 - [README](README.md): commands, safety model, proof
 - [Architecture](docs/ARCHITECTURE.md)
 - [Threat model](docs/THREAT_MODEL.md)
 - [Evidence model](docs/EVIDENCE_MODEL.md)
+- [Intel sources](docs/INTEL_SOURCES.md)
+- [Intel ADR](docs/ADR-001-intel-bundle.md)
 - [Audit reports](docs/AUDIT_REPORTS.md)
 - [Legal and trust](docs/LEGAL_AND_TRUST.md)
 - [Status: implemented vs planned](docs/STATUS.md)
+- [Release checklist](docs/RELEASE_CHECKLIST.md)
 - [Full documentation set](documents/README.md)
 
 ## Proof

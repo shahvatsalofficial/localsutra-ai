@@ -1,0 +1,34 @@
+{
+  "notice": "format sample / labelled corpus fixture",
+  "generatedAt": "2026-12-10",
+  "bundleVersion": "fixture-brief-0.1",
+  "source": "fixtures/intel/brief/bundle-sample.json",
+  "advisories": [
+    {
+      "id": "CVE-2024-34359",
+      "product": "llama-cpp-python",
+      "component": "llama-cpp-python",
+      "aliases": ["llama-cpp-python"],
+      "kev": false,
+      "sources": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-34359",
+          "retrieved": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-3248",
+      "product": "langflow",
+      "component": "langflow",
+      "aliases": ["langflow"],
+      "kev": true,
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "retrieved": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

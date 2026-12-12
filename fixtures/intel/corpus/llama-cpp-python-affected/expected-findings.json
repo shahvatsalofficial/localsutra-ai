@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "id": "CVE-2024-34359",
+      "rule": "advisories.pypi.llama-cpp-python",
+      "package": "llama-cpp-python",
+      "version": "0.2.50",
+      "status": "affected"
+    }
+  ]
+}

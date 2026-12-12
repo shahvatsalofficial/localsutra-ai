@@ -1,0 +1,6 @@
+{
+  "id": "langflow-kev-affected",
+  "rule": "advisories.pypi.langflow",
+  "maturity": "trusted",
+  "notice": "format sample / labelled corpus fixture"
+}

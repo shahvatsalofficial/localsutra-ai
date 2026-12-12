@@ -1,0 +1,8 @@
+{
+  "notice": "Format sample / labelled corpus fixture for LocalSutra inventory (B2). Not captured from a real machine.",
+  "expected": {
+    "composeImage": "ollama/ollama",
+    "pythonPackage": "torch",
+    "runtimeId": "ollama"
+  }
+}

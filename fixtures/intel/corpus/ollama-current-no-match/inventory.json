@@ -1,0 +1,12 @@
+{
+  "schema": "localsutra.inventory.v1",
+  "notice": "format sample / labelled corpus fixture",
+  "components": [
+    {
+      "name": "ollama",
+      "type": "runtime",
+      "ecosystem": "vendor",
+      "version": "0.17.1"
+    }
+  ]
+}

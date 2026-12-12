@@ -1,0 +1,161 @@
+{
+  "schema": "localsutra.intel-advisories.v1",
+  "bundleVersion": "2026.12.sample",
+  "generatedAt": "2026-12-10T00:00:00.000Z",
+  "notice": "format sample / labelled corpus fixture",
+  "kev": [
+    {
+      "cveId": "CVE-2025-3248"
+    }
+  ],
+  "epss": [
+    {
+      "cveId": "CVE-2025-3248",
+      "score": 0.91
+    },
+    {
+      "cveId": "CVE-2024-34359",
+      "score": 0.12
+    },
+    {
+      "cveId": "CVE-2024-42479",
+      "score": 0.08
+    }
+  ],
+  "advisories": [
+    {
+      "id": "CVE-2024-34359",
+      "tier": "cve",
+      "components": [
+        "llama-cpp-python"
+      ],
+      "match": {
+        "kind": "pep440",
+        "events": [
+          {
+            "introduced": "0",
+            "fixed": "0.2.72"
+          }
+        ]
+      },
+      "severity": "high",
+      "exploitedInWild": false,
+      "kevListed": false,
+      "epss": 0.12,
+      "fixedIn": [
+        "0.2.72"
+      ],
+      "fixCommand": "pip install -U 'llama-cpp-python>=0.2.72'",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-34359",
+      "sources": [
+        {
+          "url": "https://github.com/advisories/GHSA-3537-4w4x-6f5x",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "summary": "Chat template handling could allow code execution when loading untrusted templates."
+    },
+    {
+      "id": "CVE-2024-42479",
+      "tier": "cve",
+      "components": [
+        "llama.cpp"
+      ],
+      "match": {
+        "kind": "llama-build",
+        "events": [
+          {
+            "introduced": "b0",
+            "fixed": "b5932"
+          }
+        ]
+      },
+      "severity": "medium",
+      "exploitedInWild": false,
+      "kevListed": false,
+      "epss": 0.08,
+      "fixedIn": [
+        "b5932"
+      ],
+      "fixCommand": "Rebuild llama.cpp from vendor release b5932 or newer.",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-42479",
+      "sources": [
+        {
+          "url": "https://osv.dev/vulnerability/GMS-2024-597",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "summary": "RPC server endpoint had a memory safety issue; upgrade llama.cpp build."
+    },
+    {
+      "id": "CVE-2025-3248",
+      "tier": "cve",
+      "components": [
+        "langflow"
+      ],
+      "match": {
+        "kind": "semver",
+        "events": [
+          {
+            "introduced": "0",
+            "fixed": "1.0.19"
+          }
+        ]
+      },
+      "severity": "critical",
+      "exploitedInWild": true,
+      "kevListed": true,
+      "epss": 0.91,
+      "fixedIn": [
+        "1.0.19"
+      ],
+      "fixCommand": "pip install -U langflow>=1.0.19",
+      "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-3248",
+      "sources": [
+        {
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search=CVE-2025-3248",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "summary": "Unauthenticated code execution; listed in CISA KEV."
+    }
+  ],
+  "vendorNotes": [
+    {
+      "id": "llama-cpp-gguf-parser-2026-05-15",
+      "tier": "vendor-no-cve",
+      "components": [
+        "llama.cpp"
+      ],
+      "match": {
+        "kind": "llama-build",
+        "events": [
+          {
+            "introduced": "b0",
+            "last_affected": "b4000"
+          }
+        ]
+      },
+      "severity": "medium",
+      "exploitedInWild": false,
+      "kevListed": false,
+      "epss": null,
+      "fixedIn": [],
+      "fixCommand": "Track llama.cpp vendor releases and rebuild; no CVE id assigned yet.",
+      "link": "https://github.com/ggerganov/llama.cpp/security/advisories",
+      "sources": [
+        {
+          "url": "https://github.com/ggerganov/llama.cpp/security/advisories",
+          "retrieved": "2026-12-10"
+        }
+      ],
+      "summary": "Vendor GGUF parser hardening advisory without CVE id yet."
+    }
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "233a2ee38144196998622f81b1ea70187127f6bdf35eb0cb2c22b74c6ecf1f7d"
+  }
+}

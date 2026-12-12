@@ -1,0 +1,6 @@
+{
+  "id": "ollama-current-no-match",
+  "rule": "advisories.ollama.runtime",
+  "maturity": "experimental",
+  "notice": "format sample / labelled corpus fixture"
+}

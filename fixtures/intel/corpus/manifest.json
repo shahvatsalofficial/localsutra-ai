@@ -1,0 +1,10 @@
+{
+  "schema": "localsutra.intel-corpus-manifest.v1",
+  "notice": "Labelled corpus fixture for advisory matching evaluation. Format samples only unless a case states otherwise.",
+  "cases": [
+    "llama-cpp-python-affected",
+    "llama-cpp-python-fixed",
+    "langflow-kev-affected",
+    "ollama-current-no-match"
+  ]
+}

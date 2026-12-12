@@ -1,6 +1,6 @@
 # User Guide
 
-LocalSutra AI is a command-line tool. You need **Node.js 22 or newer** and nothing else: no account, no API key and no network connection.
+LocalSutra AI is a command-line tool. You need **Node.js 22 or newer** and nothing else: no account, no API key. It stays offline by default. The only intentional outbound path is opt-in `localsutra intel --sync` to allow-listed hosts; air-gapped hosts use `intel --import FILE`.
 
 > **Three commands to start:** `npx localsutra-ai doctor`, then `npx localsutra-ai fit --catalog catalog.json`, then `npx localsutra-ai audit --out my-audit`. Want examples first? See [Real-world scenarios](14-real-world-scenarios.html).
 

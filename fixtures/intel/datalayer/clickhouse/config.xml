@@ -1,0 +1,3 @@
+<clickhouse>
+  <send_anonymous_usage_info>1</send_anonymous_usage_info>
+</clickhouse>

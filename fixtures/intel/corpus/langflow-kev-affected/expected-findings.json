@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "id": "CVE-2025-3248",
+      "rule": "advisories.pypi.langflow",
+      "package": "langflow",
+      "version": "1.0.0",
+      "status": "affected"
+    }
+  ]
+}

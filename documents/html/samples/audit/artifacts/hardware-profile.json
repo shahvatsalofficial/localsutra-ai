@@ -8,12 +8,34 @@
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 1133002752,
+    "freeRamBytes": 4304748544,
     "memorySource": "os.freemem",
-    "systemMemoryBytesEstimate": 32634478592,
+    "systemMemoryBytesEstimate": 29462732800,
     "gpu": {
-      "status": "unknown",
-      "reason": "No supported GPU probe found (tried nvidia-smi, rocm-smi, amd-smi, xpu-smi, sycl-ls, vulkaninfo, sysctl/system_profiler, Windows CIM; none was on PATH).",
+      "status": "detected",
+      "source": "vulkaninfo",
+      "devices": [
+        {
+          "vendor": "intel",
+          "name": "Intel(R) Graphics",
+          "vramBytes": null,
+          "freeVramBytes": null,
+          "driver": "101.6874",
+          "label": "runtime-reported",
+          "index": 0,
+          "deviceType": "integrated",
+          "apiVersion": "1.4.312"
+        }
+      ],
+      "vramBytes": null,
+      "freeVramBytes": null,
+      "totals": {
+        "deviceCount": 1,
+        "vramBytes": null,
+        "freeVramBytes": null,
+        "vramComplete": false,
+        "label": "unknown"
+      },
       "probes": [
         {
           "tool": "nvidia-smi",
@@ -37,7 +59,7 @@
         },
         {
           "tool": "vulkaninfo",
-          "result": "failed_or_empty"
+          "result": "parsed"
         },
         {
           "tool": "powershell",
@@ -55,7 +77,7 @@
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 155554402304,
+      "freeBytes": 155428429824,
       "scope": "working directory volume"
     },
     "tools": {
@@ -79,6 +101,6 @@
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "02053a5394488d30c143252908b6c40af9e2200e96c6156efb84c4bbab2b6102"
+    "sha256": "62e25cbf331e6b5b1000bf381b51a461ba70193146ebaf28f65348a5f2251434"
   }
 }
