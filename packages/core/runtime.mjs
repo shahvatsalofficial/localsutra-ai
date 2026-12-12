@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 import {assert, safeUrl, redact, seal, summary, number, hash, cleanText} from './util.mjs';
 
 const PORTS = {ollama: 11434, llama: 8080};

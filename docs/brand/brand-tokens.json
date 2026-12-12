@@ -1,0 +1,19 @@
+{
+ "name": "LocalSutra AI brand tokens",
+ "version": "1.0",
+ "color": {
+  "indigo": "#2B3A9E",
+  "violet": "#4F55D6",
+  "sky": "#C4D2FF",
+  "glow": "#9DB0FF",
+  "ink": "#14161F",
+  "paper": "#F7F8FC",
+  "deep": "#0E1120",
+  "fog": "#EDEFF9"
+ },
+ "gradient": "linear-gradient(135deg,#2B3A9E,#4F55D6)",
+ "font": {
+  "display": "Inter",
+  "fallback": "system-ui,-apple-system,'Segoe UI',sans-serif"
+ }
+}

@@ -1,0 +1,6 @@
+# sqlite-vec embeddings file (fixture)
+services:
+  vecdb:
+    image: nouchka/sqlite3:latest
+    volumes:
+      - ./embeddings.sqlite:/data/embeddings.sqlite

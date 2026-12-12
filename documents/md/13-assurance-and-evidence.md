@@ -25,7 +25,7 @@ node packages/cli/index.mjs verify --report examples/audit/audit-report.json
 | Files unchanged | [SHA256SUMS.txt](test-results/SHA256SUMS.txt) | `sha256sum -c` style comparison |
 | Runs on 3 OS families | GitHub Actions matrix | Actions tab (not asserted here) |
 | No dependencies | `package.json` | `npm ls --all` |
-| No network beyond loopback | code: only `fetch` calls in `core/runtime.mjs` go through `safeUrl` | read the file; audit A01-A03 |
+| Network loopback by default | runtime `fetch` goes through `safeUrl`; only opt-in `intel --sync` may use allow-listed hosts | read the files; audit A01-A03; `intel:cve-verify` |
 
 ## Independent-auditor view
 Questions an auditor would ask, with honest answers:

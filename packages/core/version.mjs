@@ -1,2 +1,4 @@
-export const VERSION = '0.3.0';
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
+export const VERSION = '0.4.0';
 export const TOOL = 'LocalSutra AI';

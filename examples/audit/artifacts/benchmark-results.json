@@ -12,12 +12,12 @@
   "statistics": {
     "wallMs": {
       "samples": 5,
-      "mean": 0.51078,
-      "median": 0.4085,
-      "p95": 0.8029,
-      "min": 0.3315,
-      "max": 0.8029,
-      "stdev": 0.21615127110428936
+      "mean": 0.6103999999999999,
+      "median": 0.4305,
+      "p95": 1.057,
+      "min": 0.3979,
+      "max": 1.057,
+      "stdev": 0.29420497106609195
     },
     "cpuUserMs": {
       "samples": 5,
@@ -30,48 +30,48 @@
     },
     "rssBytes": {
       "samples": 5,
-      "mean": 74388275.2,
-      "median": 74399744,
-      "p95": 74399744,
-      "min": 74342400,
-      "max": 74399744,
-      "stdev": 25645.01642034959
+      "mean": 76618956.8,
+      "median": 76627968,
+      "p95": 76627968,
+      "min": 76582912,
+      "max": 76627968,
+      "stdev": 20149.655758846104
     }
   },
   "samples": [
     {
-      "wallMs": 0.8029,
+      "wallMs": 1.057,
       "cpuUserMs": 0,
-      "cpuSystemMs": 15,
-      "processRssBytes": 74342400,
+      "cpuSystemMs": 0,
+      "processRssBytes": 76582912,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.6771,
+      "wallMs": 0.7674,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 74399744,
+      "processRssBytes": 76627968,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.4085,
+      "wallMs": 0.3992,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 74399744,
+      "processRssBytes": 76627968,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3315,
+      "wallMs": 0.3979,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 74399744,
+      "processRssBytes": 76627968,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3339,
+      "wallMs": 0.4305,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 74399744,
+      "processRssBytes": 76627968,
       "checksum": 35980960
     }
   ],
@@ -86,6 +86,6 @@
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "ca92162b1d364e9eb79c064208c2d478c71626f21aaa81fec37999abfaaa7903"
+    "sha256": "a664be1bb0e4bdcd9c419534a96ceffd08eb763756a00b337d7e2d5034392d30"
   }
 }

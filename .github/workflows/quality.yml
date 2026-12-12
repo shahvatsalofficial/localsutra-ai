@@ -36,6 +36,15 @@ jobs:
           node-version: '24'
       - name: Every module parses
         run: git ls-files -z '*.mjs' | xargs -0 -n1 node --check
+      - name: SPDX Apache-2.0 headers on packages and scripts
+        run: |
+          missing=$(git ls-files 'packages/**/*.mjs' 'scripts/*.mjs' | while read -r f; do
+            head -n 2 "$f" | grep -q 'SPDX-License-Identifier: Apache-2.0' || echo "$f"
+          done)
+          if [ -n "$missing" ]; then echo "Missing SPDX header:"; echo "$missing"; exit 1; fi
+          echo "SPDX headers present"
+      - name: Intel CVE rows must carry sources
+        run: node scripts/intel-cve-verify.mjs
       - name: Tests with coverage floors
         run: npm run coverage
   evidence:
@@ -83,7 +92,7 @@ jobs:
           npm pack --dry-run --json > pack.json
           node -e '
             const files = require("./pack.json")[0].files.map(f => f.path);
-            const bad = files.filter(f => /(^|\/)(\.env$|\.npmrc$|id_rsa|steering\/|tests\/|\.tmp\/)|\.(pem|key)$/.test(f));
+            const bad = files.filter(f => /(^|\/)(\.npmrc$|id_rsa|steering\/|tests\/|\.tmp\/|.*private.*\.(pem|key)$)|(^|\/)\.env$/.test(f) && !/^fixtures\/intel\/secrets\/\.env$/.test(f));
             const p = require("./package.json");
             const deps = Object.keys({...p.dependencies, ...p.devDependencies, ...p.optionalDependencies, ...p.peerDependencies});
             if (bad.length || deps.length) { console.error({bad, deps}); process.exit(1); }

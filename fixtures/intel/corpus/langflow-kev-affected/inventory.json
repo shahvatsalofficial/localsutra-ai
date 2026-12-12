@@ -1,0 +1,12 @@
+{
+  "schema": "localsutra.inventory.v1",
+  "notice": "format sample / labelled corpus fixture",
+  "components": [
+    {
+      "name": "langflow",
+      "type": "application",
+      "ecosystem": "pypi",
+      "version": "1.0.0"
+    }
+  ]
+}

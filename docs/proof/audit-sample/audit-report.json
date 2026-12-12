@@ -1,7 +1,7 @@
 {
   "schema": "localsutra.audit.v1",
-  "toolVersion": "0.3.0",
-  "recordedAt": "2026-12-10T17:24:31.154Z",
+  "toolVersion": "0.4.0",
+  "recordedAt": "2026-12-12T20:45:11.015Z",
   "verdict": "APPROVED_WITH_EVIDENCE",
   "verdictRule": "BLOCKED_UNSAFE if any safety-gate check fails; REVIEW_REQUIRED if every check passed but some were skipped on this host; APPROVED_WITH_EVIDENCE if all ran and passed. Even then this is evidence for a human reviewer, not certification, and live model inference is always listed as not tested.",
   "environment": {
@@ -330,7 +330,7 @@
   "samples": [
     {
       "capability": "Hardware profile (this host)",
-      "result": "win32/x64, 14 logical CPUs, GPU unknown"
+      "result": "win32/x64, 14 logical CPUs, GPU detected"
     },
     {
       "capability": "Model fit (fixture host, 8 GB free RAM, synthetic catalog)",
@@ -342,7 +342,7 @@
     },
     {
       "capability": "Synthetic CPU benchmark (not AI)",
-      "result": "5 runs, median 0.27 ms, stdev 0.10 ms"
+      "result": "5 runs, median 0.86 ms, stdev 1.06 ms"
     },
     {
       "capability": "Privacy boundary",
@@ -391,15 +391,15 @@
   ],
   "canonicalVersion": 1,
   "artifacts": {
-    "artifacts/hardware-profile.json": "22241d97f017d250ec3b32f5ef99e8c20450cdeb1a2f15dec775fb9bf3095a1c",
+    "artifacts/hardware-profile.json": "2b1a63c4b2e44f5bbc3d4e2802c5b67ed0e1b1f549a9766ec51256bb34f44715",
     "artifacts/model-fit-report.json": "8598860fc03070defb14d8a91a6f053f936fa1736691ae01962679df9c49a7dd",
-    "artifacts/runtime-diagnostics.json": "abd9cd225e7702eacdae5fb34d3de79b62ee4720462bb1a4f5b41917b9f57d0b",
-    "artifacts/benchmark-results.json": "e850fe82f8bee9f1d0da94ceff8dd87a915413b9608d4c3f414bd9416cf4d4e7",
+    "artifacts/runtime-diagnostics.json": "888a64d8a354fa2bd49bf81f742504e513bc366eb205e2a1f12228e1ad05bf5a",
+    "artifacts/benchmark-results.json": "6d4dd32b3d70641137f54de477396e9d94fa8e81c5deef9341270110baa5e453",
     "artifacts/privacy-check.json": "1fa52c673672c9bb5f925d2e1ee93fa14d1fa816a34561361bfe9d4afbedad4b"
   },
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "60ac9fd76e7acf34abed593890069f8888cf956d63184c73f52df358118b9118"
+    "sha256": "5089510c50c76a6c3afe28e5fb6e58bbd2e157bbaacf20b77cf1d754f7783f6c"
   }
 }

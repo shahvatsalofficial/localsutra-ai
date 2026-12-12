@@ -1,0 +1,28 @@
+{
+  "schema": "localsutra.inventory.v1",
+  "generatedAt": "2026-12-10T12:00:00.000Z",
+  "notice": "format sample / labelled corpus fixture",
+  "components": [
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "version": null,
+      "versionLabel": "unknown"
+    },
+    {
+      "id": "flowise",
+      "name": "Flowise",
+      "version": "unknown",
+      "versionLabel": "unknown"
+    }
+  ],
+  "limitations": [
+    "Unknown versions must report cannot tell, never safe."
+  ],
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "1962d38fac3c8f7f0d637691cddd23721aa126dff29c43bf9c6fcdb0f29cbd90"
+  }
+}

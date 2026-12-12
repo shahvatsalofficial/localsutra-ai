@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';

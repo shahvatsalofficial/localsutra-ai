@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 import http from 'node:http';
 import {createHmac, randomBytes, timingSafeEqual} from 'node:crypto';
 import {chmod, writeFile} from 'node:fs/promises';

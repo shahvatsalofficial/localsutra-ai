@@ -1,0 +1,5 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.1
+    environment:
+      SEND_ANONYMOUS_USAGE_INFO: "true"

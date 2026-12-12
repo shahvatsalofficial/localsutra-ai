@@ -1,0 +1,3 @@
+LocalSutra intel bundle fixture
+CVE rows are format samples with public source URLs; empty sections are intentional.
+Signing uses committed Ed25519 TEST keys (fixture-ed25519-1) only.

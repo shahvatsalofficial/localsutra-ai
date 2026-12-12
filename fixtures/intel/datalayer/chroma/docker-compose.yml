@@ -1,0 +1,10 @@
+# format sample — not a production stack
+services:
+  chroma:
+    image: chromadb/chroma:0.4.24
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      ANONYMIZED_TELEMETRY: "TRUE"
+      CHROMA_SERVER_AUTH_CREDENTIALS: ""
+      PERSIST_DIRECTORY: /data/chroma

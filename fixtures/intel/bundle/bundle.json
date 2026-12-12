@@ -1,0 +1,88 @@
+{
+  "schema": "localsutra.intel-bundle.v1",
+  "bundleVersion": "2026.12.1-fixture",
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "signingKeyId": "fixture-ed25519-1",
+  "notice": "format sample / labelled corpus fixture — not a live CVE feed",
+  "sources": [
+    {
+      "name": "OSV",
+      "licence": "CC-BY-4.0",
+      "url": "https://osv.dev/"
+    },
+    {
+      "name": "CISA KEV catalog",
+      "licence": "US Government work",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "data": {
+    "osv": {
+      "records": [
+        {
+          "id": "CVE-2024-34359",
+          "modified": "2024-04-16T00:00:00Z",
+          "summary": "llama-cpp-python chat template injection (fixture row — verify OSV before production use)",
+          "affected": [
+            {
+              "package": {
+                "ecosystem": "PyPI",
+                "name": "llama-cpp-python"
+              },
+              "ranges": [
+                {
+                  "type": "ECOSYSTEM",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "0.2.72"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://osv.dev/vulnerability/PYSEC-2024-174",
+              "retrieved": "2026-12-01"
+            },
+            {
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-34359",
+              "retrieved": "2026-12-01"
+            }
+          ]
+        }
+      ]
+    },
+    "kev": {
+      "entries": []
+    },
+    "epss": {
+      "scores": []
+    },
+    "eol": {
+      "products": []
+    },
+    "rules": {
+      "packs": [
+        {
+          "id": "localsutra.fixture",
+          "maturity": "experimental",
+          "rules": []
+        }
+      ]
+    },
+    "modelHashes": {
+      "hashes": []
+    }
+  },
+  "canonicalVersion": 1,
+  "evidence": {
+    "algorithm": "sha256",
+    "canonicalVersion": 1,
+    "sha256": "025c0e898ba61533a92c16565b90328ad021174eb79f17cc58fe5f466af32aab"
+  }
+}

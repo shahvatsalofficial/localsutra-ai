@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-01",
+  "notice": "format sample / labelled corpus fixture — advisory ranges are illustrative only",
+  "advisories": [
+    {
+      "id": "CVE-2024-42479",
+      "rule": "advisories.llamacpp.rpc",
+      "package": "llama.cpp",
+      "affectedRange": "<b4000",
+      "summary": "llama.cpp RPC server issue (illustrative corpus row)",
+      "sources": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-42479",
+          "retrieved": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

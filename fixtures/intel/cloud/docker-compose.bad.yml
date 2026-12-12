@@ -1,0 +1,15 @@
+services:
+  ollama:
+    image: ollama/ollama
+    privileged: true
+    network_mode: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+    ports:
+      - "11434:11434"
+      - "0.0.0.0:7860:7860"
+    environment:
+      OLLAMA_HOST: 0.0.0.0

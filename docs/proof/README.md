@@ -4,15 +4,15 @@ Regenerate: `npm run proof`. These files are machine output, not hand-written.
 
 | Field | Value |
 |---|---|
-| Tool | localsutra-ai 0.3.0 |
+| Tool | localsutra-ai 0.4.0 |
 | Node / platform | v24.15.0 · win32/x64 |
-| Recorded | 2026-12-10T17:25:19.144Z |
-| Tests | 428 |
-| Passed | 423 |
-| Failed | 2 |
-| Skipped | 3 |
+| Recorded | 2026-12-12T20:44:29.342Z |
+| Tests | 685 |
+| Passed | 681 |
+| Failed | 0 |
+| Skipped | 4 |
 | Fuzz | 9500 hostile inputs, 0 unexpected crashes |
-| Audit sample exit code | 1 |
+| Audit sample exit code | 0 |
 
 Files: `test-run.tap`, `environment.json`, `fuzz-results.json`, `cli-*.txt`, `audit-sample/` (real JSON + MD + HTML audit), `SHA256SUMS.txt`.
 

@@ -1,0 +1,87 @@
+{
+  "notice": "format sample / labelled corpus fixture",
+  "schema": "localsutra.intel-stack.v1",
+  "recordedAt": "2026-12-10T00:00:00.000Z",
+  "bundleDate": "2026-12-10",
+  "bundleSource": "fixtures/intel/brief/bundle-sample.json",
+  "advisories": {
+    "findings": [
+      {
+        "id": "GHSA-OLLAMA-2024-EXAMPLE",
+        "component": "ollama",
+        "kev": false,
+        "source": "https://github.com/advisories/example",
+        "label": "structural"
+      },
+      {
+        "id": "CVE-2024-34359",
+        "component": "llama-cpp-python",
+        "kev": false,
+        "source": "https://nvd.nist.gov/vuln/detail/CVE-2024-34359",
+        "label": "structural"
+      },
+      {
+        "id": "CVE-2025-NEW-ADVISORY",
+        "component": "ollama",
+        "kev": false,
+        "source": "https://osv.dev/list/example",
+        "label": "structural"
+      },
+      {
+        "id": "CVE-2025-KEV-NEW",
+        "component": "langflow",
+        "kev": true,
+        "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "label": "structural"
+      },
+      {
+        "id": "CVE-2024-KEV-UPGRADE",
+        "component": "open-webui",
+        "kev": true,
+        "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "label": "structural"
+      }
+    ]
+  },
+  "inventory": {
+    "components": [
+      {
+        "id": "python-3.8",
+        "name": "Python",
+        "version": "3.8.10",
+        "eolDate": "2024-10-07",
+        "label": "user-supplied"
+      },
+      {
+        "id": "llama-cpp-python",
+        "name": "llama-cpp-python",
+        "version": "0.2.50",
+        "label": "user-supplied"
+      },
+      {
+        "id": "legacy-ui",
+        "name": "legacy-ui",
+        "version": "1.0.0",
+        "eolDate": "2026-12-05",
+        "label": "user-supplied"
+      }
+    ],
+    "models": [
+      {
+        "id": "models/demo.gguf",
+        "path": "models/demo.gguf",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "label": "measured"
+      }
+    ]
+  },
+  "exposure": {
+    "listeners": [
+      {
+        "address": "127.0.0.1",
+        "port": 11434,
+        "label": "runtime-reported"
+      }
+    ]
+  }
+}

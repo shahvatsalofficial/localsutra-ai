@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 // Cross-platform test runner: cmd.exe does not expand shell globs on older Node versions.
 import fs from 'node:fs';
 import path from 'node:path';

@@ -306,7 +306,9 @@ test('runTool is bounded, shell-free and returns null on any failure', () => {
   assert.equal(G.runTool('bad name; rm', []), null);
   assert.equal(G.runTool(5, []), null);
   assert.equal(G.runTool('node', 'nope'), null);
-  assert.equal(G.runTool('node', ['-p', '1+1'], {timeoutMs: 30000}).trim(), '2');
+  const out = G.runTool('node', ['-p', '1+1'], {timeoutMs: 30000});
+  assert.ok(out !== null, 'node -p should succeed with extended timeout');
+  assert.equal(out.trim(), '2');
 });
 
 // ---- orchestration

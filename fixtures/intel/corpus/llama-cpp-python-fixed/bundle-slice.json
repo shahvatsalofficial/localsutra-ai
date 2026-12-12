@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-01",
+  "notice": "format sample / labelled corpus fixture",
+  "advisories": [
+    {
+      "id": "CVE-2024-34359",
+      "rule": "advisories.pypi.llama-cpp-python",
+      "package": "llama-cpp-python",
+      "affectedRange": "<0.2.72",
+      "summary": "Chat template injection in llama-cpp-python before 0.2.72",
+      "sources": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-34359",
+          "retrieved": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

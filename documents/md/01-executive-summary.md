@@ -1,6 +1,6 @@
 # Executive Summary
 
-**LocalSutra AI** {{VERSION}} is an open-source (Apache-2.0), offline-first command-line tool that tells people whether their own computer can run a large language model, whether their local Ollama or llama.cpp server really is local, and how fast an installed model runs. Its promise: *Know your hardware. Choose your model. Keep AI local.*
+**LocalSutra AI** {{VERSION}} is an open-source (Apache-2.0), offline-first command-line tool that tells people whether their own computer can run a large language model, whether their local Ollama or llama.cpp server really is local, how fast an installed model runs, and what the sealed LocalSutra Intel bundle knows about inventory, advisories, exposure, model files, secrets, cloud hosts, data stores and agent supply chains. Its promise: *Know your hardware. Choose your model. Keep AI local.* It never says “safe”; Intel answers say “no known issue in bundle dated X”.
 
 ## The problem
 People who want to run AI locally for privacy, cost or learning face four guesses: will this model fit, what do I need to install, is my setup really private, and how fast will it be. Existing answers are scattered forum posts and calculators that present estimates as facts.

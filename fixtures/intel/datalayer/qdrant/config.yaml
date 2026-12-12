@@ -1,0 +1,5 @@
+# qdrant storage config (fixture)
+storage:
+  disk:
+    path: /qdrant/storage
+tls: false

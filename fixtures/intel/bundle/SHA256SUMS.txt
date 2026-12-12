@@ -1,0 +1,3 @@
+# integrity seal not identity — hash list for fixture bundle
+776b61c04864522bbdae470a1fd818a3bd35bb2e01ff4761edf0121e00294a0d  bundle.json
+80a2768b0b1eff6228c04076619084295b03768c3f37d22408b8263f4059d486  bundle.sig

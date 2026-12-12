@@ -1,0 +1,8 @@
+# faiss local index volume (fixture)
+services:
+  indexer:
+    image: alpine:3.19
+    volumes:
+      - ./indexes/docs.faiss:/indexes/docs.faiss
+    environment:
+      FAISS_INDEX_PATH: /indexes/docs.faiss

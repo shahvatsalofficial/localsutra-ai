@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 import path from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {readdirSync} from 'node:fs';

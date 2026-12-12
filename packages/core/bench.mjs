@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 import {assert, number, seal, summary} from './util.mjs';
 
 // Deterministic integer workload. It is NOT AI inference and says nothing about tokens per second.

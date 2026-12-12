@@ -20,13 +20,14 @@ const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const SAFE_NAME = /^[\x20-\x7E]{1,120}$/;
 const NA = /^(\[?N\/A\]?|\[?Not Supported\]?|\[?Unknown Error\]?)$/i;
 
-// The single runner. Fixed argv, no shell, 4 s timeout, bounded output, no console window.
-export function runTool(file, args = []) {
+// The single runner. Fixed argv, no shell, bounded output, no console window. Default timeout 4 s.
+export function runTool(file, args = [], opts = {}) {
   try {
     if (typeof file !== 'string' || !/^[A-Za-z0-9._-]{1,40}$/.test(file) || !Array.isArray(args)) return null;
     // Test and CI speed-up only: a cold PowerShell costs 2 to 4 s per probe on Windows. Never set by the CLI itself.
     if (process.env.LOCALSUTRA_SKIP_SLOW_PROBES === '1' && /^powershell/i.test(file)) return null;
-    return execFileSync(file, args.map(String), {timeout: 4000, encoding: 'utf8', windowsHide: true, maxBuffer: 262144, stdio: ['ignore', 'pipe', 'ignore']});
+    const timeout = Number.isFinite(opts?.timeoutMs) && opts.timeoutMs > 0 ? Math.min(opts.timeoutMs, 60000) : 4000;
+    return execFileSync(file, args.map(String), {timeout, encoding: 'utf8', windowsHide: true, maxBuffer: 262144, stdio: ['ignore', 'pipe', 'ignore']});
   } catch { return null; }
 }
 

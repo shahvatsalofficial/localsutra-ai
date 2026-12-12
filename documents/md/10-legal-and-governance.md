@@ -22,7 +22,7 @@ Each model has its own license and use restrictions. LocalSutra does not check, 
 Third-party names are used only to describe compatibility. "LocalSutra" has not been trademark-cleared; the GitHub and npm names were unused on 2026-11-16, which is not legal clearance.
 
 ## Privacy and data protection
-No telemetry, no accounts, no network beyond loopback. Reports may contain machine details and model names; the user controls storage and sharing. No compliance certification (GDPR, SOC 2, HIPAA) is claimed.
+No telemetry, no accounts. Network stays loopback by default; only opt-in `intel --sync` may reach allow-listed hosts. Reports may contain machine details and model names; the user controls storage and sharing. No compliance certification (GDPR, SOC 2, HIPAA) and no OpenSSF Gold badge are claimed unless separately earned.
 
 ## Honest-claims policy
 No guarantees that a model will run, that a setup is private or air-gapped, or that skills work in a given IDE unless verified. No testimonials or adoption numbers.

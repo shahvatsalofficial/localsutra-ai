@@ -1,0 +1,8 @@
+# notice: format sample / labelled corpus fixture
+services:
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    environment:
+      OLLAMA_HOST: 127.0.0.1:11434
