@@ -55,7 +55,8 @@ test('compose and lockfile parsers read planted stack', () => {
   assert.ok(compose.some(c => c.name === 'ollama/ollama'));
   const lock = parsePackageLockPackages(fs.readFileSync(path.join(STACK, 'package-lock.json'), 'utf8'));
   assert.equal(lock.ok, true);
-  assert.ok(lock.packages.some(p => p.name === 'langchain' && p.aiRelevant));
+  assert.ok(lock.packages.some(p => p.name === 'ollama' && p.aiRelevant));
+  assert.ok(lock.packages.some(p => p.name === '@xenova/transformers' && p.aiRelevant));
 });
 
 test('Ollama loopback version JSON parser is bounded', () => {
@@ -95,7 +96,8 @@ test('inventoryHost on fixture stack with injectable exec/commands/fs', async ()
   assert.ok(verifySeal(inv));
   assert.equal(inv.summary.composeImages, 2);
   assert.ok(inv.python.packages.some(p => p.name === 'torch'));
-  assert.ok(inv.node.packages.some(p => p.name === 'langchain'));
+  assert.ok(inv.node.packages.some(p => p.name === 'ollama'));
+  assert.ok(inv.python.packages.some(p => p.name === 'langchain'));
   assert.ok(inv.runtimes.some(r => r.id === 'ollama' && r.version === '0.5.7'));
   assert.ok(inv.models.artifacts.some(m => m.fileName === 'tiny.gguf'));
   const cdx = toCycloneDx(inv);
