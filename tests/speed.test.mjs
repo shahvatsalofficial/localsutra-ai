@@ -67,7 +67,13 @@ test('measureBandwidth time guard aborts', async () => {
   await assert.rejects(measureBandwidth({bytes: 64 * MB, threads: 1, maxSeconds: 1, now: () => (t2 += 100), runWorker: fakeWorker(), freemem: freeOk}), /aborted/);
 });
 
-test('measureBandwidth real worker thread, 8 MB, 1 thread', async () => {
+const bandwidthHost = () => os.freemem() >= 8 * MB + 256 * MB;
+
+test('measureBandwidth real worker thread, 8 MB, 1 thread', async (t) => {
+  if (!bandwidthHost()) {
+    t.skip('free memory is below the 256 MiB reserve plus the 8 MiB buffer');
+    return;
+  }
   const r = await measureBandwidth({bytes: 8 * MB, threads: 1, rounds: 1});
   assert.ok(r.totalGBs.median > 0);
   assert.equal(r.threads, 1);
@@ -360,7 +366,11 @@ test('CLI speed: model info from fake inspectModel and GPU profile', async () =>
   }
 });
 
-test('CLI speed: default inspectModel loader is lazy and total; real run', async () => {
+test('CLI speed: default inspectModel loader is lazy and total; real run', async (t) => {
+  if (!bandwidthHost()) {
+    t.skip('free memory is below the 256 MiB reserve plus the 8 MiB buffer');
+    return;
+  }
   const d = tmp();
   const oldHome = process.env.LOCALSUTRA_HOME;
   process.env.LOCALSUTRA_HOME = d;

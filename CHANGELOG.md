@@ -9,6 +9,7 @@
 - **Words:** canonical 15-question FAQ (`docs/faq-source.md`), help center with offline search and FAQPage JSON-LD, role guides, troubleshooting, and `docs/error-catalogue.json` (17 codes from probe/measure and diagnose). `packages/core/errors.mjs` is not in this repo, so there are no `LS-E` rows.
 - **Brand:** asset index, real CLI recordings, `docs/brand.md`. Action branding color is the named color `purple` because Actions reject a hex; Indigo `#2B3A9E` stays the brand token. Issue and pull request templates use the light/dark lockup.
 - **Not claimed:** OpenSSF Gold, a Lighthouse score, a five-person outside test, or a GitHub Settings social-preview upload (the 1280×640 PNG is in the repo; the Settings screen is an owner step). `audit --help` is not a flag; the command exits 2 with `Unknown option --help.`
+- Live bandwidth tests skip when free memory is below the 256 MiB reserve plus the buffer. The command still refuses that run with `Not enough free memory for this bandwidth test. Lower --megabytes.` GitHub macOS runners hit that limit.
 
 ## 0.4.0 - 2026-12-12
 - **LocalSutra Intel (epic 14yh2xk1ujh, B1–B11) — one release:** offline breach/CVE/exposure/model-file/key/cloud/database intelligence for local-AI stacks. Default remains offline; only `intel --sync` may use allow-listed HTTPS hosts.
