@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 - 2026-12-13
+- **New look and feel (epic 14yh2xk1ujk, one release):** README, GitHub Pages, HTML reports, and brand surfaces. Not split across versions.
+- **README:** light and dark logo via `<picture>`, promise line, Personal / Team / Air-gap path cards, links to the what-if calculator, `docs/brand.md` and `docs/faq-source.md`. Clone commands use `packages/cli/index.mjs` (there is no `bin/localsutra.mjs`).
+- **Pages:** Auto / Light / Dark / Mix theme, `/brand` and `/help`, three-path guide, mobile bottom nav, web manifest, Open Graph image, `SoftwareApplication` JSON-LD on the home page only. Role guides, troubleshooting and error codes are in the docs nav.
+- **Reports:** verdict hero, print CSS, brand colors, fluid layout near 390px. HTML share view redacts home paths, user directories, IP addresses, host-like names, model filenames and loopback endpoints. `renderHtml(report, {shareSafe: false})` keeps local detail. JSON shape unchanged.
+- **CLI:** two-line ASCII mark (`L` / `o`) only when stdout is a TTY, `NO_COLOR` is unset, and the output is not `--json`.
+- **Words:** canonical 15-question FAQ (`docs/faq-source.md`), help center with offline search and FAQPage JSON-LD, role guides, troubleshooting, and `docs/error-catalogue.json` (17 codes from probe/measure and diagnose). `packages/core/errors.mjs` is not in this repo, so there are no `LS-E` rows.
+- **Brand:** asset index, real CLI recordings, `docs/brand.md`. Action branding color is the named color `purple` because Actions reject a hex; Indigo `#2B3A9E` stays the brand token. Issue and pull request templates use the light/dark lockup.
+- **Not claimed:** OpenSSF Gold, a Lighthouse score, a five-person outside test, or a GitHub Settings social-preview upload (the 1280×640 PNG is in the repo; the Settings screen is an owner step). `audit --help` is not a flag; the command exits 2 with `Unknown option --help.`
+
 ## 0.4.0 - 2026-12-12
 - **LocalSutra Intel (epic 14yh2xk1ujh, B1–B11) — one release:** offline breach/CVE/exposure/model-file/key/cloud/database intelligence for local-AI stacks. Default remains offline; only `intel --sync` may use allow-listed HTTPS hosts.
 - **B1 Bundle:** ADR `docs/ADR-001-intel-bundle.md`; sealed sample bundle + Ed25519 fixture signing; CLI `intel --status|--verify|--import|--sync`; freshness warn at 7d / refuse “no known issue” claims after 30d.

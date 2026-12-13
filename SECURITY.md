@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/svg/logo-horizontal-dark.svg">
+  <img src="brand/svg/logo-horizontal-light.svg" alt="LocalSutra AI" width="240">
+</picture>
+
 # Security policy
 
 ## Reporting a vulnerability

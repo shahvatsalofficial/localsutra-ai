@@ -1,136 +1,165 @@
-# LocalSutra AI
-
 <p align="center">
-  <img src="brand/svg/logo-horizontal-light.svg" alt="LocalSutra AI" width="420">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/svg/logo-horizontal-dark.svg">
+    <img src="brand/svg/logo-horizontal-light.svg" alt="LocalSutra AI" width="320">
+  </picture>
 </p>
 
-> **Know your hardware. Choose your model. Keep AI local.**
+<p align="center">
+  Can your computer run local AI? Check fit, speed and exposure. Offline.
+</p>
 
-[![CI](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/codeql.yml)
-[![Quality](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/quality.yml/badge.svg)](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/quality.yml)
-[![Security](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/security.yml/badge.svg)](https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/security.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shahvatsalofficial/localsutra-ai/badge)](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/localsutra-ai)
-[![npm](https://img.shields.io/npm/v/localsutra-ai)](https://www.npmjs.com/package/localsutra-ai)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-![Dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
-![Node >=22](https://img.shields.io/badge/node-%3E%3D22-339933)
+<p align="center">
+  <a href="https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/ci.yml"><img src="https://github.com/shahvatsalofficial/localsutra-ai/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D22-339933" alt="Node >=22">
+</p>
 
-**Website:** [shahvatsalofficial.github.io/localsutra-ai](https://shahvatsalofficial.github.io/localsutra-ai/) · **npm:** [localsutra-ai](https://www.npmjs.com/package/localsutra-ai)
+**Website:** [shahvatsalofficial.github.io/localsutra-ai](https://shahvatsalofficial.github.io/localsutra-ai/) · **npm:** [localsutra-ai](https://www.npmjs.com/package/localsutra-ai) · **Version:** see [`package.json`](package.json)
 
-**LocalSutra AI** is an offline-first command-line tool that answers the questions people ask before running an LLM on their own machine: *Can my computer run this model? Why does it (not) fit? Is my Ollama or llama.cpp server really local? How fast is it on my hardware? What does the report actually prove?*
+**LocalSutra AI** is an offline-first CLI for people running LLMs on their own hardware. It answers whether a model likely fits your RAM/VRAM, how fast workloads might run (with honest labels), whether Ollama or llama.cpp is reachable on loopback, and what your stack exposes on the network—with **no API key, no account, and no network by default**. Optional `intel --sync` is the only built-in outbound path, and only to allow-listed hosts.
 
-It needs **no API key, no account and no network by default** (loopback probes stay on `127.0.0.1`; the only intentional outbound path is opt-in `intel --sync` to allow-listed hosts). It has **zero npm dependencies**. Every result states whether it is *measured*, *estimated*, *reported by the runtime*, *not run* or *unknown*, so you never mistake a guess for a benchmark. Intel answers say **“no known issue in bundle dated X”**, never “safe”.
+Every number is labeled *measured*, *estimated*, *reported by the runtime*, *not run* or *unknown*. Intel answers use **“no known issue in bundle dated X”**, not blanket security verdicts. Exposure is a **checklist** of bind addresses, LAN hints, compose/K8s patterns, and optional local probes—not proof of isolation.
 
-It also ships **20 portable Agent Skills** (`SKILL.md`) for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and OpenCode (with a 100-question routing eval at 92% accuracy), an **offline What-If calculator** on GitHub Pages, and an **independent audit command** that runs 44 adversarial checks against its own safety rules and writes the result as **HTML, Markdown and JSON**.
+---
 
-## Quick start
+## Pick your path
+
+| Path | One line |
+|------|----------|
+| **Personal** | Run `doctor` and `fit` on your laptop, try the [What-If calculator](documents/html/whatif.html), and compare upgrades before you download weights. |
+| **Team** | Inventory many machines with `fleet`, enforce policy with `check --policy`, and share sealed HTML/JSON reports from `audit`. |
+| **Air-gap** | Import signed intel with `intel --import`, verify bundle status offline, and skip `--sync` until you choose an allow-listed mirror. |
+
+Brand and voice: [`docs/brand.md`](docs/brand.md). Maintainer FAQ source: [`docs/faq-source.md`](docs/faq-source.md).
+
+---
+
+## 20-second start
+
+Requires **Node.js 22+** (Node 20 reached end of life in April 2026).
 
 ```bash
-npx localsutra-ai doctor                       # hardware profile: OS, CPU, RAM, free disk, NVIDIA GPU if nvidia-smi exists
-npx localsutra-ai audit --out my-audit         # independent audit -> my-audit/audit-report.html (+ .md, .json)
+npx localsutra-ai doctor
+npx localsutra-ai audit --out my-audit
 ```
 
-Install globally if you prefer: `npm install -g localsutra-ai`, then use `localsutra` (alias `localsutra-ai`). Requires Node.js 22+ (Node 20 reached end of life in April 2026).
+Install globally if you prefer:
+
+```bash
+npm i -g localsutra-ai
+localsutra doctor
+localsutra audit --out my-audit
+```
+
+From a git clone (no global install):
+
+```bash
+node packages/cli/index.mjs doctor
+node packages/cli/index.mjs audit --out my-audit
+```
+
+Reports land as matching `.json`, `.md`, and `.html` unless you pass `--format` to print one format. Use `--force` to replace an existing output set.
+
+---
 
 ## What it does
 
-| Command | What you get | Honest label |
-|---|---|---|
-| `doctor` | OS, architecture, WSL flag, CPU, RAM total/free, free disk, multi-vendor GPU/NPU parsers (NVIDIA, AMD, Intel, Apple, Vulkan, Windows), tools on PATH | Measured on host. Non-NVIDIA parsers are verified on format fixtures; real-hardware checks pending |
-| `fit --catalog FILE` / `--model FILE` / `--what-if` | Heuristic catalog fit, exact GGUF/safetensors header fit, or hardware/quant what-if comparison | **Heuristic** (catalog) or **measured-from-file** (headers), never a promise |
-| `speed` | Tokens/s range (low/likely/high) from memory bandwidth and model size | **Estimated** with stated formula and assumptions |
-| `measure` | Opt-in cold vs warm timing, TTFT, prompt/decode tok/s on loopback Ollama/llama.cpp | Prompt and output text are **never stored** (hash only) |
-| `diagnose` | Root-cause triage for local-AI failures (OOM, driver, port, context) | Rule-based triage with 16 cause guides in `docs/diagnose/` |
-| `recommend` / `whatsnew` | Offline model recommendations from a sealed, SHA-256-listed catalog | Catalog specs need upstream model-card review; not cryptographically signed |
-| `cost` | Electricity cost, kWh, CO2e and cloud break-even | **Estimated** from wattage and throughput inputs |
-| `fleet` / `check --policy` | Team hardware inventory fit and declarative policy checks | Evaluates sealed profiles and policies offline |
-| `scan` | Repo scan for unsafe endpoints/configs (SARIF 2.1.0, JUnit XML, GitHub Action, pre-commit) | Static analysis only |
-| `history` | Local report store, diff and regression rules | Name-based regression rules |
-| `sanity` | Opt-in loopback Ollama smoke checks (empty/garbled/loop detection) | Tested on mock servers; no prompt/output stored |
-| `whatif` | RAM/VRAM/GPU/quant/context upgrade comparison + [online offline calculator](https://shahvatsalofficial.github.io/localsutra-ai/whatif.html) | **Estimated** from GPU spec table |
-| `why --report FILE` | Explains where any number in a report came from (label, method, formula, inputs) | Enforced by contract test across 15 report schemas |
-| `intel --status\|--verify\|--import\|--sync` | Signed/sealed offline intel bundle status, air-gap import, allow-listed sync | Only `--sync` may use the network |
-| `inventory` | Local-AI stack inventory + CycloneDX/SPDX SBOM | Offline; no root required |
-| `advisories` | Match installed versions to KEV/EPSS/sourced advisories | Bundle-dated; unknown version = cannot tell |
-| `exposure` | Bind/LAN/compose/K8s/proxy exposure indicators for AI ports | Read-only; optional local `--probe-address` |
-| `scan-model --path` | GGUF/pickle/template/Ollama digest heuristics | Verdict `no_known_bad_pattern` only |
-| `secrets` / `publish-check` | Secret pattern scan + pre-publish filename checks | Never prints secret values |
-| `cloud` | Cloud/WSL/K8s detection + IaC/Docker pattern scan | Offline unless `--metadata` (link-local only) |
-| `datalayer` | RAG/vector/SQL/cache store config exposure checks | Config/socket heuristics; no live DB auth |
-| `supplychain` | Skills/rules/MCP/plugin supply-chain patterns | Pattern detection, not proof of safety |
-| `brief` / `watch` / `ask` | Stack diff, schedule text, offline Q&A from bundle | Watch does not auto-install OS schedules |
-| `probe --runtime ollama\|llama` | Is a loopback Ollama/llama.cpp server up, which models are listed, stable failure codes | Service health only. Inference is *not tested* |
-| `infer --model NAME` | Opt-in timing of a real, already-installed Ollama model (cold vs warm runs, runtime-reported tokens/s) | Prompt and output text are **never stored** (hash only) |
-| `benchmark` | Synthetic CPU loop with median, p95, stdev | Explicitly **not AI inference** |
-| `compare --a --b` | Ratio of two benchmark reports, only if workload and platform match | Refuses unlike inputs |
-| `privacy` | Endpoint rule check and a data inventory (what is collected, where, retention) | Does **not** prove an external runtime has no egress |
-| `audit` | 44 adversarial checks, sample outputs, evidence tiers, a not-tested list | Verdict `APPROVED_WITH_EVIDENCE`, `REVIEW_REQUIRED` or `BLOCKED_UNSAFE` |
-| `verify --report FILE` | Checks a report's SHA-256 seal | Detects change, **not** who made it |
-| `install-skills` | Copies the 20 skills into a project for six IDE layouts (`--dry-run` supported) | File placement verified; native activation is **not** claimed |
-| `serve` | Read-only `127.0.0.1` API for one sealed report, bearer-token protected | Not a production service |
+| Area | Commands | What you get |
+|------|----------|--------------|
+| **Hardware** | `doctor` | OS, CPU, RAM, disk, multi-vendor GPU/NPU parsers when tools exist on PATH |
+| **Fit & speed** | `fit`, `speed`, `whatif`, `measure`, `infer` | Catalog/heuristic or header-based fit, estimated tok/s, opt-in loopback timing (prompt/output hashed, not stored) |
+| **Runtime health** | `probe`, `diagnose`, `sanity` | Loopback Ollama/llama.cpp reachability, triage guides, opt-in smoke checks |
+| **Intel (offline)** | `intel`, `inventory`, `advisories`, `exposure`, `scan-model`, `secrets`, `cloud`, `datalayer`, `supplychain`, `brief`, `watch`, `ask` | Sealed bundle status, SBOM, advisories, exposure indicators, static scans—wording stays bundle-dated |
+| **Team & policy** | `fleet`, `check --policy`, `scan`, `history` | Fleet fit, declarative checks, repo SARIF/JUnit, local report diff |
+| **Evidence** | `audit`, `verify`, `why`, `privacy` | 44-check adversarial self-audit, report seal check, provenance for any field, endpoint inventory |
+| **Agents** | `install-skills` | Copies 20 portable `SKILL.md` files into Claude, Cursor, Codex, Gemini, Copilot, or OpenCode layouts |
 
-All report commands accept `--out FILE` (writes `.json`, `.md` and `.html`; refuses to overwrite unless `--force`) or `--format json|md|html` for printing.
+`benchmark` / `compare` run a **synthetic CPU loop**—explicitly not AI inference. `serve` exposes one sealed report on `127.0.0.1` with a bearer token (not a production service).
 
-## Example: will these models fit?
+Full command reference and labels: **[documentation site](documents/html/index.html)** (rebuild with `npm run docs`).
+
+---
+
+## Intel in one line
+
+`localsutra intel --status` shows whether the offline intel bundle is present and sealed; use `--import` / `--verify` in restricted networks and `--sync` only when you intentionally refresh from allow-listed hosts.
+
+---
+
+## Example: model fit
 
 ```bash
 npx localsutra-ai fit --catalog fixtures/model-catalog.json --format md
 ```
 
-The transcript committed in this repository is [`docs/proof/cli-fit.txt`](docs/proof/cli-fit.txt). `npm run proof` writes it. Do not copy the numbers by hand: free RAM is whatever that run measured.
+Committed transcript: [`docs/proof/cli-fit.txt`](docs/proof/cli-fit.txt) (`npm run proof` regenerates it). Do not copy numbers by hand—free RAM is whatever that run measured. Missing KV cache figures stay `unknown`; labels never promise that a model will load.
 
-`fits_comfortably` and `tight` are used only when the catalog supplies `kvBytesPerToken`. A missing KV cache is `unknown`, never a fit. `does_not_fit` means the likely estimate is above usable RAM (free memory minus a 0.5 GB reserve). None of these labels promises that the model will load or run. The catalog descriptors are synthetic examples, not endorsed downloads.
+---
 
-## Proof, not promises
+## Trust boundaries
 
-| Evidence | Where |
-|---|---|
-| Automated test run: counts of passed, failed and skipped tests | [`docs/proof/test-run.tap`](docs/proof/test-run.tap) |
-| Seeded hostile inputs and crash count | [`docs/proof/fuzz-results.json`](docs/proof/fuzz-results.json) |
-| A real audit report (HTML, Markdown, JSON) | [`docs/proof/audit-sample/`](docs/proof/audit-sample/) |
-| Raw CLI transcripts | [`docs/proof/`](docs/proof/) |
-| SHA-256 of every proof file | [`docs/proof/SHA256SUMS.txt`](docs/proof/SHA256SUMS.txt) |
-| CI matrix on Linux, Windows, macOS (Node 22/24) | [GitHub Actions](https://github.com/shahvatsalofficial/localsutra-ai/actions) |
+- **Loopback by default.** Probes target `127.0.0.1` / `::1` unless you widen exposure checks yourself. Intel sync is opt-in.
+- **Bounded I/O.** Timeouts, response caps, and schema limits on reports; atomic writes for output sets.
+- **Read-only posture.** No runtime installs, model downloads, or telemetry unless you run a command that needs it.
+- **Exposure checklist.** `exposure` reports indicators (bind/LAN/compose/K8s/proxy patterns); it does not certify air-gap or zero egress for third-party runtimes.
 
-Reproduce everything yourself: `npm test`, `npm run proof`, `npm run audit`. The audit report lists what it did **not** test: live inference on a real model, non-NVIDIA GPUs, native IDE skill activation, external-runtime network egress, and independent third-party review.
+Details: [`SECURITY.md`](SECURITY.md), [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md), [`docs/LEGAL_AND_TRUST.md`](docs/LEGAL_AND_TRUST.md).
 
-## Safety model
+---
 
-- **Loopback only.** Endpoints must be `http://127.0.0.1:PORT/` or `http://[::1]:PORT/`: no credentials, path, query, redirects, `localhost`, public hosts or `0.0.0.0`. Default ports are 11434, 8080, 1234, 8000, 5000, 7860 and 8188. Any other port needs `--allow-port`. Blocked endpoints never reach the network layer. Probe errors never copy response bytes into a report.
-- **Bounded.** Timeouts, a 256 KB response cap, run/iteration/catalog limits, a 1 MB default JSON cap (5 MB absolute), and caps on nesting, array length and string length.
-- **Read-only by default.** No installs, downloads, driver changes, open ports or telemetry. `serve` binds `127.0.0.1` only, refuses the placeholder token and a foreign `Host`, and needs a high-entropy token of 24 or more characters. Create one with `serve --init-token`.
-- **Atomic outputs.** Report files are written to temporary names and renamed together. A failure leaves no new file. `--force` replaces the set the same way. `install-skills --update` replaces only untouched skills. `uninstall-skills` removes only files that still match the manifest.
-- **No fabricated results.** No GPU is invented, no token/s without a runtime counter, no "private/secure/air-gapped" claim without external proof.
+## Agent skills
 
-Details: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md), [`SECURITY.md`](SECURITY.md), [`docs/LEGAL_AND_TRUST.md`](docs/LEGAL_AND_TRUST.md).
-
-## Agent Skills
-
-`skills/` holds 20 portable skills (a Prime orchestrator and 19 specialists/capabilities such as `localsutra-model-fit`), backed by a 100-question routing eval (`docs/skills-routing.md`, 92% pass). Copy them into a project:
+Twenty skills under `skills/` (orchestrator plus specialists). Preview or install:
 
 ```bash
-localsutra install-skills --project . --ide claude --dry-run   # preview
-localsutra install-skills --project . --ide claude              # claude | cursor | codex | gemini | copilot | opencode
-localsutra install-skills --project . --ide claude --update     # replace untouched skills, keep edited ones
-localsutra uninstall-skills --project . --ide claude
+localsutra install-skills --project . --ide cursor --dry-run
+localsutra install-skills --project . --ide cursor
 ```
 
-Skills are instructions for your coding agent, not running processes. The CLI works without any agent. Native discovery inside each IDE is **not** verified by this project.
+Skills are instructions for your coding agent; the CLI does not require an IDE. Native IDE activation is **not** claimed by this project.
+
+---
+
+## Proof and quality
+
+| Evidence | Where |
+|----------|--------|
+| Test run (pass/fail/skip counts) | [`docs/proof/test-run.tap`](docs/proof/test-run.tap) |
+| Fuzz hostile inputs | [`docs/proof/fuzz-results.json`](docs/proof/fuzz-results.json) |
+| Sample audit outputs | [`docs/proof/audit-sample/`](docs/proof/audit-sample/) |
+| CLI transcripts | [`docs/proof/`](docs/proof/) |
+| File hashes | [`docs/proof/SHA256SUMS.txt`](docs/proof/SHA256SUMS.txt) |
+
+Reproduce: `npm test`, `npm run proof`, `npm run audit`. CI runs on Linux, Windows, and macOS—see [Actions](https://github.com/shahvatsalofficial/localsutra-ai/actions).
+
+---
 
 ## Documentation
 
-Read it online: **[Docs site](https://shahvatsalofficial.github.io/localsutra-ai/)** with [real-world scenarios](https://shahvatsalofficial.github.io/localsutra-ai/14-real-world-scenarios.html) and [how it works](https://shahvatsalofficial.github.io/localsutra-ai/15-how-it-works.html). Markdown sources are in [`documents/md/`](documents/md/); rebuild with `npm run docs`. Repository docs: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/STATUS.md`](docs/STATUS.md), [`docs/AUDIT_REPORTS.md`](docs/AUDIT_REPORTS.md), [`docs/QUALITY_GATES.md`](docs/QUALITY_GATES.md), [`docs/EVIDENCE_MODEL.md`](docs/EVIDENCE_MODEL.md), [`ROADMAP.md`](ROADMAP.md).
+| Resource | Link |
+|----------|------|
+| Full docs index (GitHub Pages build) | [`documents/html/index.html`](documents/html/index.html) · [live site](https://shahvatsalofficial.github.io/localsutra-ai/) |
+| Implementation status | [`docs/STATUS.md`](docs/STATUS.md) |
+| Security policy | [`SECURITY.md`](SECURITY.md) |
+| Contributing | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| Changelog | [`CHANGELOG.md`](CHANGELOG.md) |
+| Architecture & roadmap | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`ROADMAP.md`](ROADMAP.md) |
 
-## FAQ
+---
 
-**Can my computer run a 7B or 13B model?** `localsutra fit` gives an approximate memory answer with its assumptions shown. Without a KV-cache figure the result is `unknown`. For a real answer, load the model in Ollama or llama.cpp, then use `infer`.
-**Does it send my hardware profile anywhere?** No. There is no telemetry and no network access beyond the loopback requests you ask for.
-**Is this a benchmark leaderboard?** No. It will not rank models across unlike hardware, context lengths or quantizations.
-**Does it download models or install Ollama?** No. It never installs or pulls anything.
+## FAQ (short)
 
-## Contributing, support, license
+**Will a 7B model fit?** Run `fit`; without KV bytes the answer may be `unknown`. Load the model locally, then use `infer` for measured timing.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SUPPORT.md](SUPPORT.md), [GOVERNANCE.md](GOVERNANCE.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE). Created by **Vatsal Shah**. Third-party names (Ollama, llama.cpp, NVIDIA, Claude, Cursor, Codex, Gemini, GitHub Copilot, OpenCode, Node.js, npm) belong to their owners and are used only to describe compatibility; no affiliation is implied. The name "LocalSutra" has not been trademark-cleared.
+**Does it phone home?** No telemetry. Default commands stay offline; only `intel --sync` uses the network, and only to allow-listed hosts.
 
-If you use this software in research, cite it via [CITATION.cff](CITATION.cff).
+**Does it install Ollama or pull models?** No.
+
+---
+
+## License and support
+
+Apache-2.0 — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Support and community: [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SUPPORT.md`](SUPPORT.md), [`GOVERNANCE.md`](GOVERNANCE.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+
+Created by **Vatsal Shah**. Third-party names (Ollama, llama.cpp, NVIDIA, Claude, Cursor, and others) describe compatibility only. Research citation: [`CITATION.cff`](CITATION.cff).

@@ -1,0 +1,4 @@
+# command: node packages/cli/index.mjs audit --help
+# exit_code: 2
+
+LocalSutra:  Unknown option --help.

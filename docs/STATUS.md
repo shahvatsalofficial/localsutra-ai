@@ -1,4 +1,4 @@
-# Status: verified, partial, planned (v0.4.0, 2026-12-12)
+# Status: verified, partial, planned (v0.5.0, 2026-12-13)
 
 Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, `npm run intel:cve-verify` and the GitHub Actions matrix. Numbers come from `docs/proof/` (regenerated, not hand-edited).
 
@@ -27,6 +27,11 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, 
 | Supply-chain skills/rules/MCP patterns | unit + fixtures | Pattern detection, not proof of safety |
 | Brief / watch / ask + MCP intel server | unit | Watch does not auto-install OS schedules |
 | Intel trust pack (sources doc, corpus eval, CVE verify, VEX) | unit + CI step | Production Sigstore signing: **not claimed** |
+| README light/dark `<picture>` lockup | `tests/readme-brand.test.mjs` | Assets from `brand/svg/` |
+| Pages theme, help, brand, path guide | `npm run docs`, `tests/docs.test.mjs` | Lighthouse score: **not measured** |
+| HTML report share-safe view | `tests/report-look.test.mjs` | Redacts paths, addresses, model filenames |
+| CLI TTY banner | `tests/cli-banner.test.mjs` | Off for pipes, `NO_COLOR`, and `--json` |
+| FAQ source (15 questions) | `tests/faq-source.test.mjs` | Grade-8 short and long answers |
 
 ## Not implemented / not verified
 - Live inference against a real Ollama or llama.cpp model (live inference: not run).
@@ -38,6 +43,8 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, 
 - Independent third-party security review; accessibility audit with assistive technology.
 - Dashboard UI, authenticated multi-user service.
 - OpenSSF Gold badge (not claimed). Production Sigstore signing of intel bundles.
+- Lighthouse score for the docs site (not measured). Outside human test of the new pages (not run).
+- GitHub repository social preview upload in Settings (PNG is in `brand/png/github-social-preview-1280x640.png`; the Settings control is owner UI).
 
 ## Known limitations
 Fit headroom and overhead are assumptions. Free RAM is a point-in-time reading. The disk figure is for the working-directory volume. Under WSL the Linux guest is reported, not the Windows host. Intel answers are only as fresh as the sealed bundle date; stale bundles must not claim “no known issue”.

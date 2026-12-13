@@ -8,33 +8,33 @@
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 3610042368,
+    "freeRamBytes": 3399335936,
     "memorySource": "os.freemem",
-    "systemMemoryBytesEstimate": 30157438976,
+    "systemMemoryBytesEstimate": 30368145408,
     "gpu": {
       "status": "detected",
-      "source": "vulkaninfo",
+      "source": "windows-cim",
       "devices": [
         {
           "vendor": "intel",
           "name": "Intel(R) Graphics",
-          "vramBytes": null,
+          "vramBytes": 2147479552,
           "freeVramBytes": null,
-          "driver": "101.6874",
+          "driver": "32.0.101.6874",
           "label": "runtime-reported",
-          "index": 0,
-          "deviceType": "integrated",
-          "apiVersion": "1.4.312"
+          "adapterRamBytes": 2147479552,
+          "vramReliable": false,
+          "vramNote": "AdapterRAM is a 32-bit field and is not reliable above 4 GiB; prefer a vendor tool."
         }
       ],
-      "vramBytes": null,
+      "vramBytes": 2147479552,
       "freeVramBytes": null,
       "totals": {
         "deviceCount": 1,
-        "vramBytes": null,
+        "vramBytes": 2147479552,
         "freeVramBytes": null,
-        "vramComplete": false,
-        "label": "unknown"
+        "vramComplete": true,
+        "label": "runtime-reported"
       },
       "probes": [
         {
@@ -63,21 +63,29 @@
         },
         {
           "tool": "powershell",
-          "result": "failed_or_empty"
+          "result": "parsed"
         },
         {
           "tool": "powershell",
-          "result": "failed_or_empty"
+          "result": "parsed"
         }
       ]
     },
     "npu": {
-      "status": "unknown",
-      "reason": "No NPU was detected by the available probes (Windows PnP, sycl-ls, Apple Silicon inference). Absence is not proven; capacity is never claimed."
+      "status": "detected",
+      "devices": [
+        {
+          "vendor": "intel",
+          "name": "Intel(R) AI Boost",
+          "source": "windows-pnp",
+          "detectionOnly": true
+        }
+      ],
+      "reason": "Detected by name or class only. No TOPS, memory or runtime support is claimed."
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 155464630272,
+      "freeBytes": 155385651200,
       "scope": "working directory volume"
     },
     "tools": {
@@ -101,6 +109,6 @@
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "4923051b933fcb48cbdac610bb02f22857233d9466c60bf94a2074caaca67e28"
+    "sha256": "d8ba05c3a3a164156e08cfbdb0f8df50b9fc1b7fde9d97a468466cf9c33ea7cf"
   }
 }

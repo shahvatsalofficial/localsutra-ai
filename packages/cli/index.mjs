@@ -172,6 +172,20 @@ function emit(report, o) {
   if (fmt === 'md') console.log(renderMarkdown(report)); else if (fmt === 'html') console.log(renderHtml(report)); else console.log(JSON.stringify(report, null, 2));
 }
 
+/** Plain-text "L o" mark before --version / help when stdout is interactive. */
+export function shouldShowCliBanner({json = false} = {}) {
+  if (json) return false;
+  if (process.env.NO_COLOR !== undefined) return false;
+  if (!process.stdout.isTTY) return false;
+  return true;
+}
+
+function printCliBanner(options) {
+  if (!shouldShowCliBanner(options)) return;
+  console.log('L');
+  console.log('o');
+}
+
 const HELP = `LocalSutra AI ${VERSION}  (created by Vatsal Shah, Apache-2.0)
 Know your hardware. Choose your model. Keep AI local. No API keys. No cloud. Loopback only.
 
@@ -199,9 +213,15 @@ Options: --key=value works. A value may start with -- when written as --key=--va
 
 export async function main(args = process.argv.slice(2)) {
   const command = args[0] ?? 'help';
-  if (command === '--version' || command === '-v' || command === 'version') { console.log(`LocalSutra AI ${VERSION}`); return; }
+  const bannerOpts = {json: args.includes('--json')};
+  if (command === '--version' || command === '-v' || command === 'version') {
+    printCliBanner(bannerOpts);
+    console.log(`LocalSutra AI ${VERSION}`);
+    return;
+  }
   if (command === 'help' || command === '--help' || command === '-h') {
     const extra = Object.values(PLUGINS).map(p => p.help).join('\n');
+    printCliBanner(bannerOpts);
     console.log(extra ? HELP.replace('\nOptions: ', `\nMore commands:\n${extra}\n\nOptions: `) : HELP);
     return;
   }

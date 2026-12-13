@@ -1,14 +1,6 @@
 (function () {
-  var root = document.documentElement, body = document.body;
-  function setTheme(t) {
-    root.setAttribute('data-theme', t);
-    try { localStorage.setItem('ls-theme', t); } catch (e) { /* ignore */ }
-    var b = document.getElementById('theme-btn');
-    if (b) { b.setAttribute('aria-pressed', t === 'dark'); b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
-  }
-  var tb = document.getElementById('theme-btn');
-  if (tb) { setTheme(root.getAttribute('data-theme') || 'light'); tb.addEventListener('click', function () { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }); }
-
+  var body = document.body;
+  // Theme lives in the head boot script (localsutra-theme). Do not reset it here.
   var mb = document.getElementById('menu-btn');
   function menu(open) { body.classList.toggle('nav-open', open); if (mb) { mb.setAttribute('aria-expanded', String(open)); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); } }
   if (mb) mb.addEventListener('click', function () { menu(!body.classList.contains('nav-open')); });

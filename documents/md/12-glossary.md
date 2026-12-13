@@ -26,3 +26,16 @@
 | Unknown | cannot be determined here; not the same as absent |
 | VRAM | memory on a graphics card |
 | WSL | Windows Subsystem for Linux; a virtualised environment whose figures may differ from the host |
+
+## Plain words
+
+| Term | In everyday language |
+|---|---|
+| Loopback | Traffic that stays on your own computer (`127.0.0.1` / `::1`), not the internet. |
+| KV cache | Extra memory that grows when chats get longer—not just model size. |
+| Quantisation | Packing model weights into fewer bits to save gigabytes; may trade a little quality. |
+| Seal | A fingerprint (SHA-256) on a report so you can see later if a byte changed—not who wrote it. |
+| Heuristic | A calculated guess with assumptions written down, not a live measurement. |
+| Not run | A check that simply did not happen; it is never counted as a pass. |
+| Failure code | A short word in a probe report (`unreachable`, `timeout`, …) so scripts know what happened. |
+| Intel bundle | Offline security notes dated in the file; answers say “no known issue in bundle dated …”. |
