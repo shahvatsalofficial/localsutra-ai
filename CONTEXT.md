@@ -7,9 +7,9 @@ Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in 
 | Thing | State | How to check |
 |---|---|---|
 | Version on `main` | 0.5.0 | `node -e "console.log(require('./package.json').version)"` |
-| npm `latest` | 0.4.0 | `npm view localsutra-ai version` |
-| GitHub Release | `v0.4.0` published | `gh release list` |
-| CI on `main` | 0.4.0 (macOS non-required) | `gh run list -w CI` |
+| npm `latest` | 0.5.0 published; `npm view` can lag | `npm view localsutra-ai version` |
+| GitHub Release | `v0.5.0` published | `gh release list` |
+| CI on `main` | 0.5.0 (macOS passed on the release PR; still not a required check) | `gh run list -w CI` |
 | Pages | rebuilds `documents/html` then uploads | `gh run list -w Pages` |
 | Branch protection on `main` | PR required, status checks required, admins enforced, no force-push/delete; 0 reviews (solo maintainer) | GitHub settings |
 | Secret scanning, push protection, Dependabot | enabled | repository Settings, Code security |
@@ -27,7 +27,7 @@ Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in 
 
 Newest first. One line per work session: date, tool, what changed, what was not verified.
 
-- 2026-12-13, Cursor: 0.5.0 look-and-feel prepared on `cursor/look-0.5.0`. Tests 693 pass, 0 fail, 4 skip. Audit 44/44 `APPROVED_WITH_EVIDENCE`. Docs 23 pages. npm and tag not published yet. OpenSSF Gold not claimed. Lighthouse not measured.
+- 2026-12-13, Cursor: 0.5.0 look-and-feel shipped — PR #9 merged (`cef29dd`), tag `v0.5.0`, npm `localsutra-ai@0.5.0` provenance logIndex 4381011059. Epic 14yh2xk1ujk merged. macOS CI passed after bandwidth skip. OpenSSF Gold not claimed. Lighthouse not measured.
 - 2026-12-12, Cursor: 0.4.0 Intel shipped — PR #7 merged (`615aa55`), tag `v0.4.0`, npm `localsutra-ai@0.4.0` with provenance (logIndex 4371973721), Pages/Quality green. Epic 14yh2xk1ujh one release. OpenSSF Gold not claimed.
 - 2026-12-12, Cursor: Intel packs + docs/brand/CVE CI on `cursor/intel-0.4.0`.
 - 2026-12-10, Cursor: 0.3.0 unique features (C1–C14) shipped — PR #6, tag `v0.3.0`, npm with provenance, ClickUp 14yh2xk1ujj merged.
