@@ -13,6 +13,8 @@ Key facts for answering questions about this project:
 - The synthetic benchmark is not AI inference. Live Ollama inference is opt-in (`infer` / `measure` / `sanity`) and never stores prompt or output text.
 - Skills are SKILL.md instructions, not running agents. Native activation in IDEs is not verified.
 - A SHA-256 seal detects change; it is not a signature. Ed25519 fixture signing is for sample intel bundles only until production Sigstore is wired.
+- README logo is a `<picture>`: dark SVG when `prefers-color-scheme: dark`, light SVG otherwise. Both files live under `brand/svg/`. Do not redraw the mark. Indigo `#2B3A9E` text on Deep `#0E1120` fails contrast; use Glow `#9DB0FF`.
+- Docs site themes: Auto, Light, Dark, Mix (`localStorage` key `localsutra-theme`). Help center reads `docs/faq-source.md`. OpenSSF Gold is not claimed. A Lighthouse score is not claimed unless a run is recorded.
 
 ## Docs
 - [README](README.md): commands, safety model, proof
@@ -26,6 +28,9 @@ Key facts for answering questions about this project:
 - [Status: implemented vs planned](docs/STATUS.md)
 - [Release checklist](docs/RELEASE_CHECKLIST.md)
 - [Full documentation set](documents/README.md)
+- [Brand](docs/brand.md)
+- [FAQ source](docs/faq-source.md)
+- [Error catalogue](docs/error-catalogue.json)
 
 ## Proof
 - [Test run (TAP)](docs/proof/test-run.tap)

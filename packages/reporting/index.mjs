@@ -4,6 +4,7 @@ import path from 'node:path';
 import {readdirSync} from 'node:fs';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {markdownSafe, esc, verifySeal} from '../core/util.mjs';
+import {LOOK_CSS, SHARE_OMIT_META_LABELS, sanitizeShareHtmlText, formatEndpointForHtml} from './look.mjs';
 import {labelTable} from '../core/evidence.mjs';
 import {VERSION} from '../core/version.mjs';
 
@@ -118,23 +119,45 @@ export function renderMarkdown(r) {
   return out.join('\n');
 }
 
-const CSS = `:root{--bg:#f5f8fb;--card:#fff;--ink:#14202b;--mute:#566574;--line:#d8e0e9;--brand:#0f6b5c;--ok:#13795b;--warn:#a15c00;--bad:#b3261e}@media(prefers-color-scheme:dark){:root{--bg:#0e1416;--card:#162024;--ink:#e6edf0;--mute:#9fb3b8;--line:#2a3a40;--brand:#4cd6b3;--ok:#4cd6a3;--warn:#f0b254;--bad:#ff8a80}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1040px;margin:0 auto;padding:2rem 1rem 4rem}h1{font-size:1.6rem;margin:.2rem 0 1rem}h2{font-size:1.15rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.25rem;margin:1rem 0}dl{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem;margin:0}dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{color:var(--mute);font-weight:600}tr:last-child td{border-bottom:0}.verdict{border-left:6px solid var(--warn);font-size:1.05rem}.verdict.bad{border-color:var(--bad)}.verdict.good{border-color:var(--ok)}.verdict b{font-size:1.3rem}.pill{display:inline-block;padding:.02rem .55rem;border-radius:99px;font-size:.78rem;border:1px solid currentColor;white-space:nowrap}.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}.note{color:var(--mute);font-style:italic}pre{overflow:auto;background:var(--card);border:1px solid var(--line);padding:1rem;border-radius:8px;white-space:pre-wrap}footer{color:var(--mute);font-size:.85rem;margin-top:2rem}@media(max-width:640px){dl{grid-template-columns:1fr}}@media print{body{background:#fff;color:#000}}`;
+const shareCell = (v, label, shareSafe) => {
+  const raw = String(v);
+  if (!shareSafe) return raw;
+  if (label === 'Endpoint') return formatEndpointForHtml(raw, true);
+  return sanitizeShareHtmlText(raw);
+};
 const OK = new Set(['pass', 'yes', 'APPROVED_WITH_EVIDENCE', 'responding', 'fits_comfortably', 'fits_vram', 'possibly_fits', 'possibly_fits_vram', 'ENDPOINT_ALLOWED', 'true']);
 const BAD = new Set(['fail', 'BLOCKED_UNSAFE', 'ENDPOINT_BLOCKED', 'does_not_fit', 'likely_insufficient_ram', 'exceeds_single_gpu_vram', 'unavailable', 'SEAL MISMATCH']);
 const WARN = new Set(['skipped', 'no', 'REVIEW_REQUIRED', 'NOT_TESTED', 'not_run', 'not_ready', 'NOT_AI_INFERENCE', 'not_evaluated', 'unknown', 'tight']);
 const pill = v => { const s = String(v); const c = OK.has(s) ? 'ok' : BAD.has(s) ? 'bad' : WARN.has(s) ? 'warn' : null; return c ? `<span class="pill ${c}">${esc(s)}</span>` : esc(s); };
 
-export function renderHtml(r) {
-  const body = blocks(r).map(x => {
-    if (x.t === 'meta') return `<section class="card"><dl>${x.rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>`;
-    if (x.t === 'verdict') { const cls = OK.has(x.v) ? 'good' : BAD.has(x.v) ? 'bad' : ''; return `<section class="card verdict ${cls}" role="status"><b>Verdict: ${esc(x.v)}</b><br>${esc(x.note)}</section>`; }
+export function renderHtml(r, {shareSafe = true, theme = 'auto'} = {}) {
+  const bl = blocks(r);
+  const ordered = [...bl.filter(x => x.t === 'verdict'), ...bl.filter(x => x.t !== 'verdict')];
+  const cellHtml = (v, label) => esc(shareCell(v, label, shareSafe));
+  const pillShare = v => pill(shareSafe ? sanitizeShareHtmlText(String(v)) : v);
+  let verdictHero = true;
+  const body = ordered.map(x => {
+    if (x.t === 'meta') {
+      const rows = shareSafe ? x.rows.filter(([k]) => !SHARE_OMIT_META_LABELS.has(k)) : x.rows;
+      return `<section class="card"><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${cellHtml(v, k)}</dd>`).join('')}</dl></section>`;
+    }
+    if (x.t === 'verdict') {
+      const cls = OK.has(x.v) ? 'good' : BAD.has(x.v) ? 'bad' : '';
+      const hero = verdictHero ? ' verdict-hero' : '';
+      verdictHero = false;
+      const v = esc(String(x.v));
+      const note = esc(shareSafe ? sanitizeShareHtmlText(x.note) : x.note);
+      return `<section class="card verdict${hero} ${cls}" role="status"><p class="verdict-kicker">Verdict</p><span class="verdict-value">${v}</span>${note}</section>`;
+    }
     if (x.t === 'h') return `<h2>${esc(x.x)}</h2>`;
-    if (x.t === 'table') return `<div class="scroll"><table><thead><tr>${x.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(row => `<tr>${row.map(c => `<td>${pill(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-    if (x.t === 'list') return `<ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
-    if (x.t === 'note') return `<p class="note">${esc(x.x)}</p>`;
-    return `<pre>${esc(x.x)}</pre>`;
+    if (x.t === 'table') return `<div class="scroll"><table><thead><tr>${x.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(row => `<tr>${row.map(c => `<td>${pillShare(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (x.t === 'list') return `<ul>${x.items.map(i => `<li>${esc(shareSafe ? sanitizeShareHtmlText(i) : i)}</li>`).join('')}</ul>`;
+    if (x.t === 'note') return `<p class="note">${esc(shareSafe ? sanitizeShareHtmlText(x.x) : x.x)}</p>`;
+    return `<pre>${esc(shareSafe ? sanitizeShareHtmlText(x.x) : x.x)}</pre>`;
   }).join('\n');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(title(r))}</title><style>${CSS}</style></head><body><main><h1>${esc(title(r))}</h1>\n${body}\n<footer>LocalSutra AI ${esc(VERSION)} · Know your hardware. Choose your model. Keep AI local. · created by Vatsal Shah · Apache-2.0</footer></main></body></html>\n`;
+  const themeAttr = theme && theme !== 'auto' ? ` data-theme="${esc(theme)}"` : '';
+  const shareNote = shareSafe ? '<!-- share-safe HTML: host, user paths, model filenames, and IP addresses are redacted in this view -->' : '';
+  return `<!doctype html>${shareNote}<html lang="en"${themeAttr}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(title(r))}</title><style>${LOOK_CSS}</style></head><body><main><h1>${esc(title(r))}</h1>\n${body}\n<footer>LocalSutra AI ${esc(VERSION)} · Know your hardware. Choose your model. Keep AI local. · created by Vatsal Shah · Apache-2.0</footer></main></body></html>\n`;
 }
 
 export function formats(report) { return {json: JSON.stringify(report, null, 2) + '\n', md: renderMarkdown(report), html: renderHtml(report)}; }

@@ -1,6 +1,6 @@
 {
   "name": "localsutra-ai",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "LocalSutra AI: offline-first local AI readiness and Intel CLI. Hardware/fit/speed, Ollama/llama.cpp loopback diagnostics, inventory/advisories/exposure/scan-model/secrets/cloud/datalayer/supplychain, evidence labels, audit reports, 20 Agent Skills. Zero npm dependencies; only intel --sync may use allow-listed network.",
   "author": {"name": "Vatsal Shah", "url": "https://github.com/shahvatsalofficial"},
   "license": "Apache-2.0",

@@ -1,0 +1,94 @@
+{
+  "schema": "localsutra.error-catalogue.v1",
+  "generatedFrom": [
+    "packages/core/diagnose.mjs",
+    "packages/core/runtime.mjs"
+  ],
+  "codes": [
+    {
+      "code": "unreachable",
+      "plain": "Nothing answered on the loopback URL before the timeout.",
+      "action": "Start the runtime (Ollama or llama-server). Check the port. Try localsutra probe --runtime ollama."
+    },
+    {
+      "code": "timeout",
+      "plain": "The runtime did not finish in time.",
+      "action": "Retry with a higher --timeout within limits. Check CPU or GPU load."
+    },
+    {
+      "code": "redirect_refused",
+      "plain": "The server tried to redirect the request.",
+      "action": "Loopback policy blocks redirects. Fix the server config to answer on 127.0.0.1 directly."
+    },
+    {
+      "code": "response_too_large",
+      "plain": "The response body was bigger than the cap.",
+      "action": "Inspect the runtime; a huge model list can trip the 256 KB probe limit."
+    },
+    {
+      "code": "invalid_payload",
+      "plain": "The body was not JSON in the shape this tool expects.",
+      "action": "Upgrade or fix the runtime; compare with localsutra probe on a known-good install."
+    },
+    {
+      "code": "http_error",
+      "plain": "HTTP status was not success.",
+      "action": "Read the status in the report. Often means the wrong path or a proxy in front."
+    },
+    {
+      "code": "not_ready",
+      "plain": "The service answered but is not ready (for example llama /health not ok).",
+      "action": "Wait for the model to load or check runtime logs."
+    },
+    {
+      "code": "error",
+      "plain": "Another loopback error that does not match a named case.",
+      "action": "Read the detail line. Try probe with --json for fields."
+    },
+    {
+      "code": "runtime_error",
+      "plain": "The runtime returned an error string during measure or infer.",
+      "action": "Copy the detail into localsutra diagnose --errors with the quoted text."
+    },
+    {
+      "code": "cuda-oom",
+      "plain": "Runtime log matched: CUDA out of memory",
+      "action": "Run localsutra diagnose with that text. First suggested cause: vram-taken-by-other-apps (see docs/diagnose/)."
+    },
+    {
+      "code": "cuda-malloc",
+      "plain": "Runtime log matched: cudaMalloc failed",
+      "action": "Run localsutra diagnose with that text. First suggested cause: vram-taken-by-other-apps (see docs/diagnose/)."
+    },
+    {
+      "code": "system-memory",
+      "plain": "Runtime log matched: model requires more system memory",
+      "action": "Run localsutra diagnose with that text. First suggested cause: model-will-not-load (see docs/diagnose/)."
+    },
+    {
+      "code": "addr-in-use",
+      "plain": "Runtime log matched: address already in use",
+      "action": "Run localsutra diagnose with that text. First suggested cause: port-conflict (see docs/diagnose/)."
+    },
+    {
+      "code": "runner-terminated",
+      "plain": "Runtime log matched: llama runner process has terminated",
+      "action": "Run localsutra diagnose with that text. First suggested cause: model-will-not-load (see docs/diagnose/)."
+    },
+    {
+      "code": "no-cuda-device",
+      "plain": "Runtime log matched: no CUDA-capable device",
+      "action": "Run localsutra diagnose with that text. First suggested cause: driver-mismatch (see docs/diagnose/)."
+    },
+    {
+      "code": "conn-refused",
+      "plain": "Runtime log matched: connection refused",
+      "action": "Run localsutra diagnose with that text. First suggested cause: port-conflict (see docs/diagnose/)."
+    },
+    {
+      "code": "load-failed",
+      "plain": "Runtime log matched: failed to load model",
+      "action": "Run localsutra diagnose with that text. First suggested cause: model-will-not-load (see docs/diagnose/)."
+    }
+  ]
+}

@@ -25,6 +25,7 @@ An offline-first CLI that profiles local hardware, estimates or measures model m
 | `tests/` | The test suite (`node:test`) | Yes |
 | `fixtures/`, `schemas/`, `rules/`, `policies/`, `workflows/` | Contracts and examples | Yes |
 | `documents/md/`, `documents/site/`, `documents/build.mjs` | Documentation sources and site builder | Yes |
+| `brand/`, `docs/brand/`, `docs/brand.md`, `docs/faq-source.md` | Logo, tokens, FAQ source. Copy from the owner brand kit. Do not redraw | Yes |
 | `documents/html/` | Built site, deployed to GitHub Pages | **No.** Run `npm run docs` |
 | `docs/proof/` | Captured test, fuzz, CLI and audit evidence | **No.** Run `npm run proof` |
 | `examples/reports/`, `examples/audit/` | Generated sample reports | **No.** Run `npm run demo`, `npm run audit` |

@@ -1,9 +1,12 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Vatsal Shah
 // Builds documents/html from documents/md with zero dependencies.
 // Run: npm run docs   (after `npm run proof` and `npm run audit`). Scenario terminals and charts are produced by running the real CLI.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import http from 'node:http';
 import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
@@ -13,8 +16,23 @@ import {renderWhatIfPage} from './site/whatif-page.mjs';
 import {profileHost} from '../packages/core/hardware.mjs';
 import {VERSION} from '../packages/core/version.mjs';
 
-const HERE = import.meta.dirname, PROJECT = path.resolve(HERE, '..'), MD = path.join(HERE, 'md'), OUT = path.join(HERE, 'html');
+const HERE = import.meta.dirname, PROJECT = path.resolve(HERE, '..'), MD = path.join(HERE, 'md'), OUT = path.join(HERE, 'html'), SITE_DIR = path.join(HERE, 'site');
 const SITE = 'https://shahvatsalofficial.github.io/localsutra-ai/', REPO = 'https://github.com/shahvatsalofficial/localsutra-ai';
+const OG_IMAGE = 'https://github.com/vatsaltechnosoft/localsutra-ai/raw/main/brand/png/github-social-preview-1280x640.png';
+const OG_DESC = 'Memory fit, speed, exposure, and offline-first local AI readiness — hardware profile, loopback checks, and sealed audit reports.';
+async function loadSiteModule(file, keys) {
+  const fp = path.join(SITE_DIR, file);
+  if (!fs.existsSync(fp)) return {};
+  try {
+    const mod = await import(pathToFileURL(fp).href);
+    const out = {};
+    for (const k of keys) if (mod[k] != null) out[k] = mod[k];
+    return out;
+  } catch (e) {
+    console.warn(`[build] skip ${file}: ${e.message}`);
+    return {};
+  }
+}
 const readJ = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const env = readJ(path.join(PROJECT, 'docs/proof/environment.json')), fuzz = readJ(path.join(PROJECT, 'docs/proof/fuzz-results.json'));
 const auditSample = readJ(path.join(PROJECT, 'docs/proof/audit-sample/audit-report.json'));
@@ -155,7 +173,7 @@ function render(md) {
 
 // ---------- site structure ----------
 const GROUPS = [
-  ['Start here', ['05-user-guide', '14-real-world-scenarios', '15-how-it-works', '01-executive-summary']],
+  ['Start here', ['05-user-guide', '16-role-guides', '17-troubleshooting', '18-error-codes', '14-real-world-scenarios', '15-how-it-works', '01-executive-summary']],
   ['Concepts', ['02-functional-specification', '03-architecture', '07-evidence-model-and-rules']],
   ['Reference', ['04-technical-reference', '06-security-and-privacy', '08-test-report', '13-assurance-and-evidence']],
   ['Project', ['09-operations-and-release', '10-legal-and-governance', '11-roadmap-and-faq', '12-glossary']]
@@ -170,27 +188,48 @@ for (const f of ['site.css', 'site.js']) fs.copyFileSync(path.join(HERE, 'site',
 // Content hash in asset URLs so a redeploy is never served with a stale stylesheet.
 const ASSET = createHash('sha256').update(['site.css', 'site.js'].map(f => fs.readFileSync(path.join(OUT, 'assets', f))).join('')).digest('hex').slice(0, 10);
 const themeJs = fs.readFileSync(path.join(HERE, 'site/theme.js'), 'utf8').replace(/\/\/.*\n/g, '\n');
+const [themeMod, brandPageMod, helpMod, pathMod] = await Promise.all([
+  loadSiteModule('theme.mjs', ['brandCss', 'themeBootScript', 'headBrandTags']),
+  loadSiteModule('brand-page.mjs', ['renderBrandPage']),
+  loadSiteModule('help-center.mjs', ['renderHelpCenter']),
+  loadSiteModule('path-pictures.mjs', ['renderPathGuide'])
+]);
+const brandCssText = typeof themeMod.brandCss === 'function' ? themeMod.brandCss() : (themeMod.brandCss ?? '');
+const themeBootText = typeof themeMod.themeBootScript === 'function' ? themeMod.themeBootScript() : (themeMod.themeBootScript ?? themeJs);
+const hasHeadBrandTags = typeof themeMod.headBrandTags === 'function';
+const MOB_BAR_CSS = '@media(max-width:799px){.mob-bar{display:flex;position:fixed;inset:auto 0 0 0;z-index:70;height:56px;padding:0 8px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--border);gap:4px;justify-content:space-around;align-items:stretch}body.has-mob-bar{padding-bottom:calc(56px + env(safe-area-inset-bottom))}.mob-bar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.68rem;font-weight:700;color:var(--muted);text-decoration:none;border-radius:10px;padding:4px 2px;min-height:44px}.mob-bar a[aria-current=page],.mob-bar a:hover{color:var(--brand);background:var(--soft)}}@media(min-width:800px){.mob-bar{display:none!important}}';
 const NAV = [['index.html', 'Home'], ['05-user-guide.html', 'Docs'], ['14-real-world-scenarios.html', 'Scenarios'], ['15-how-it-works.html', 'How it works'], ['samples/index.html', 'Samples']];
-const SPECIAL = new Set(['14-real-world-scenarios.html', '15-how-it-works.html', 'samples/index.html']);
-const LD = (title, desc, url) => `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@graph': [{'@type': 'SoftwareApplication', name: 'LocalSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux (Node.js 22+)', softwareVersion: V.VERSION, license: 'https://www.apache.org/licenses/LICENSE-2.0', url: SITE, codeRepository: REPO, author: {'@type': 'Person', name: 'Vatsal Shah', url: 'https://github.com/shahvatsalofficial'}, offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}, description: 'Offline-first local AI readiness CLI: hardware profile, model-fit estimates, loopback runtime diagnostics and independent audit reports.'}, {'@type': 'TechArticle', headline: title, description: desc, url, author: {'@type': 'Person', name: 'Vatsal Shah'}, dateModified: V.DATE}]})}</script>`;
+const MOB_NAV = [['05-user-guide.html', 'Install'], ['whatif.html', 'Check'], ['help.html', 'Help'], ['brand.html', 'Brand']];
+const SPECIAL = new Set(['14-real-world-scenarios.html', '15-how-it-works.html', 'samples/index.html', 'whatif.html', 'help.html', 'brand.html']);
+const SITE_CTX = {version: V.VERSION, site: SITE, repo: REPO, date: V.DATE};
+const HOME_LD = `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'LocalSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux', offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'}})}</script>`;
 const WM = '<span class="wm">Local<b>Sutra</b> AI</span>';
-function shell({file, title, desc, body, cur, landing = false, toc = []}) {
-  const rel = file.includes('/') ? '../' : '', url = SITE + (file === 'index.html' ? '' : file);
+function shell({file, title, desc, body, cur, landing = false, toc = [], homeLd = false}) {
+  const rel = file.includes('/') ? '../' : '', url = SITE + (file === 'index.html' ? '' : file.replace(/^\//, ''));
   const isCur = h => cur === h || (cur && cur !== 'index.html' && h === '05-user-guide.html' && !SPECIAL.has(cur));
+  const mobBar = `<nav class="mob-bar" aria-label="Mobile">${MOB_NAV.map(([h, t]) => `<a href="${rel}${h}"${cur === h ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav>`;
   const nav = `<header class="nav"><div class="nav-in"><button class="icon-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="side">${icon('menu', 20).replace('class="ic"', 'class="ic i-menu"')}${icon('close', 20).replace('class="ic"', 'class="ic i-close"')}</button><a class="brand" href="${rel}index.html">${logo(30)}${WM}<small>v${V.VERSION}</small></a><nav class="nav-links" aria-label="Primary">${NAV.map(([h, t]) => `<a href="${rel}${h}"${isCur(h) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><span class="sp"></span><a class="icon-btn" href="${REPO}" rel="noopener" aria-label="GitHub repository">${icon('github', 20)}</a><button class="icon-btn" id="theme-btn" aria-label="Switch to dark theme" aria-pressed="false">${icon('moon', 20).replace('class="ic"', 'class="ic i-moon"')}${icon('sun', 20).replace('class="ic"', 'class="ic i-sun"')}</button></div></header><div class="scrim"></div>`;
-  const sidebar = `<aside class="side" id="side" aria-label="Documentation"><div class="side-top">${NAV.map(([h, t]) => `<a href="${rel}${h}">${t}</a>`).join('')}</div>${GROUPS.map(([g, ks]) => `<h4>${g}</h4>${ks.map(k => `<a href="${rel}${docs[k].out}"${cur === docs[k].out ? ' aria-current="page"' : ''}>${esc(docs[k].title)}</a>`).join('')}`).join('')}<h4>Evidence</h4><a href="${rel}samples/index.html"${cur === 'samples/index.html' ? ' aria-current="page"' : ''}>Sample reports</a><a href="${rel}llms.txt">llms.txt</a></aside>`;
-  const foot = `<footer class="site"><div class="container"><div class="foot"><div><a class="brand" href="${rel}index.html">${logo(28)}${WM}</a><p>Know your hardware. Choose your model. Keep AI local. Offline-first, evidence-first.</p></div><div><h5>Learn</h5><a href="${rel}05-user-guide.html">User guide</a><a href="${rel}14-real-world-scenarios.html">Real-world scenarios</a><a href="${rel}15-how-it-works.html">How it works</a><a href="${rel}11-roadmap-and-faq.html">FAQ</a></div><div><h5>Trust</h5><a href="${rel}08-test-report.html">Test report</a><a href="${rel}06-security-and-privacy.html">Security</a><a href="${rel}10-legal-and-governance.html">Legal</a><a href="${rel}samples/index.html">Sample reports</a></div><div><h5>Project</h5><a href="${REPO}" rel="noopener">GitHub</a><a href="https://www.npmjs.com/package/localsutra-ai" rel="noopener">npm</a><a href="${REPO}/releases" rel="noopener">Releases</a><a href="${REPO}/issues" rel="noopener">Issues</a></div></div><p class="legal">Apache-2.0 &middot; Created by Vatsal Shah &middot; Estimates are not guarantees; nothing here is a certification or legal advice. Built ${V.DATE} from ${V.TESTS} passing tests.</p></div></footer>`;
+  const sidebar = `<aside class="side" id="side" aria-label="Documentation"><div class="side-top">${NAV.map(([h, t]) => `<a href="${rel}${h}">${t}</a>`).join('')}</div>${GROUPS.map(([g, ks]) => `<h4>${g}</h4>${ks.map(k => `<a href="${rel}${docs[k].out}"${cur === docs[k].out ? ' aria-current="page"' : ''}>${esc(docs[k].title)}</a>`).join('')}`).join('')}<h4>Site</h4><a href="${rel}whatif.html"${cur === 'whatif.html' ? ' aria-current="page"' : ''}>Can I run it?</a><a href="${rel}help.html"${cur === 'help.html' ? ' aria-current="page"' : ''}>Help center</a><a href="${rel}brand.html"${cur === 'brand.html' ? ' aria-current="page"' : ''}>Brand</a><h4>Evidence</h4><a href="${rel}samples/index.html"${cur === 'samples/index.html' ? ' aria-current="page"' : ''}>Sample reports</a><a href="${rel}llms.txt">llms.txt</a></aside>`;
+  const foot = `<footer class="site"><div class="container"><div class="foot"><div><a class="brand" href="${rel}index.html">${logo(28)}${WM}</a><p>Know your hardware. Choose your model. Keep AI local. Offline-first, evidence-first.</p></div><div><h5>Learn</h5><a href="${rel}05-user-guide.html">User guide</a><a href="${rel}14-real-world-scenarios.html">Real-world scenarios</a><a href="${rel}15-how-it-works.html">How it works</a><a href="${rel}11-roadmap-and-faq.html">FAQ</a></div><div><h5>Trust</h5><a href="${rel}08-test-report.html">Test report</a><a href="${rel}06-security-and-privacy.html">Security</a><a href="${rel}10-legal-and-governance.html">Legal</a><a href="${rel}samples/index.html">Sample reports</a></div><div><h5>Project</h5><a href="${REPO}" rel="noopener">GitHub</a><a href="https://www.npmjs.com/package/localsutra-ai" rel="noopener">npm</a><a href="${REPO}/releases" rel="noopener">Releases</a><a href="${REPO}/issues" rel="noopener">Issues</a></div></div><p class="legal">Apache-2.0 &middot; Created by Vatsal Shah &middot; Estimates are not guarantees; nothing here is a certification or legal advice. Built ${V.DATE} from ${V.PASS} passed of ${V.TESTS} tests.</p></div></footer>`;
   const tocHtml = toc.length ? `<nav class="toc-r" aria-label="On this page"><strong>On this page</strong>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}</nav>` : '<div></div>';
   const main = landing ? `<main id="main">${body}</main>` : `<div class="doc">${sidebar}<main class="prose" id="main">${body}</main>${tocHtml}</div>`;
-  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}${title.includes('LocalSutra') ? '' : ' | LocalSutra AI'}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F7F8FC"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="local LLM, can my computer run this model, Ollama, llama.cpp, model fit, VRAM calculator, hardware profile, offline AI, privacy, audit report, agent skills"><script>${themeJs}</script><link rel="icon" type="image/svg+xml" href="${FAVICON}"><link rel="stylesheet" href="${rel}assets/site.css?v=${ASSET}">${LD(title, desc, url)}</head><body${landing ? ' class="landing"' : ''}><a class="skip" href="#main">Skip to content</a>${nav}${landing ? `<div class="doc">${sidebar}</div>` : ''}${main}${landing ? '' : '<div class="page-foot">Estimates are not guarantees. Nothing here is a certification or legal advice.</div>'}${foot}<script src="${rel}assets/site.js?v=${ASSET}" defer></script></body></html>`;
+  const headBrand = hasHeadBrandTags ? themeMod.headBrandTags(desc) : '';
+  const headStyle = brandCssText || MOB_BAR_CSS ? `<style>${brandCssText}\n${MOB_BAR_CSS}</style>` : '';
+  const bodyCls = [landing ? 'landing' : '', 'has-mob-bar'].filter(Boolean).join(' ');
+  const metaDesc = hasHeadBrandTags ? '' : `<meta name="description" content="${esc(desc)}">`;
+  const themeColorMeta = hasHeadBrandTags ? '' : '<meta name="theme-color" content="#2B3A9E">';
+  const faviconLink = hasHeadBrandTags ? '' : `<link rel="icon" type="image/svg+xml" href="${FAVICON}">`;
+  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}${title.includes('LocalSutra') ? '' : ' | LocalSutra AI'}</title>${metaDesc}<link rel="canonical" href="${url}"><link rel="manifest" href="${rel}manifest.webmanifest">${headBrand}<meta name="color-scheme" content="light dark">${themeColorMeta}<meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(OG_DESC)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${OG_IMAGE}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${OG_IMAGE}"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="local LLM, can my computer run this model, Ollama, llama.cpp, model fit, VRAM calculator, hardware profile, offline AI, privacy, audit report, agent skills"><script>${themeBootText}</script>${headStyle}${faviconLink}<link rel="stylesheet" href="${rel}assets/site.css?v=${ASSET}">${homeLd ? HOME_LD : ''}</head><body class="${bodyCls}"><a class="skip" href="#main">Skip to content</a>${nav}${landing ? `<div class="doc">${sidebar}</div>` : ''}${main}${landing ? '' : '<div class="page-foot">Estimates are not guarantees. Nothing here is a certification or legal advice.</div>'}${foot}${mobBar}<script src="${rel}assets/site.js?v=${ASSET}" defer></script></body></html>`;
 }
+let pagesWritten = 0;
+const writePage = (file, html) => { fs.writeFileSync(path.join(OUT, file), html); pagesWritten++; };
 
 // doc pages
 ORDER.forEach((k, i) => {
   const d = docs[k], {html, toc} = render(d.raw), prev = docs[ORDER[i - 1]], next = docs[ORDER[i + 1]];
   const grp = GROUPS.find(g => g[1].includes(k))[0];
   const body = `<div class="crumbs"><a href="index.html">Home</a> / ${esc(grp)}</div>${html}<div class="pager">${prev ? `<a href="${prev.out}"><small>Previous</small>${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="nx" href="${next.out}"><small>Next</small>${esc(next.title)}</a>` : '<span></span>'}</div><div class="edit"><a href="${REPO}/edit/main/documents/md/${k}.md" rel="noopener">Edit this page on GitHub</a><a href="${REPO}/issues/new" rel="noopener">Report a problem</a></div>`;
-  fs.writeFileSync(path.join(OUT, d.out), shell({file: d.out, title: d.title, desc: lede(d.raw) || d.title, body, cur: d.out, toc}));
+  writePage(d.out, shell({file: d.out, title: d.title, desc: lede(d.raw) || d.title, body, cur: d.out, toc}));
 });
 
 // landing
@@ -206,8 +245,37 @@ const landing = `<section class="hero"><div class="container hero-in"><div><span
 + `<section class="section"><div class="container"><span class="eyebrow">Real-world scenarios</span><h2>See it on situations you recognise</h2><p class="sub">Each scenario shows real CLI output generated when this site was built.</p><div class="grid g3">${card('14-real-world-scenarios.html#1-can-my-16-gb-laptop-run-these-models', 'cpu', 'Will it fit my laptop?', 'Six model sizes against 8 GB of free RAM.')}${card('14-real-world-scenarios.html#5-how-fast-is-my-model-cold-vs-warm', 'clock', 'How fast is my model?', 'Cold start versus warm runs, without storing your prompt.', 'warn')}${card('14-real-world-scenarios.html#6-someone-edits-the-report-after-the-fact', 'shield', 'A report gets edited', 'The seal fails and verify exits with code 4.', 'ok')}</div><p style="margin-top:22px"><a class="btn" href="14-real-world-scenarios.html">All nine scenarios ${icon('arrow', 18)}</a></p></div></section>`
 + `<section class="section alt"><div class="container"><span class="eyebrow">Proof</span><h2>Evidence you can reproduce</h2><p class="sub">Run <code>npm run proof</code> to regenerate everything below. The latest audit verdict on the recording host is <strong>${V.VERDICT}</strong>.</p>${proofBars()}<div class="honest"><h3>${icon('alert', 22)} What it does not do</h3><ul><li>It estimates memory. It does not promise a model will load or how fast it will run.</li><li>GPU facts come from NVIDIA <code>nvidia-smi</code> only. Other GPUs and NPUs are reported <strong>unknown</strong>.</li><li>Live inference on a real model is <strong>not run</strong> by the audit; <code>infer</code> is opt-in.</li><li>Skills are instructions for your coding agent. Native IDE activation is not verified.</li><li>The audit is a reproducible self-assessment, not a certification.</li></ul></div></div></section>`
 + `<section class="section"><div class="container"><span class="eyebrow">Documentation</span><h2>Everything in one place</h2><div class="grid g4">${ORDER.map(k => `<a class="card" href="${docs[k].out}"><h3>${esc(docs[k].title)}</h3><p>${esc(lede(docs[k].raw).slice(0, 95))}…</p></a>`).join('')}</div></div></section>`
++ (pathMod.renderPathGuide ? pathMod.renderPathGuide(SITE_CTX) : '')
 + `<section class="section"><div class="container"><div class="band"><h2>Try it in two minutes</h2><p>Node.js 22+ is all you need. No account, no API key, no network.</p><a class="btn" href="05-user-guide.html">Open the user guide</a></div></div></section>`;
-fs.writeFileSync(path.join(OUT, 'index.html'), shell({file: 'index.html', title: 'LocalSutra AI: can your computer run that local AI model?', desc: 'Offline-first CLI that profiles your hardware, estimates local LLM memory fit, checks Ollama and llama.cpp on loopback, and writes sealed HTML, Markdown and JSON audit reports. Zero dependencies.', body: landing, cur: 'index.html', landing: true}));
+writePage('index.html', shell({file: 'index.html', title: 'LocalSutra AI: can your computer run that local AI model?', desc: 'Offline-first CLI that profiles your hardware, estimates local LLM memory fit, checks Ollama and llama.cpp on loopback, and writes sealed HTML, Markdown and JSON audit reports. Zero dependencies.', body: landing, cur: 'index.html', landing: true, homeLd: true}));
+
+if (brandPageMod.renderBrandPage) {
+  writePage('brand.html', shell({
+    file: 'brand.html',
+    title: 'Brand | LocalSutra AI',
+    desc: 'Colours, logo marks, and voice for LocalSutra AI documentation and reports.',
+    body: brandPageMod.renderBrandPage(SITE_CTX),
+    cur: 'brand.html'
+  }));
+}
+if (helpMod.renderHelpCenter) {
+  writePage('help.html', shell({
+    file: 'help.html',
+    title: 'Help center | LocalSutra AI',
+    desc: 'Quick answers for install, model fit, loopback runtime checks, Intel scans, and offline proof.',
+    body: helpMod.renderHelpCenter(SITE_CTX),
+    cur: 'help.html'
+  }));
+}
+fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
+  name: 'LocalSutra AI',
+  short_name: 'LocalSutra',
+  start_url: 'index.html',
+  display: 'standalone',
+  theme_color: '#2B3A9E',
+  background_color: '#F7F8FC',
+  icons: [{src: '../brand/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any'}]
+}, null, 2) + '\n');
 
 // samples
 const SAMP = path.join(OUT, 'samples'), TR = path.join(OUT, 'test-results'), copied = [];
@@ -217,11 +285,12 @@ for (const f of fs.readdirSync(proof)) { const src = path.join(proof, f); if (f.
 fs.cpSync(path.join(proof, 'audit-sample'), path.join(SAMP, 'audit'), {recursive: true});
 fs.cpSync(path.join(PROJECT, 'examples/reports'), path.join(SAMP, 'reports'), {recursive: true});
 const sbody = `<div class="crumbs"><a href="../index.html">Home</a> / Evidence</div><h1>Sample reports and results</h1><p>Real output generated by LocalSutra AI v${V.VERSION}. Nothing here is hand-edited. The hardware figures in these samples come from the machine that recorded them.</p><div class="grid g2" style="margin-top:20px"><a class="card" href="audit/audit-report.html"><span class="chip s">Open in browser</span><h3>Independent audit report</h3><p>${V.CHECKS} checks with expected versus observed results, evidence tiers and a not-tested list.</p></a><a class="card" href="reports/fit.html"><span class="chip s">Open in browser</span><h3>Model-fit report</h3><p>Heuristic memory estimates with assumptions and limitations.</p></a></div><h2>Report families</h2><div class="tw"><table><thead><tr><th>Report</th><th>HTML</th><th>Markdown</th><th>JSON</th></tr></thead><tbody>${['hardware', 'fit', 'runtime', 'benchmark', 'privacy'].map(n => `<tr><td>${n}</td><td><a href="reports/${n}.html">html</a></td><td><a href="reports/${n}.md">md</a></td><td><a href="reports/${n}.json">json</a></td></tr>`).join('')}<tr><td>audit report</td><td><a href="audit/audit-report.html">html</a></td><td><a href="audit/audit-report.md">md</a></td><td><a href="audit/audit-report.json">json</a></td></tr></tbody></table></div><h2>Proof and transcripts</h2><div class="tw"><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><a href="../test-results/test-run.tap">test-results/test-run.tap</a></td><td>Unedited TAP output of the full test run</td></tr><tr><td><a href="../test-results/fuzz-results.json">test-results/fuzz-results.json</a></td><td>Seeded fuzz summary</td></tr><tr><td><a href="../test-results/environment.json">test-results/environment.json</a></td><td>Machine-readable run record</td></tr><tr><td><a href="../test-results/SHA256SUMS.txt">test-results/SHA256SUMS.txt</a></td><td>SHA-256 of every proof file</td></tr>${copied.map(n => `<tr><td><a href="${n}">${n}</a></td><td>CLI transcript</td></tr>`).join('')}</tbody></table></div>`;
-fs.writeFileSync(path.join(SAMP, 'index.html'), shell({file: 'samples/index.html', title: 'Sample reports and results', desc: 'Real generated audit, fit, hardware, runtime, benchmark and privacy reports plus test, fuzz and CLI transcript evidence.', body: sbody, cur: 'samples/index.html'}));
+writePage('samples/index.html', shell({file: 'samples/index.html', title: 'Sample reports and results', desc: 'Real generated audit, fit, hardware, runtime, benchmark and privacy reports plus test, fuzz and CLI transcript evidence.', body: sbody, cur: 'samples/index.html'}));
 const gpuTable = readJ(path.join(PROJECT, 'fixtures/intel/gpu-table.json'));
-fs.writeFileSync(path.join(OUT, 'whatif.html'), renderWhatIfPage({gpuTable, version: V.VERSION}));
+writePage('whatif.html', renderWhatIfPage({gpuTable, version: V.VERSION}));
 fs.copyFileSync(path.join(PROJECT, 'llms.txt'), path.join(OUT, 'llms.txt')); fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
-const urls = ['', ...ORDER.map(k => docs[k].out), 'whatif.html', 'samples/index.html'];
+const extraUrls = ['whatif.html', 'samples/index.html', 'brand.html', 'help.html'].filter(u => u === 'whatif.html' || u === 'samples/index.html' || fs.existsSync(path.join(OUT, u)));
+const urls = ['', ...ORDER.map(k => docs[k].out), ...extraUrls];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${V.DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
-console.log(JSON.stringify({pages: ORDER.length + 2, samples: copied.length, out: OUT}));
+console.log(JSON.stringify({pages: pagesWritten, samples: copied.length, out: OUT}));

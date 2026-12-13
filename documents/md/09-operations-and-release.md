@@ -11,7 +11,7 @@
 
 | Job | What it does |
 |---|---|
-| `test` matrix | Linux Node 22/24, Windows Node 22/24, macOS Node 24: tests, `doctor`, `demo`, `audit` |
+| `test` matrix | Linux Node 22/24, Windows Node 22/24, macOS Node 24: tests, `doctor`, `demo`, `audit`. Linux and Windows are required on `main`. macOS runs but is not a required check |
 | `package` | `npm pack`, install the tarball in an empty project, run the CLI through the npm shim, check audit files and skill install |
 | `secrets-scan` | greps history for token patterns |
 | Artifact | audit report uploaded from Linux Node 22 |
@@ -23,13 +23,17 @@ A workflow file is not proof that it ran. Check the Actions tab for the real res
 |---|---|
 | CodeQL | JavaScript and workflow files, weekly and on every pull request |
 | Security | dependency review on pull requests, zizmor workflow analysis |
-| Quality | actionlint, coverage floors, regenerated tests, fuzz, audit and docs, npm package contents |
-| OpenSSF Scorecard | repository supply-chain practices |
+| Quality | actionlint, SPDX headers, CVE source check, coverage floors, regenerated tests, fuzz, audit and docs, npm package contents |
+| Gitleaks | secret scan; fixtures under `fixtures/intel/secrets/` are allowlisted |
+| Pages | rebuild `documents/html` and deploy GitHub Pages |
+| Evidence | weekly plus manual `scripts/evidence-run.mjs` |
+| Release | tag on `main` only; npm publish with provenance |
+| OpenSSF Scorecard | repository supply-chain practices. A Scorecard run is not an OpenSSF Gold badge |
 
 Every action is pinned to a commit SHA, and tests fail if that changes.
 
 ## Release process
-The full steps live in `docs/RELEASE_CHECKLIST.md` and are the same for every tool and person.
+The full steps live in `docs/RELEASE_CHECKLIST.md` and are the same for Claude Code, Cursor, Antigravity and people. One ClickUp epic ships in one version. Do not split it across releases.
 
 | Step | Action | Who |
 |---|---|---|

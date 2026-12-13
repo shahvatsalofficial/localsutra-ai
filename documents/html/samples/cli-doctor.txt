@@ -11,33 +11,33 @@ $ localsutra doctor
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 3943591936,
+    "freeRamBytes": 3932471296,
     "memorySource": "os.freemem",
-    "systemMemoryBytesEstimate": 29823889408,
+    "systemMemoryBytesEstimate": 29835010048,
     "gpu": {
       "status": "detected",
-      "source": "vulkaninfo",
+      "source": "windows-cim",
       "devices": [
         {
           "vendor": "intel",
           "name": "Intel(R) Graphics",
-          "vramBytes": null,
+          "vramBytes": 2147479552,
           "freeVramBytes": null,
-          "driver": "101.6874",
+          "driver": "32.0.101.6874",
           "label": "runtime-reported",
-          "index": 0,
-          "deviceType": "integrated",
-          "apiVersion": "1.4.312"
+          "adapterRamBytes": 2147479552,
+          "vramReliable": false,
+          "vramNote": "AdapterRAM is a 32-bit field and is not reliable above 4 GiB; prefer a vendor tool."
         }
       ],
-      "vramBytes": null,
+      "vramBytes": 2147479552,
       "freeVramBytes": null,
       "totals": {
         "deviceCount": 1,
-        "vramBytes": null,
+        "vramBytes": 2147479552,
         "freeVramBytes": null,
-        "vramComplete": false,
-        "label": "unknown"
+        "vramComplete": true,
+        "label": "runtime-reported"
       },
       "probes": [
         {
@@ -66,21 +66,29 @@ $ localsutra doctor
         },
         {
           "tool": "powershell",
-          "result": "failed_or_empty"
+          "result": "parsed"
         },
         {
           "tool": "powershell",
-          "result": "failed_or_empty"
+          "result": "parsed"
         }
       ]
     },
     "npu": {
-      "status": "unknown",
-      "reason": "No NPU was detected by the available probes (Windows PnP, sycl-ls, Apple Silicon inference). Absence is not proven; capacity is never claimed."
+      "status": "detected",
+      "devices": [
+        {
+          "vendor": "intel",
+          "name": "Intel(R) AI Boost",
+          "source": "windows-pnp",
+          "detectionOnly": true
+        }
+      ],
+      "reason": "Detected by name or class only. No TOPS, memory or runtime support is claimed."
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 155428454400,
+      "freeBytes": 155386040320,
       "scope": "working directory volume"
     },
     "tools": {
@@ -104,6 +112,6 @@ $ localsutra doctor
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "79c46b6155c10792f288a6d42af01944732aea504baa1b82917d70ba9793554b"
+    "sha256": "9c3ec7e66dfd28d4d5174b52fb2cd548176f6269973ac94461ea8007410368a0"
   }
 }

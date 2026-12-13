@@ -2,11 +2,11 @@
 
 Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in [`AGENTS.md`](AGENTS.md). Keep this file short: current facts, open items and a log. Check facts before relying on them. This file is public, so no secrets or personal data.
 
-## State on 2026-12-12
+## State on 2026-12-13
 
 | Thing | State | How to check |
 |---|---|---|
-| Version on `main` | 0.4.0 | `node -e "console.log(require('./package.json').version)"` |
+| Version on `main` | 0.5.0 | `node -e "console.log(require('./package.json').version)"` |
 | npm `latest` | 0.4.0 | `npm view localsutra-ai version` |
 | GitHub Release | `v0.4.0` published | `gh release list` |
 | CI on `main` | 0.4.0 (macOS non-required) | `gh run list -w CI` |
@@ -21,12 +21,13 @@ Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in 
 1. Not proven: live inference; real multi-vendor GPUs beyond fixtures; macOS MemAvailable on a Mac; IDE skill activation; production Sigstore intel signing; OpenSSF Gold.
 2. Intel honesty: never “safe/secure”; use “no known issue in bundle dated X”. No unsourced CVE-2026-* in shipping fixtures (`npm run intel:cve-verify`).
 3. Owner: keep macOS CI non-required until a runner exists.
-4. If ClickUp MCP daily limit hit, finish any remaining status flips via API tomorrow (most B1–B11 + epic set merged).
+4. Look epic `14yh2xk1ujk` is this 0.5.0 branch. npm `latest` stays 0.4.0 until the Release workflow publishes. Lighthouse score not measured. GitHub Settings social-preview upload is an owner step. `packages/core/errors.mjs` is absent, so the error catalogue has no `LS-E` rows.
 
 ## Log
 
 Newest first. One line per work session: date, tool, what changed, what was not verified.
 
+- 2026-12-13, Cursor: 0.5.0 look-and-feel prepared on `cursor/look-0.5.0`. Tests 693 pass, 0 fail, 4 skip. Audit 44/44 `APPROVED_WITH_EVIDENCE`. Docs 23 pages. npm and tag not published yet. OpenSSF Gold not claimed. Lighthouse not measured.
 - 2026-12-12, Cursor: 0.4.0 Intel shipped — PR #7 merged (`615aa55`), tag `v0.4.0`, npm `localsutra-ai@0.4.0` with provenance (logIndex 4371973721), Pages/Quality green. Epic 14yh2xk1ujh one release. OpenSSF Gold not claimed.
 - 2026-12-12, Cursor: Intel packs + docs/brand/CVE CI on `cursor/intel-0.4.0`.
 - 2026-12-10, Cursor: 0.3.0 unique features (C1–C14) shipped — PR #6, tag `v0.3.0`, npm with provenance, ClickUp 14yh2xk1ujj merged.

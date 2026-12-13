@@ -1,0 +1,44 @@
+# command: node packages/cli/index.mjs --help
+# exit_code: 0
+
+LocalSutra AI 0.4.0  (created by Vatsal Shah, Apache-2.0)
+Know your hardware. Choose your model. Keep AI local. No API keys. No cloud. Loopback only.
+
+Reports (JSON + Markdown + HTML when --out is given; otherwise printed. --format json|md|html):
+  doctor    [--out FILE]                                      hardware profile (CPU/RAM/disk/GPU if nvidia-smi)
+  fit       --catalog FILE [--profile FILE] [--out FILE]      approximate model-memory fit (heuristic)
+  fit       --model FILE|--ollama NAME [--context N] [--kv f16|q8_0|q4_0]   exact fit read from the model file header
+  fit       --catalog FILE --what-if "ram=+16GB,vram=24GB,quant=q4_k_m,context=32k"   before and after, no prices
+  probe     --runtime ollama|llama [--endpoint URL] [--out]   loopback runtime health (not inference)
+  infer     --model NAME [--runs 2] [--prompt TEXT] [--out]   OPT-IN real Ollama timing, prompt/output not stored
+  benchmark [--runs 5] [--iterations 100000] [--out FILE]     synthetic CPU loop (NOT AI inference)
+  compare   --a A.json --b B.json [--out FILE]                compare two benchmark reports
+  privacy   [--endpoint URL] [--out FILE]                     endpoint rule check and data inventory
+  audit     [--out DIR] [--quiet] [--force]                   independent audit of the safety rules -> audit-report.{json,md,html}
+Tools:
+  verify          --report FILE                               check a report's SHA-256 seal (exit 4 when it does not match)
+  install-skills  --project DIR --ide NAME [--dry-run] [--update]
+  uninstall-skills --project DIR --ide NAME                   remove skills that still match the manifest
+  serve           --report FILE [--port N]                    read-only 127.0.0.1 API; needs a strong LOCALSUTRA_SERVER_TOKEN
+  serve           --init-token FILE                           write a random token once (mode 0600) and print nothing
+  demo            [--out DIR] [--force]                       write sample reports for every capability
+  --version | help
+
+More commands:
+  advisories  [--inventory FILE] [--bundle FILE] [--profile FILE] [--trust-unsealed]
+            match installed stack versions to the offline advisory bundle (KEV > EPSS > severity); unknown version is cannot tell
+  ask  --question TEXT --bundle FILE [--inventory FILE] [--trust-unsealed]
+       answer from the offline intel bundle and optional inventory only (no network)
+  brief  --previous FILE --current FILE [--trust-unsealed]
+         offline diff of intel stack snapshots: new advisories, newly KEV-listed, EOL reached, model hash changes
+  check  --policy FILE [--profile FILE] [--runtime FILE] [--scan FILE] [--exposure FILE] [--trust-unsealed]
+         evaluate localsutra-policy.json against sealed reports. Exit 0 pass, 1 violation, 3 unsafe input (for MDM and CI)
+  cloud     [--root DIR] [--metadata]
+            offline cloud/GPU host detection and IaC risk scan (link-local metadata only with --metadata)
+  cost   [--infer FILE|--speed FILE|--tps N] [--watts N|--measure-power] [--electricity N] [--currency EUR] [--api-in N --api-out N] [--grid-co2 N] [--hours-per-day N] [--hardware-cost N]
+         energy, electricity cost and carbon per million tokens; cloud break-even from YOUR prices (nothing is built in)
+  datalayer [--path DIR] [--skip-listen] [--fail-on error|warning|note|none]
+            offline scan for vector/SQL/NoSQL/search/cache/graph/streaming stores: exposure, credentials, TLS, telemetry (exit 1 at/above --fail-on, default error)
+  diagnose  [--profile FILE] [--measure FILE] [--infer FILE] [--runtime FILE] [--model FILE] [--exactfit FILE] [--facts FILE] [--error TEXT] [--live] [--trust-unsealed]   rank likely causes of slow or failing local AI; prints fix commands, never runs them
+  exposure  [--path DIR] [--probe-address IP]
+# truncated after 40 lines
