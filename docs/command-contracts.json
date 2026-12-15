@@ -1,0 +1,1031 @@
+{
+  "schema": "localsutra.command-contracts.v1",
+  "kind": "explicit-trace",
+  "note": "Declared command contracts for an explicit record() trace. Not a kernel ptrace and not a syscall sandbox.",
+  "codeFiles": [
+    "packages/core/audit.mjs",
+    "packages/core/cloud.mjs"
+  ],
+  "commands": [
+    {
+      "name": "doctor",
+      "summary": "Profiles this computer: CPU, RAM, disk, and GPU when a vendor tool such as nvidia-smi answers. It does not open a socket.",
+      "example": "localsutra doctor --out hardware",
+      "reads": [
+        "node:os host facts",
+        "/proc/meminfo",
+        "working-directory volume via statfs",
+        "PATH stat for ollama, llama-server, and nvidia-smi (not executed)"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "nvidia-smi",
+        "rocm-smi",
+        "amd-smi",
+        "xpu-smi",
+        "sycl-ls",
+        "vulkaninfo",
+        "sysctl",
+        "system_profiler",
+        "powershell",
+        "powershell.exe",
+        "vm_stat"
+      ],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "fit",
+      "summary": "Estimates catalog or model-file memory fit from a profile. It does not open a socket.",
+      "example": "localsutra fit --catalog CATALOG.json --profile hardware.json",
+      "reads": [
+        "--catalog JSON",
+        "--profile JSON",
+        "model file header when --model is a file (tensor bytes are not read)",
+        "--config JSON",
+        "node:os host facts",
+        "/proc/meminfo"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "nvidia-smi",
+        "rocm-smi",
+        "amd-smi",
+        "xpu-smi",
+        "sycl-ls",
+        "vulkaninfo",
+        "sysctl",
+        "system_profiler",
+        "powershell",
+        "powershell.exe",
+        "vm_stat"
+      ],
+      "programsNote": "These programs run only when this command profiles the host. A --profile file is read instead.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "probe",
+      "summary": "HTTP GET to Ollama or llama.cpp on 127.0.0.1 or ::1. It does not send a prompt and it does not use a host outside loopback.",
+      "example": "localsutra probe --runtime ollama",
+      "reads": [],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "loopback",
+      "hosts": [
+        "127.0.0.1",
+        "::1"
+      ],
+      "networkNote": "The endpoint check allows only http://127.0.0.1 and http://[::1]."
+    },
+    {
+      "name": "infer",
+      "summary": "Opt-in Ollama generation on loopback. Prompt and output text are not stored.",
+      "example": "localsutra infer --model NAME",
+      "reads": [],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "loopback",
+      "hosts": [
+        "127.0.0.1",
+        "::1"
+      ]
+    },
+    {
+      "name": "benchmark",
+      "summary": "Synthetic CPU loop. It is not model inference and it does not open a socket.",
+      "example": "localsutra benchmark --runs 5 --out bench",
+      "reads": [],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "compare",
+      "summary": "Compares two sealed benchmark reports. It does not open a socket.",
+      "example": "localsutra compare --a A.json --b B.json",
+      "reads": [
+        "--a JSON",
+        "--b JSON"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "privacy",
+      "summary": "Checks an endpoint string against the loopback rule and lists data the reports can store. It does not open a socket.",
+      "example": "localsutra privacy --out privacy",
+      "reads": [],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": [],
+      "networkNote": "--endpoint is validated and not requested."
+    },
+    {
+      "name": "audit",
+      "summary": "Runs the in-repo safety self-check and writes its reports. The self-check HTTP-requests 127.0.0.1. It does not run a live nvidia-smi.",
+      "example": "localsutra audit --out localsutra-audit",
+      "reads": [
+        "fixture inputs inside the self-check"
+      ],
+      "writes": [
+        "audit-report stem under --out",
+        "artifacts/<name> stems under --out"
+      ],
+      "programs": [],
+      "network": "loopback",
+      "hosts": [
+        "127.0.0.1"
+      ],
+      "networkNote": "Self-check uses fetch and http.request to 127.0.0.1."
+    },
+    {
+      "name": "verify",
+      "summary": "Checks a report SHA-256 seal and prints the result. It does not open a socket.",
+      "example": "localsutra verify --report bench.json",
+      "reads": [
+        "--report JSON"
+      ],
+      "writes": [],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "install-skills",
+      "summary": "Copies package skills into a project IDE directory. It does not open a socket.",
+      "example": "localsutra install-skills --project DIR --ide cursor",
+      "reads": [
+        "skills/*/SKILL.md in this package",
+        "existing skill files and manifest in the project"
+      ],
+      "writes": [
+        "skill files under the project IDE directory",
+        "skills manifest in that directory"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "uninstall-skills",
+      "summary": "Removes project skill files that still match the manifest. It does not open a socket.",
+      "example": "localsutra uninstall-skills --project DIR --ide cursor",
+      "reads": [
+        "skills manifest",
+        "skill files named by that manifest"
+      ],
+      "writes": [
+        "deletes skill files that still match the manifest"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "serve",
+      "summary": "Reads one sealed report and listens on 127.0.0.1. It does not connect to another machine.",
+      "example": "localsutra serve --report bench.json",
+      "reads": [
+        "--report JSON",
+        "LOCALSUTRA_SERVER_TOKEN from the environment (not printed)"
+      ],
+      "writes": [
+        "--init-token file (mode 0600); the token is not printed"
+      ],
+      "programs": [],
+      "network": "loopback",
+      "hosts": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "name": "demo",
+      "summary": "Writes sample reports. It runs the audit self-check, which HTTP-requests 127.0.0.1.",
+      "example": "localsutra demo --out localsutra-demo",
+      "reads": [
+        "fixture inputs inside the audit self-check"
+      ],
+      "writes": [
+        "hardware, fit, runtime, benchmark, and privacy stems under --out"
+      ],
+      "programs": [],
+      "network": "loopback",
+      "hosts": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "name": "advisories",
+      "summary": "Matches an inventory to the offline advisory bundle. It does not open a socket.",
+      "example": "localsutra advisories --inventory inventory.json",
+      "reads": [
+        "advisory bundle JSON (default fixtures/intel/advisories/advisories-bundle.json)",
+        "--inventory JSON",
+        "--profile JSON"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "airgap",
+      "summary": "Prints the air-gap carry steps. With --files it hashes those files. It does not download.",
+      "example": "localsutra airgap --files a,b --checksum-out sums.txt",
+      "reads": [
+        "files named by --files"
+      ],
+      "writes": [
+        "--checksum-out sha256 lines"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": [],
+      "networkNote": "The docker --network none line is printed text. This command does not start docker."
+    },
+    {
+      "name": "ask",
+      "summary": "Answers from an offline intel bundle and an optional inventory. It does not open a socket.",
+      "example": "localsutra ask --question TEXT --bundle bundle.json",
+      "reads": [
+        "--bundle JSON",
+        "--inventory JSON"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "brief",
+      "summary": "Diffs two sealed intel snapshots on disk. It does not open a socket.",
+      "example": "localsutra brief --previous previous.json --current current.json",
+      "reads": [
+        "--previous JSON",
+        "--current JSON"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "check",
+      "summary": "Evaluates a policy file against sealed reports. It does not open a socket.",
+      "example": "localsutra check --policy localsutra-policy.json",
+      "reads": [
+        "--policy JSON",
+        "--profile JSON",
+        "--runtime JSON",
+        "--scan JSON",
+        "--exposure JSON",
+        "node:os host facts",
+        "/proc/meminfo"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "nvidia-smi",
+        "rocm-smi",
+        "amd-smi",
+        "xpu-smi",
+        "sycl-ls",
+        "vulkaninfo",
+        "sysctl",
+        "system_profiler",
+        "powershell",
+        "powershell.exe",
+        "vm_stat"
+      ],
+      "programsNote": "These programs run only when this command profiles the host. A --profile file is read instead.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "cloud",
+      "summary": "Scans a tree for cloud and GPU-host patterns. Default is no socket. --metadata may HTTP to link-local instance metadata.",
+      "example": "localsutra cloud --root .",
+      "reads": [
+        "--root directory tree",
+        "DMI and cgroup text when present"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report",
+        "--summary-md file"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": [],
+      "networkWhen": [
+        {
+          "when": "--metadata",
+          "hosts": [
+            "169.254.169.254",
+            "fd00:ec2::254"
+          ]
+        }
+      ],
+      "networkNote": "--metadata may HTTP only to those link-local addresses. They are not loopback and not a DNS name."
+    },
+    {
+      "name": "completions",
+      "summary": "Prints a shell completion script to stdout. It does not open a socket.",
+      "example": "localsutra completions --shell bash",
+      "reads": [],
+      "writes": [],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "cost",
+      "summary": "Estimates energy, price, and carbon per million tokens from numbers you pass or from a local power read. It does not open a socket.",
+      "example": "localsutra cost --tps 20 --watts 100 --currency EUR",
+      "reads": [
+        "--infer JSON",
+        "--speed JSON",
+        "node:os host facts",
+        "/proc/meminfo",
+        "/sys/class/powercap/"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "nvidia-smi",
+        "rocm-smi",
+        "amd-smi",
+        "xpu-smi",
+        "sycl-ls",
+        "vulkaninfo",
+        "sysctl",
+        "system_profiler",
+        "powershell",
+        "powershell.exe",
+        "vm_stat"
+      ],
+      "programsNote": "nvidia-smi power.draw runs only with --measure-power. A live profile runs when --watts is omitted and power was not measured. powermetrics is not executed.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "datalayer",
+      "summary": "Scans a tree for data-store config. It does not open a socket.",
+      "example": "localsutra datalayer --path .",
+      "reads": [
+        "--path directory tree"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "ss",
+        "netstat"
+      ],
+      "programsNote": "Listener tools are skipped with --skip-listen.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "diagnose",
+      "summary": "Ranks likely causes from facts and printed fix text. It does not run those fixes and it does not open a socket.",
+      "example": "localsutra diagnose --error TEXT",
+      "reads": [
+        "--profile JSON",
+        "--measure JSON",
+        "--infer JSON",
+        "--runtime JSON",
+        "--model JSON",
+        "--exactfit JSON",
+        "--facts JSON",
+        "/proc/meminfo",
+        "/proc/swaps",
+        "/proc/net/tcp",
+        "/proc/net/tcp6",
+        "/sys/class/power_supply/"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "powercfg",
+        "netstat",
+        "sysctl",
+        "pmset"
+      ],
+      "programsNote": "Those programs run only with --live.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "docs",
+      "summary": "Prints titles and chapters from README.md and documents/md on disk. It does not open a socket.",
+      "example": "localsutra docs --topic command-contracts",
+      "reads": [
+        "README.md",
+        "documents/md/"
+      ],
+      "writes": [],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "explain",
+      "summary": "Prints a short meaning for a command name from this contract file when it is present. It does not open a socket.",
+      "example": "localsutra explain --code doctor",
+      "reads": [
+        "docs/command-contracts.json"
+      ],
+      "writes": [],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "exposure",
+      "summary": "Reads listeners and config for local AI ports. It does not open a public socket. --probe-address opens TCP to a local or LAN address you pass.",
+      "example": "localsutra exposure --path .",
+      "reads": [
+        "--path directory tree",
+        "/proc/net/tcp",
+        "/proc/net/tcp6",
+        "/proc/version"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "ss",
+        "netstat",
+        "lsof",
+        "powershell.exe"
+      ],
+      "network": "none",
+      "hosts": [],
+      "networkNote": "--probe-address is not a fixed host, so checkTrace rejects that socket until the address is listed."
+    },
+    {
+      "name": "fleet",
+      "summary": "Merges sealed hardware reports from a directory. It does not open a socket.",
+      "example": "localsutra fleet --dir DIR",
+      "reads": [
+        "JSON files in --dir or named by --reports"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report",
+        "--csv file",
+        "--json-export file"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "history",
+      "summary": "Stores sealed reports in a local directory you name. It does not open a socket.",
+      "example": "localsutra history --action list --history-dir DIR",
+      "reads": [
+        "--history-dir files",
+        "--report JSON",
+        "--a JSON",
+        "--b JSON"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report",
+        "files under --history-dir"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "intel",
+      "summary": "Offline intel bundle status, verify, or import. Network is used only for --sync, and only to the named allow-list.",
+      "example": "localsutra intel --status",
+      "reads": [
+        "intel bundle directory",
+        "--import file",
+        "--bundle path"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report",
+        "bundle files in the intel directory on import or successful --sync"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": [],
+      "networkWhen": [
+        {
+          "when": "--sync",
+          "network": "named-hosts",
+          "hosts": [
+            "github.com",
+            "api.github.com",
+            "objects.githubusercontent.com",
+            "release-assets.githubusercontent.com",
+            "codeload.github.com",
+            "osv.dev",
+            "api.osv.dev"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "summary": "Reads the local AI stack and optional SBOM sidecars. The CLI does not pass a loopback fetch, so this command does not open a socket.",
+      "example": "localsutra inventory --path .",
+      "reads": [
+        "--path directory tree",
+        "node:os host facts"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report",
+        "--out stem .cdx.json and .spdx.json when --sbom is set"
+      ],
+      "programs": [
+        "ollama",
+        "llama-server",
+        "llama-cli",
+        "llama.cpp",
+        "vllm",
+        "sglang",
+        "lmstudio",
+        "lms",
+        "jan",
+        "local-ai",
+        "localai",
+        "koboldcpp",
+        "koboldcpp.exe",
+        "text-generation-webui",
+        "open-webui",
+        "comfyui",
+        "mlc_llm",
+        "mlc-chat",
+        "text-generation-launcher",
+        "python",
+        "pip",
+        "uv",
+        "conda",
+        "docker",
+        "nvidia-smi",
+        "rocm-smi",
+        "amd-smi",
+        "xpu-smi",
+        "sycl-ls",
+        "vulkaninfo",
+        "sysctl",
+        "system_profiler",
+        "powershell",
+        "powershell.exe",
+        "vm_stat"
+      ],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "issue",
+      "summary": "Prints a redacted support note. --github prints a title-only URL and does not send the note.",
+      "example": "localsutra issue --command doctor --code 2",
+      "reads": [
+        "documents/md/18-error-codes.md",
+        "os username, hostname, and homedir (redacted in the note)"
+      ],
+      "writes": [],
+      "programs": [],
+      "network": "none",
+      "hosts": [],
+      "networkNote": "No HTTP request is made."
+    },
+    {
+      "name": "keys",
+      "summary": "Writes or reads a local Ed25519 key and trust file. It does not open a socket.",
+      "example": "localsutra keys --action verify --report bench.json",
+      "reads": [
+        "--file PEM",
+        "--trust JSON",
+        "--pub PEM",
+        "--key PEM",
+        "--report JSON"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report",
+        "--file private key on init",
+        "--trust file on trust or revoke"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "measure",
+      "summary": "Opt-in loopback generation timing. It does not use a host outside loopback.",
+      "example": "localsutra measure --runtime ollama --model NAME",
+      "reads": [
+        "node:os host facts",
+        "/proc/meminfo"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "nvidia-smi",
+        "rocm-smi",
+        "amd-smi",
+        "xpu-smi",
+        "sycl-ls",
+        "vulkaninfo",
+        "sysctl",
+        "system_profiler",
+        "powershell",
+        "powershell.exe",
+        "vm_stat"
+      ],
+      "programsNote": "Vendor tools run unless --expect-gpu is set. Generation is loopback HTTP to a runtime that is already up.",
+      "network": "loopback",
+      "hosts": [
+        "127.0.0.1",
+        "::1"
+      ]
+    },
+    {
+      "name": "modelinfo",
+      "summary": "Reads a model header for an exact fit figure. Tensor bytes are not read. It does not open a socket.",
+      "example": "localsutra modelinfo --model FILE",
+      "reads": [
+        "model file header",
+        "--config JSON",
+        "--profile JSON",
+        "node:os host facts",
+        "/proc/meminfo"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "nvidia-smi",
+        "rocm-smi",
+        "amd-smi",
+        "xpu-smi",
+        "sycl-ls",
+        "vulkaninfo",
+        "sysctl",
+        "system_profiler",
+        "powershell",
+        "powershell.exe",
+        "vm_stat"
+      ],
+      "programsNote": "These programs run only when this command profiles the host. A --profile file is read instead.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "next",
+      "summary": "Prints the next local command from a profile file, or tells you to run doctor. It does not run doctor and it does not open a socket.",
+      "example": "localsutra next --profile hardware.json",
+      "reads": [
+        "--profile JSON"
+      ],
+      "writes": [],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "offline-check",
+      "summary": "Reports whether this Node process opened a new network handle during its own observation window. It does not prove the machine is offline.",
+      "example": "localsutra offline-check",
+      "reads": [],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": [],
+      "networkNote": "The observer records async-hook type names in this process. It does not call DNS or connect."
+    },
+    {
+      "name": "publish-check",
+      "summary": "Scans a folder for keys and risky filenames before you publish. It does not upload.",
+      "example": "localsutra publish-check --path .",
+      "reads": [
+        "--path directory tree",
+        "--hf-token file",
+        "--ollama-key file"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "git"
+      ],
+      "programsNote": "git runs only with --git-history.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "recommend",
+      "summary": "Picks catalog rows that fit a profile. It does not open a socket.",
+      "example": "localsutra recommend --task chat --profile hardware.json",
+      "reads": [
+        "catalog JSON (default fixtures/intel/models-catalog.json)",
+        "--profile JSON",
+        "--whatsnew catalog",
+        "--verify-file bytes"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "nvidia-smi",
+        "rocm-smi",
+        "amd-smi",
+        "xpu-smi",
+        "sycl-ls",
+        "vulkaninfo",
+        "sysctl",
+        "system_profiler",
+        "powershell",
+        "powershell.exe",
+        "vm_stat"
+      ],
+      "programsNote": "These programs run only when this command profiles the host. A --profile file is read instead.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "redact",
+      "summary": "Prints a report JSON with a privacy level applied. It does not open a socket.",
+      "example": "localsutra redact --report bench.json --level standard",
+      "reads": [
+        "--report JSON"
+      ],
+      "writes": [],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "results",
+      "summary": "Prints data/results/published.json. Every row is user-submitted. It does not open a socket.",
+      "example": "localsutra results",
+      "reads": [
+        "data/results/published.json"
+      ],
+      "writes": [],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "sanity",
+      "summary": "Sends fixed prompts to loopback Ollama, or with --template-only only reads a model file.",
+      "example": "localsutra sanity --model NAME",
+      "reads": [
+        "--model-file",
+        "--compare-file"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "loopback",
+      "hosts": [
+        "127.0.0.1",
+        "::1"
+      ],
+      "networkNote": "--template-only does not contact a runtime."
+    },
+    {
+      "name": "scan-model",
+      "summary": "Reads model files, Modelfiles, and Ollama digest files offline. It does not open a socket.",
+      "example": "localsutra scan-model --path .",
+      "reads": [
+        "--path file or directory",
+        "--ollama-dir"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "scan",
+      "summary": "Scans a repository tree for exposure and secret patterns. It does not open a socket.",
+      "example": "localsutra scan --path .",
+      "reads": [
+        "--path directory tree"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report",
+        "--sarif file",
+        "--junit file",
+        "--summary-md file"
+      ],
+      "programs": [
+        "git"
+      ],
+      "programsNote": "git runs only with --changed-since.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "secrets",
+      "summary": "Scans a tree for secret patterns. Values are not printed. It does not open a socket.",
+      "example": "localsutra secrets --path .",
+      "reads": [
+        "--path directory tree",
+        "--shell-history-path file",
+        "--hf-token file",
+        "--ollama-key file",
+        "--report JSON"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "git"
+      ],
+      "programsNote": "git runs only with --git-history.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "security-info",
+      "summary": "Prints the package version and the statement count in advisories/localsutra.vex.json. It does not open a socket.",
+      "example": "localsutra security-info",
+      "reads": [
+        "advisories/localsutra.vex.json"
+      ],
+      "writes": [],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "speed",
+      "summary": "Estimates tokens per second from an in-process memory bandwidth test. It does not open a socket.",
+      "example": "localsutra speed --model FILE",
+      "reads": [
+        "model file header",
+        "--profile JSON",
+        "--infer-report JSON",
+        "calibration.json under LOCALSUTRA_HOME or ~/.localsutra"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report",
+        "calibration.json when --calibrate is set"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "supplychain",
+      "summary": "Scans skills, rules, and MCP config in a tree. It does not open a socket.",
+      "example": "localsutra supplychain --path .",
+      "reads": [
+        "--path directory tree",
+        "--skills-source directory"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "support-bundle",
+      "summary": "Writes a zip of a redacted note on this machine. Nothing is uploaded.",
+      "example": "localsutra support-bundle --out note.zip",
+      "reads": [
+        "documents/md/18-error-codes.md",
+        "--include file",
+        "os username, hostname, and homedir (redacted in the note)"
+      ],
+      "writes": [
+        "--out zip (STORE method, no compression)"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "ui",
+      "summary": "Serves one local report as HTML on 127.0.0.1. It does not connect to another machine.",
+      "example": "localsutra ui --report bench.json",
+      "reads": [
+        "--report JSON",
+        "LOCALSUTRA_SERVER_TOKEN from the environment (not printed)"
+      ],
+      "writes": [],
+      "programs": [],
+      "network": "loopback",
+      "hosts": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "name": "verify-install",
+      "summary": "Hashes files named by a manifest and compares them. It does not open a socket.",
+      "example": "localsutra verify-install --manifest sums.json --root .",
+      "reads": [
+        "--manifest JSON",
+        "regular files under --root that the manifest names"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "watch",
+      "summary": "Prints schedule text for a command you name. It does not install the schedule and it does not open a socket.",
+      "example": "localsutra watch --install-schedule --command \"localsutra brief --previous previous.json --current current.json\"",
+      "reads": [],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report",
+        "--out-file when --write is set"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "whatif",
+      "summary": "Recomputes fit with hypothetical RAM, VRAM, quant, context, or GPU. It does not open a socket and it does not look up prices.",
+      "example": "localsutra whatif --catalog CATALOG.json --ram +16GB",
+      "reads": [
+        "--catalog JSON",
+        "--profile JSON",
+        "--gpu-table JSON",
+        "node:os host facts",
+        "/proc/meminfo"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "nvidia-smi",
+        "rocm-smi",
+        "amd-smi",
+        "xpu-smi",
+        "sycl-ls",
+        "vulkaninfo",
+        "sysctl",
+        "system_profiler",
+        "powershell",
+        "powershell.exe",
+        "vm_stat"
+      ],
+      "programsNote": "These programs run only when this command profiles the host. A --profile file is read instead.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "why",
+      "summary": "Explains where a number in a report came from. It does not open a socket.",
+      "example": "localsutra why --report bench.json --field estimate.rangeGB.likely",
+      "reads": [
+        "--report JSON"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": []
+    }
+  ]
+}

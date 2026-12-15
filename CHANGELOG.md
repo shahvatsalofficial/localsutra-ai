@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.6.0 - 2026-12-16
+- **Offline trust and everyday experience (epic 14yh2xk1ujm, E1–E16, one release).** Not split across versions.
+- **Trust:** `offline-check` watches this process for new sockets. `verify-install` hashes a manifest and exits 1 when a listed file changes. A CI job drops new outbound traffic after checkout, then runs doctor, help, offline-check, and verify. Checkout and Node setup still use the network.
+- **Air-gap:** `airgap` prints the carry flow. `packaging/Dockerfile` has no `npm install` and documents `docker run --network none`. `scripts/build-sea.mjs` can write a Node SEA prep blob for the current OS. That blob is not a fused executable, and the image was not pulled here.
+- **Threat model:** rows T16–T23. `writeReportFile` requests mode `0600` on POSIX. Windows ACLs are not that mode. No external review was commissioned.
+- **First run:** no arguments print a local summary and three next commands. `explain NAME`, `next`, and shell completions for bash, zsh, fish, and PowerShell.
+- **UI:** `ui` serves one HTML page on `127.0.0.1` with a 24+ character token. A VS Code view reads a local report file. It was not launched in the editor.
+- **API:** `localsutra-ai/api` exports `profileHost`, `fitCatalog`, `privacyAudit`, and `verifySeal`. Schemas live in `schemas/v1/`. Report version stays in `schema`.
+- **Results database:** validator rejects synthetic rows and personal fields. Published entries: 0. Ten seeds from three GPU families were not measured.
+- **Signatures:** Ed25519 sits beside the SHA-256 seal. `keys` manages a local key. `verify` still checks the seal, and rejects a signed report whose signature does not match. An unknown key is reported. The secret is not a Sigstore signer. Intel bundles still use the fixture key.
+- **Contracts:** `docs/command-contracts.json` lists reads, writes, programs, and network per command. `checkTrace` fails a planted extra socket or file read. The CLI does not record a kernel trace.
+- **Privacy:** levels minimal, standard, and full. `infer` and `measure` store a salted prompt hash. The salt stays in the process, or in `LOCALSUTRA_PROMPT_SALT`. It is not in the report. There is no durable salt file.
+- **Security program:** private advisory URL, volunteer targets of 3 days to acknowledge and 14 days for a fix plan, `docs/security.txt`, and an empty VEX file. No CVE was invented. No PGP key is published.
+- **Quality:** CI also runs `macos-latest` Node 22 and `ubuntu-24.04-arm` Node 22. Those rows are not required checks. Help on one Windows sample was 1440 ms, over a 300 ms goal and under the 3 s fail line. WSL2 is not a hosted job.
+- **Install channels:** tag `v0.5.0` archive digests are real and signed (`packaging/SHA256SUMS`, minisign public key `31CE738463D899B5`). Homebrew tap `shahvatsalofficial/homebrew-localsutra` and Scoop bucket `shahvatsalofficial/scoop-localsutra` are public. winget-pkgs and Ubuntu apt were not submitted. The minisign secret is not in git.
+- **Access:** `docs` search and a man page. Five quick starts are machine drafts. Native-speaker review was not done. axe was not run.
+- **Project:** CONTRIBUTING, conduct, issue forms, roadmap, and 20 proposed good-first tasks. Two volunteers did not merge a pull request.
+- **Support:** `issue` prints redacted Markdown. `--github` prints a title-only URL. `support-bundle` writes an uncompressed zip. Nothing is uploaded.
+- **Not claimed:** OpenSSF Gold, a Lighthouse score, a five-person test, an independent security review, or ten real GPU-family measurements.
+
 ## 0.5.0 - 2026-12-13
 - **New look and feel (epic 14yh2xk1ujk, one release):** README, GitHub Pages, HTML reports, and brand surfaces. Not split across versions.
 - **README:** light and dark logo via `<picture>`, promise line, Personal / Team / Air-gap path cards, links to the what-if calculator, `docs/brand.md` and `docs/faq-source.md`. Clone commands use `packages/cli/index.mjs` (there is no `bin/localsutra.mjs`).

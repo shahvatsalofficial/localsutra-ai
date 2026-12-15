@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Vatsal Shah
+# There is no Ubuntu apt component. The source digest is the tag tarball.
+Package: localsutra
+Version: 0.5.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: nodejs (>= 22)
+Maintainer: Vatsal Shah <https://github.com/shahvatsalofficial>
+Homepage: https://github.com/shahvatsalofficial/localsutra-ai/releases/tag/v0.5.0
+Description: Offline-first local AI readiness CLI
+ Source tarball https://github.com/shahvatsalofficial/localsutra-ai/archive/refs/tags/v0.5.0.tar.gz
+ SHA-256 2a7aa719ab32d71367061a94946aa1bd799d94a5119576a44368194931b60377
+ This file is not an apt repository and it is not in Ubuntu.

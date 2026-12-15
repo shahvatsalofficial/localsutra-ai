@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright (c) 2026 Vatsal Shah
-import {assert, safeUrl, redact, seal, summary, number, hash, cleanText} from './util.mjs';
+import {assert, safeUrl, redact, seal, summary, number, cleanText} from './util.mjs';
+import {reportPromptHash} from '../trust/privacy-levels.mjs';
 
 const PORTS = {ollama: 11434, llama: 8080};
 const PATHS = {ollama: '/api/tags', llama: '/health'};
@@ -108,14 +109,14 @@ export async function inferOllama({model, prompt = 'LocalSutra benchmark: respon
     });
   }
   return seal({
-    schema: 'localsutra.inference.v1', runtime: 'ollama', model: cleanText(model), endpoint: url, mode: 'explicit_opt_in', runs, promptHash: hash(prompt),
+    schema: 'localsutra.inference.v1', runtime: 'ollama', model: cleanText(model), endpoint: url, mode: 'explicit_opt_in', runs, promptHash: reportPromptHash(prompt),
     timing: summary(samples.map(s => s.wallMs)), samples,
     limitations: [
       'Wall timing includes HTTP overhead and, on the first run, model load time',
       'Process RSS measures this CLI, not the Ollama process',
       'Token counters are used only where Ollama reported them',
       'A loopback destination does not prove the external runtime has no egress',
-      'Prompt and output text are intentionally not recorded (hash only)'
+      'Prompt and output text are intentionally not recorded (salted hash only; the salt is not in this report)'
     ]
   });
 }

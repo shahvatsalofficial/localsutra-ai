@@ -1,0 +1,11 @@
+{
+  "version": "0.5.0",
+  "description": "Offline-first local AI readiness CLI",
+  "homepage": "https://github.com/shahvatsalofficial/localsutra-ai",
+  "license": "Apache-2.0",
+  "notes": "Not in an official Scoop bucket. Hash is SHA-256 of the GitHub tag archive v0.5.0.zip, computed 2026-12-15. Node.js 22 or newer is required.",
+  "url": "https://github.com/shahvatsalofficial/localsutra-ai/archive/refs/tags/v0.5.0.zip",
+  "hash": "2f6cabf50d7d3230ec09991527268c40517b4839aaca28639dbe2906ea20df58",
+  "extract_dir": "localsutra-ai-0.5.0",
+  "bin": [["packages\\cli\\index.mjs", "localsutra"]]
+}

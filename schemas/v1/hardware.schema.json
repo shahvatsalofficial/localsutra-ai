@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shahvatsalofficial/localsutra-ai/main/schemas/v1/hardware.schema.json",
+  "title": "LocalSutra hardware profile report",
+  "description": "Sealed object returned by profileHost. schemaVersion.const is the report id stored in the schema property. Producers do not emit a separate schemaVersion key. additionalProperties false closes this object and profile.tools. profile.gpu, profile.npu and profile.storage allow additional properties because probe output adds vendor fields. Omitting additionalProperties means additional keys are allowed.",
+  "schemaVersion": {
+    "const": "localsutra.hardware.v1"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "localsutra.hardware.v1"
+    },
+    "source": {
+      "type": "string"
+    },
+    "profile": {
+      "$ref": "#/$defs/profile"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "canonicalVersion": {
+      "const": 1
+    },
+    "evidence": {
+      "$ref": "#/$defs/evidence"
+    }
+  },
+  "required": [
+    "schema",
+    "source",
+    "profile",
+    "limitations",
+    "canonicalVersion",
+    "evidence"
+  ],
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "canonicalVersion": {
+          "const": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "algorithm",
+        "sha256",
+        "canonicalVersion"
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "architecture": {
+          "type": "string"
+        },
+        "wsl": {
+          "type": "boolean"
+        },
+        "cpuLogical": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cpuModel": {
+          "type": "string"
+        },
+        "ramBytes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "freeRamBytes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "memorySource": {
+          "type": "string"
+        },
+        "systemMemoryBytesEstimate": {
+          "type": "number"
+        },
+        "gpu": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "npu": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "storage": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "tools": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ollama": {
+              "type": "boolean"
+            },
+            "llamaServer": {
+              "type": "boolean"
+            },
+            "nvidiaSmi": {
+              "type": "boolean"
+            },
+            "node": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ollama",
+            "llamaServer",
+            "nvidiaSmi",
+            "node"
+          ]
+        }
+      },
+      "required": [
+        "os",
+        "architecture",
+        "wsl",
+        "cpuLogical",
+        "cpuModel",
+        "ramBytes",
+        "freeRamBytes",
+        "memorySource",
+        "systemMemoryBytesEstimate",
+        "gpu",
+        "npu",
+        "storage",
+        "tools"
+      ]
+    }
+  }
+}

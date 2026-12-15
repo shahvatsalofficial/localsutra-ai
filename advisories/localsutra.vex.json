@@ -1,0 +1,12 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/shahvatsalofficial/localsutra-ai/blob/main/advisories/localsutra.vex.json",
+  "author": "Vatsal Shah",
+  "role": "Project maintainer",
+  "timestamp": "2026-12-15T00:00:00.000Z",
+  "last_updated": "2026-12-15T00:00:00.000Z",
+  "version": 1,
+  "tooling": "Hand-maintained repository file. Dry-run is this file, not a published GitHub Security Advisory.",
+  "statements": [],
+  "note": "No advisory has been issued. statements is empty. This file is a dry-run in the repository, not a published GitHub Security Advisory."
+}

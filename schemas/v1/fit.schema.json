@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/shahvatsalofficial/localsutra-ai/main/schemas/v1/fit.schema.json",
+  "title": "LocalSutra fit catalog report",
+  "description": "Sealed object returned by fitCatalog (schema localsutra.catalog.v1). Each results item is a localsutra.fit.v1 fit report. schemaVersion.const is stored in the schema property. Producers do not emit a separate schemaVersion key. additionalProperties false closes the catalog, each fit row, model, hardware snapshot, estimate, rangeGB, summary, inputs and evidence. estimate.vram allows additional properties because the VRAM note changes with GPU status. Omitting additionalProperties means additional keys are allowed.",
+  "schemaVersion": {
+    "const": "localsutra.catalog.v1"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "localsutra.catalog.v1"
+    },
+    "inputs": {
+      "$ref": "#/$defs/catalogInputs"
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/fitResult"
+      }
+    },
+    "canonicalVersion": {
+      "const": 1
+    },
+    "evidence": {
+      "$ref": "#/$defs/evidence"
+    }
+  },
+  "required": [
+    "schema",
+    "inputs",
+    "summary",
+    "results",
+    "canonicalVersion",
+    "evidence"
+  ],
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "canonicalVersion": {
+          "const": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "algorithm",
+        "sha256",
+        "canonicalVersion"
+      ]
+    },
+    "catalogInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "profileSource": {
+          "type": "string"
+        },
+        "profileSha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trust": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "profileSource",
+        "profileSha256",
+        "trust"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fitsComfortably": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "doesNotFit": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unknown": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "total",
+        "fitsComfortably",
+        "tight",
+        "doesNotFit",
+        "unknown"
+      ]
+    },
+    "fitResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "schemaVersion": {
+        "const": "localsutra.fit.v1"
+      },
+      "properties": {
+        "schema": {
+          "const": "localsutra.fit.v1"
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "profileSource": {
+              "type": "string"
+            },
+            "profileSha256": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "profileSource",
+            "profileSha256"
+          ]
+        },
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "parametersB": {
+              "type": "number"
+            },
+            "bitsPerWeight": {
+              "type": "number"
+            },
+            "contextTokens": {
+              "type": "number"
+            },
+            "license": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "parametersB",
+            "bitsPerWeight",
+            "contextTokens",
+            "license",
+            "source"
+          ]
+        },
+        "hardware": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "os": {
+              "type": "string"
+            },
+            "architecture": {
+              "type": "string"
+            },
+            "freeRamGB": {
+              "type": "number"
+            },
+            "usableRamGB": {
+              "type": "number"
+            },
+            "gpuStatus": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "os",
+            "architecture",
+            "freeRamGB",
+            "usableRamGB",
+            "gpuStatus"
+          ]
+        },
+        "estimate": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "weightsGB": {
+              "type": "number"
+            },
+            "kvCacheGB": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "overheadGB": {
+              "type": "number"
+            },
+            "multiplier": {
+              "type": "number"
+            },
+            "reserveGB": {
+              "type": "number"
+            },
+            "rangeGB": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "best": {
+                  "type": "number"
+                },
+                "likely": {
+                  "type": "number"
+                },
+                "worst": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "best",
+                "likely",
+                "worst"
+              ]
+            },
+            "estimatedRequiredGB": {
+              "type": "number"
+            },
+            "fitCategory": {
+              "enum": [
+                "fits_comfortably",
+                "tight",
+                "does_not_fit",
+                "unknown"
+              ]
+            },
+            "kind": {
+              "const": "heuristic_not_measured"
+            },
+            "vram": {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "gpuOffloading": {
+              "type": "string"
+            },
+            "speed": {
+              "type": "string"
+            },
+            "modelQuality": {
+              "type": "string"
+            },
+            "assumptions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "weightsGB",
+            "kvCacheGB",
+            "overheadGB",
+            "multiplier",
+            "reserveGB",
+            "rangeGB",
+            "estimatedRequiredGB",
+            "fitCategory",
+            "kind",
+            "vram",
+            "gpuOffloading",
+            "speed",
+            "modelQuality",
+            "assumptions"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "canonicalVersion": {
+          "const": 1
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "schema",
+        "inputs",
+        "model",
+        "hardware",
+        "estimate",
+        "limitations",
+        "canonicalVersion",
+        "evidence"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+name: Feature request
+description: Propose a capability, with its safety and evidence implications
+title: "Feature: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="brand/svg/logo-horizontal-dark.svg">
+          <img src="brand/svg/logo-horizontal-light.svg" alt="" width="220">
+        </picture>
+
+        Propose the behaviour and how it would be tested offline. Do not paste secrets, tokens, API keys, prompts, or a hardware inventory. This form does not collect credentials.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or job to be done
+      description: Who hits this, and what they are trying to finish.
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: Proposed behaviour
+      description: What the command or document would do. Say what it must not do.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety impact
+      description: Network, files, permissions, and any data the change would read or write. Default stays offline. Only intel --sync may use allow-listed HTTPS.
+    validations:
+      required: true
+  - type: textarea
+    id: offline_test
+    attributes:
+      label: How would it be tested without a cloud service?
+      description: A node:test idea or a redacted fixture. No live account and no secret.
+    validations:
+      required: true
+  - type: checkboxes
+    id: no_secrets
+    attributes:
+      label: Before you submit
+      options:
+        - label: This request does not include secrets, tokens, prompts, private keys, or a hardware inventory.
+          required: true

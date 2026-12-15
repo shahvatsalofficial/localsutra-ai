@@ -1,0 +1,34 @@
+{
+  "name": "localsutra-report-view",
+  "displayName": "LocalSutra report",
+  "description": "Shows verdict text from one local LocalSutra report JSON file. Does not use a network API.",
+  "version": "0.6.0",
+  "publisher": "localsutra",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onView:localsutra.report"],
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "localsutra.report",
+          "name": "LocalSutra report"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "LocalSutra",
+      "properties": {
+        "localsutra.reportPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to one local LocalSutra report JSON file. The view reads this file and shows its verdict text."
+        }
+      }
+    }
+  }
+}

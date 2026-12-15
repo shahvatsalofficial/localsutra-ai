@@ -1,0 +1,103 @@
+.TH LOCALSUTRA 1 "2026" "LocalSutra AI" "User Commands"
+.SH NAME
+localsutra \- offline-first CLI for local hardware, model-memory fit, and loopback checks
+.SH SYNOPSIS
+.B localsutra doctor
+.RB [ \-\-out
+.IR file ]
+.RB [ \-\-format
+.IR json|md|html ]
+.br
+.B localsutra fit
+.RB [ \-\-catalog
+.IR file ]
+.RB [ \-\-profile
+.IR file ]
+.br
+.B localsutra probe
+.B \-\-runtime
+.IR ollama|llama
+.br
+.B localsutra docs
+.B \-\-search
+.I text
+.RB [ \-\-plain ]
+.br
+.B localsutra help
+.SH DESCRIPTION
+LocalSutra AI profiles the machine it runs on, estimates or reads model-memory fit, and checks whether Ollama or llama.cpp answers on loopback.
+It does not use the network for
+.B help
+topics or for
+.BR docs .
+Numbers stay labelled
+.I measured ,
+.I estimated ,
+.I unknown ,
+or
+.IR not_run .
+This page does not call a setup safe or secure.
+.PP
+.B NO_COLOR
+and
+.B \-\-plain
+are lead wiring in the CLI entry point
+.RI ( packages/cli/index.mjs ).
+When either applies, that entry point should call the exported help topic function with plain text.
+The
+.B help
+command stays special-cased there.
+The
+.B docs
+command reads
+.I README.md
+and
+.I documents/md
+on disk.
+Its
+.B \-\-plain
+flag asks for the same plain text.
+.SH COMMANDS
+.TP
+.B doctor
+Hardware profile: operating system, CPU, RAM, disk, and GPU when
+.I nvidia-smi
+is on PATH.
+What was not observed stays
+.IR unknown .
+.TP
+.B fit
+Approximate model-memory fit from a catalog, or a fit read from a model file header.
+The result is an estimate or a header read.
+It does not promise the model will load.
+.TP
+.B probe
+Loopback health check for Ollama or llama.cpp.
+This is not inference.
+.SH FILES
+.TP
+.I documents/md/*.md
+Offline chapters. A topic slug is the file name without
+.IR .md .
+.TP
+.I README.md
+Also searched by
+.BR docs\ \-\-search .
+.TP
+.I docs/i18n/hi/quickstart.md
+.I docs/i18n/es/quickstart.md
+.I docs/i18n/de/quickstart.md
+.I docs/i18n/ja/quickstart.md
+.I docs/i18n/pt/quickstart.md
+Short quick starts.
+Each file begins with a machine-draft status line.
+Native-speaker review has not been done.
+.TP
+.I man/localsutra.1
+This page.
+.SH "SEE ALSO"
+Trust chapter:
+.B documents/md/19-trust.md
+.PP
+Plain text, NO_COLOR, and why axe was not run are recorded in
+.BR documents/md/32-access.md .
