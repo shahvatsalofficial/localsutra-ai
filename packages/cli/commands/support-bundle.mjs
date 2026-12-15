@@ -13,7 +13,7 @@ async function loadErrorDoc(root) {
     if (!info.isFile() || info.size > 1_000_000) return null;
     return await readFile(file, 'utf8');
   } catch (e) {
-    if (e && e.code === 'ENOENT') return null;
+    if (e && (e.code === 'ENOENT' || e.code === 'ENOTDIR')) return null;
     throw e;
   }
 }

@@ -6,11 +6,7 @@ This page describes the behaviour in that file set. It is a description of the m
 
 ## What gets written
 
-`keys --action init --file PATH` generates an Ed25519 key with Node's `generateKeyPairSync` and writes a PKCS8 PEM. The command requests mode `0600` and calls `chmod` with the same mode. On POSIX that is the intended file mode. On the Windows host used while writing this page, a new key file was observed as mode `666`, and the private-key header was:
-
-```text
------BEGIN PRIVATE KEY-----
-```
+`keys --action init --file PATH` generates an Ed25519 key with Node's `generateKeyPairSync` and writes a PKCS8 PEM. The command requests mode `0600` and calls `chmod` with the same mode. On POSIX that is the intended file mode. On the Windows host used while writing this page, a new key file was observed as mode `666`. The first line of that PEM is five dashes, the words BEGIN PRIVATE KEY, and five dashes. That line is not copied here.
 
 `--pass PASSPHRASE` encrypts that PKCS8 PEM with AES-256-CBC. There is no interactive prompt. The passphrase is a command-line option, so a local process listing can show it. The key receipt does not include the passphrase or the private PEM. It does include the public key and the key id.
 
