@@ -8,9 +8,9 @@
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 3399335936,
-    "memorySource": "os.freemem",
-    "systemMemoryBytesEstimate": 30368145408,
+    "freeRamBytes": 1895362560,
+    "memorySource": "windows-free-physical",
+    "systemMemoryBytesEstimate": 31872118784,
     "gpu": {
       "status": "detected",
       "source": "windows-cim",
@@ -85,7 +85,7 @@
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 155385651200,
+      "freeBytes": 155173380096,
       "scope": "working directory volume"
     },
     "tools": {
@@ -109,6 +109,6 @@
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "d8ba05c3a3a164156e08cfbdb0f8df50b9fc1b7fde9d97a468466cf9c33ea7cf"
+    "sha256": "a8356898245209019d43e9c7ccbe3ff52d7099315c772af9c6c36fef32d13ca8"
   }
 }

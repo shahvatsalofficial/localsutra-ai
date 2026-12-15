@@ -12,12 +12,12 @@
   "statistics": {
     "wallMs": {
       "samples": 5,
-      "mean": 0.60246,
-      "median": 0.4365,
-      "p95": 0.9639,
-      "min": 0.3615,
-      "max": 0.9639,
-      "stdev": 0.2940677864030673
+      "mean": 0.54936,
+      "median": 0.3769,
+      "p95": 0.8946,
+      "min": 0.2884,
+      "max": 0.8946,
+      "stdev": 0.2809587211673629
     },
     "cpuUserMs": {
       "samples": 5,
@@ -30,48 +30,48 @@
     },
     "rssBytes": {
       "samples": 5,
-      "mean": 74384998.4,
-      "median": 74395648,
-      "p95": 74395648,
-      "min": 74342400,
-      "max": 74395648,
-      "stdev": 23813.22953318176
+      "mean": 69005312,
+      "median": 69001216,
+      "p95": 69074944,
+      "min": 68947968,
+      "max": 69074944,
+      "stdev": 45241.79872639902
     }
   },
   "samples": [
     {
-      "wallMs": 0.9639,
+      "wallMs": 0.8946,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 74342400,
+      "processRssBytes": 68947968,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.8788,
+      "wallMs": 0.8112,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 74395648,
+      "processRssBytes": 69001216,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3615,
+      "wallMs": 0.2884,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 74395648,
+      "processRssBytes": 69001216,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3716,
+      "wallMs": 0.3757,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 74395648,
+      "processRssBytes": 69001216,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.4365,
+      "wallMs": 0.3769,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 74395648,
+      "processRssBytes": 69074944,
       "checksum": 35980960
     }
   ],
@@ -86,6 +86,6 @@
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "dbed25ef1a01ec7237b3f43f0a121fdbb973469a67c2a82d838cc82e0d12798d"
+    "sha256": "00ebbcc61baebcacc8774aa7738af3cb9ef2dff253ae48c50df44e643c96e445"
   }
 }

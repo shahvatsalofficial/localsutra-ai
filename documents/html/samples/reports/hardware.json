@@ -8,9 +8,9 @@
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 3856982016,
-    "memorySource": "os.freemem",
-    "systemMemoryBytesEstimate": 29910499328,
+    "freeRamBytes": 2236936192,
+    "memorySource": "windows-free-physical",
+    "systemMemoryBytesEstimate": 31530545152,
     "gpu": {
       "status": "detected",
       "source": "windows-cim",
@@ -67,17 +67,25 @@
         },
         {
           "tool": "powershell",
-          "result": "failed_or_empty"
+          "result": "parsed"
         }
       ]
     },
     "npu": {
-      "status": "unknown",
-      "reason": "No NPU was detected by the available probes (Windows PnP, sycl-ls, Apple Silicon inference). Absence is not proven; capacity is never claimed."
+      "status": "detected",
+      "devices": [
+        {
+          "vendor": "intel",
+          "name": "Intel(R) AI Boost",
+          "source": "windows-pnp",
+          "detectionOnly": true
+        }
+      ],
+      "reason": "Detected by name or class only. No TOPS, memory or runtime support is claimed."
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 155385663488,
+      "freeBytes": 155172335616,
       "scope": "working directory volume"
     },
     "tools": {
@@ -101,6 +109,6 @@
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "a82e7bbcfb61a92fc7207c3521e7125d0b9fdb8bdc478f2f871a80a14c786c67"
+    "sha256": "90d1cdf7ecb8bbb7a2d2dec102f11ab76caafeefddd23d1324a2e9151ab02bbe"
   }
 }

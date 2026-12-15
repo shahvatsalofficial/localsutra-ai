@@ -173,10 +173,10 @@ function render(md) {
 
 // ---------- site structure ----------
 const GROUPS = [
-  ['Start here', ['05-user-guide', '16-role-guides', '17-troubleshooting', '18-error-codes', '14-real-world-scenarios', '15-how-it-works', '01-executive-summary']],
-  ['Concepts', ['02-functional-specification', '03-architecture', '07-evidence-model-and-rules']],
-  ['Reference', ['04-technical-reference', '06-security-and-privacy', '08-test-report', '13-assurance-and-evidence']],
-  ['Project', ['09-operations-and-release', '10-legal-and-governance', '11-roadmap-and-faq', '12-glossary']]
+  ['Start here', ['05-user-guide', '16-role-guides', '17-troubleshooting', '18-error-codes', '22-first-run', '32-access', '34-support', '14-real-world-scenarios', '15-how-it-works', '01-executive-summary']],
+  ['Concepts', ['02-functional-specification', '03-architecture', '07-evidence-model-and-rules', '19-trust', '21-threat-model', '27-contracts', '28-privacy']],
+  ['Reference', ['04-technical-reference', '06-security-and-privacy', '08-test-report', '13-assurance-and-evidence', '20-airgap', '23-ui', '24-api', '25-results', '26-signatures', '29-security-program', '30-quality']],
+  ['Project', ['09-operations-and-release', '10-legal-and-governance', '11-roadmap-and-faq', '12-glossary', '31-install', '33-project']]
 ];
 const ORDER = GROUPS.flatMap(g => g[1]);
 const docs = Object.fromEntries(fs.readdirSync(MD).filter(f => f.endsWith('.md')).map(f => { const k = f.replace('.md', ''); const raw = sub(fs.readFileSync(path.join(MD, f), 'utf8')); return [k, {k, out: k + '.html', title: raw.match(/^# (.*)/)[1], raw}]; }));
@@ -289,6 +289,8 @@ writePage('samples/index.html', shell({file: 'samples/index.html', title: 'Sampl
 const gpuTable = readJ(path.join(PROJECT, 'fixtures/intel/gpu-table.json'));
 writePage('whatif.html', renderWhatIfPage({gpuTable, version: V.VERSION}));
 fs.copyFileSync(path.join(PROJECT, 'llms.txt'), path.join(OUT, 'llms.txt')); fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+fs.mkdirSync(path.join(OUT, '.well-known'), {recursive: true});
+fs.copyFileSync(path.join(PROJECT, 'docs', 'security.txt'), path.join(OUT, '.well-known', 'security.txt'));
 const extraUrls = ['whatif.html', 'samples/index.html', 'brand.html', 'help.html'].filter(u => u === 'whatif.html' || u === 'samples/index.html' || fs.existsSync(path.join(OUT, u)));
 const urls = ['', ...ORDER.map(k => docs[k].out), ...extraUrls];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${V.DATE}</lastmod></url>`).join('\n')}\n</urlset>\n`);

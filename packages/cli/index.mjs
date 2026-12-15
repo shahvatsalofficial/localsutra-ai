@@ -16,6 +16,8 @@ import {installSkills, uninstallSkills} from '../core/install.mjs';
 import {runAudit} from '../core/audit.mjs';
 import {startServer, writeTokenFile} from '../server/index.mjs';
 import {VERSION} from '../core/version.mjs';
+import {firstRunLines} from './first-run.mjs';
+import {verifySigned} from '../trust/sign.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const GLOBAL_BOOL = new Set(['force', 'quiet', 'dry-run', 'trust-unsealed', 'allow-port', 'update', 'json']);
@@ -214,6 +216,11 @@ Options: --key=value works. A value may start with -- when written as --key=--va
 export async function main(args = process.argv.slice(2)) {
   const command = args[0] ?? 'help';
   const bannerOpts = {json: args.includes('--json')};
+  if (args.length === 0) {
+    printCliBanner({...bannerOpts, plain: process.env.NO_COLOR !== undefined});
+    console.log(firstRunLines(profileHost(), {plain: process.env.NO_COLOR !== undefined}).join('\n'));
+    return;
+  }
   if (command === '--version' || command === '-v' || command === 'version') {
     printCliBanner(bannerOpts);
     console.log(`LocalSutra AI ${VERSION}`);
@@ -226,7 +233,9 @@ export async function main(args = process.argv.slice(2)) {
     return;
   }
   if (!SPECS[command]) throw new UsageError(`Unknown command: ${command}. Run "localsutra help".`);
-  const o = parse(args.slice(1), command);
+  let tail = args.slice(1);
+  if (command === 'explain' && tail[0] && !tail[0].startsWith('-')) tail = [`--code=${tail[0]}`, ...tail.slice(1)];
+  const o = parse(tail, command);
   let report;
   switch (command) {
     case 'doctor': report = profileHost(); break;
@@ -277,8 +286,18 @@ export async function main(args = process.argv.slice(2)) {
     case 'privacy': report = privacyAudit({endpoint: o.endpoint}); break;
     case 'verify': {
       const x = await loadJSON(required(o, 'report'));
-      const ok = verifySeal(x);
-      console.log(JSON.stringify({verified: ok, schema: x.schema ?? null, note: ok ? 'Seal matches content. This detects change, not who made the report.' : 'Seal missing or content changed.'}, null, 2));
+      const sealOk = verifySeal(x);
+      const signed = x?.evidence && typeof x.evidence.signature === 'string' ? await verifySigned(x) : null;
+      const signatureFailed = Boolean(signed && signed.signatureOk === false);
+      const ok = sealOk && !signatureFailed;
+      const note = !sealOk
+        ? 'Seal missing or content changed.'
+        : signatureFailed
+          ? signed.message
+          : signed
+            ? signed.message
+            : 'Seal matches content. This detects change, not who made the report.';
+      console.log(JSON.stringify({verified: ok, schema: x.schema ?? null, signature: signed, note}, null, 2));
       if (!ok) process.exitCode = 4;
       return;
     }
@@ -329,7 +348,12 @@ export async function main(args = process.argv.slice(2)) {
   if (o.out) console.log(`Report: ${await save(o.out, report, {force: Boolean(o.force)})}.{json,md,html}`); else emit(report, o);
 }
 
-const invoked = process.argv[1] && await realpath(process.argv[1]).then(p => p === fileURLToPath(import.meta.url), () => false);
+const invoked = process.argv[1] && await Promise.all([
+  realpath(process.argv[1]),
+  realpath(fileURLToPath(import.meta.url))
+]).then(([argvPath, modulePath]) => process.platform === 'win32'
+  ? argvPath.toLowerCase() === modulePath.toLowerCase()
+  : argvPath === modulePath, () => false);
 if (invoked) main().catch(e => {
   const policy = /loopback|allow-port|Port \d+|unsealed hardware|Placeholder token|Token entropy|JSON nesting|JSON key|JSON string|JSON array|JSON has too many/;
   const code = e.exitCode || (policy.test(e.message || '') ? 3 : 1);

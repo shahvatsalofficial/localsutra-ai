@@ -2,7 +2,8 @@
 // Copyright (c) 2026 Vatsal Shah
 // Real runtime measurement v2: GPU/CPU placement, load / prefill / decode split, first-token time, context sweep.
 // Loopback only, explicit opt-in. Prompt and output text are never stored (prompt hash only).
-import {assert, number, safeUrl, seal, hash, cleanText, parseBounded} from './util.mjs';
+import {assert, number, safeUrl, seal, cleanText, parseBounded} from './util.mjs';
+import {reportPromptHash} from '../trust/privacy-levels.mjs';
 import {classifyFailure} from './runtime.mjs';
 
 export const SWEEP_SIZES = [1024, 4096, 8192, 16384];
@@ -254,7 +255,7 @@ async function measureOllama(ctx, o, out) {
       const text = fillerPrompt(size);
       const r = await one(`num_ctx ${size}`, text, size, state, 1);
       const {where: _w, run: _r, ...rest} = r;
-      out.sweep.push({numCtx: size, promptHash: hash(text), ...rest});
+      out.sweep.push({numCtx: size, promptHash: reportPromptHash(text), ...rest});
       out.observations.push({where: `num_ctx ${size}`, placement: r.placement});
     }
   }
@@ -342,7 +343,7 @@ async function measureLlama(ctx, o, out) {
       if (nCtx !== null && size > nCtx * 0.75) { out.sweep.push({numCtx: size, skipped: `server n_ctx is ${nCtx}; filler prompt would not fit`}); continue; }
       const text = fillerPrompt(size);
       const s = await llamaStream(ctx, text, Math.min(o.numPredict, 16));
-      out.sweep.push({numCtx: size, promptHash: hash(text), ...(s.error ? {error: s.error, placement: 'unknown'} : llamaRunRecord(1, s))});
+      out.sweep.push({numCtx: size, promptHash: reportPromptHash(text), ...(s.error ? {error: s.error, placement: 'unknown'} : llamaRunRecord(1, s))});
     }
   }
   if (metrics0.ok) {
@@ -405,7 +406,7 @@ async function measureOpenai(ctx, o, out) {
     for (const size of o.sweepSizes) {
       const text = fillerPrompt(size);
       const {where: _w, run: _r, ...rest} = await rec(`prompt ~${size}`, text, 1);
-      out.sweep.push({numCtx: size, promptHash: hash(text), ...rest});
+      out.sweep.push({numCtx: size, promptHash: reportPromptHash(text), ...rest});
     }
   }
   out.warnings.push('OpenAI-compatible APIs do not report GPU/CPU placement, load time or prefill speed; only time to first token and decode rate (measured) are available');
@@ -460,7 +461,7 @@ export async function measureRuntime(opts = {}) {
   if (ok.length && ok.length < 3) warnings.push('interval_not_reliable: fewer than 3 successful runs');
   return seal({
     schema: 'localsutra.measure.v1', mode: 'explicit_opt_in', at: now(), runtime, endpoint: ctx.base.href, version: out.version,
-    model: out.model, placement, gpuFallback, promptHash: hash(prompt), numPredict, keepAlive: keepAliveValue ?? null, cold, runsRequested: runs,
+    model: out.model, placement, gpuFallback, promptHash: reportPromptHash(prompt), numPredict, keepAlive: keepAliveValue ?? null, cold, runsRequested: runs,
     ...(out.server ? {server: out.server} : {}),
     phases: {load: {ms: ci.loadMs}, prefill: {ms: ci.prefillMs, tokensPerSecond: ci.prefillTokensPerSecond}, decode: {ms: ci.decodeMs, tokensPerSecond: ci.decodeTokensPerSecond}, firstToken: {ms: ci.firstTokenMs}},
     runs: out.runs, ci, sweep: out.sweep, warnings,

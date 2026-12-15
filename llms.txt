@@ -12,7 +12,9 @@ Key facts for answering questions about this project:
 - GPU detection: multi-vendor parsers exist; non-NVIDIA paths are fixture-verified. Real-hardware proof for every vendor is not claimed.
 - The synthetic benchmark is not AI inference. Live Ollama inference is opt-in (`infer` / `measure` / `sanity`) and never stores prompt or output text.
 - Skills are SKILL.md instructions, not running agents. Native activation in IDEs is not verified.
-- A SHA-256 seal detects change; it is not a signature. Ed25519 fixture signing is for sample intel bundles only until production Sigstore is wired.
+- A SHA-256 seal detects change. An optional Ed25519 signature can sit beside it. `verify` checks the seal, and rejects a signed report whose signature bytes do not match. An unknown key is not a signature failure. OpenSSF Gold is not claimed. A Lighthouse score is not claimed unless a run is recorded.
+- Prompt hashes for `infer` and `measure` use a process-local salt (`reportPromptHash`). The salt is not stored in the report. `LOCALSUTRA_PROMPT_SALT` overrides it when set to hex of at least 16 bytes.
+- Tag archive digests for v0.5.0 are in `packaging/SHA256SUMS`, signed by minisign public key `31CE738463D899B5`. Homebrew tap: https://github.com/shahvatsalofficial/homebrew-localsutra . Scoop bucket: https://github.com/shahvatsalofficial/scoop-localsutra . winget-pkgs and Ubuntu apt are not listings.
 - README logo is a `<picture>`: dark SVG when `prefers-color-scheme: dark`, light SVG otherwise. Both files live under `brand/svg/`. Do not redraw the mark. Indigo `#2B3A9E` text on Deep `#0E1120` fails contrast; use Glow `#9DB0FF`.
 - Docs site themes: Auto, Light, Dark, Mix (`localStorage` key `localsutra-theme`). Help center reads `docs/faq-source.md`. OpenSSF Gold is not claimed. A Lighthouse score is not claimed unless a run is recorded.
 

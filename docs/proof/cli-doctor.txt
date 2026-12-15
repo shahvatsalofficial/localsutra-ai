@@ -11,9 +11,9 @@ $ localsutra doctor
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 3932471296,
+    "freeRamBytes": 1596346368,
     "memorySource": "os.freemem",
-    "systemMemoryBytesEstimate": 29835010048,
+    "systemMemoryBytesEstimate": 32171134976,
     "gpu": {
       "status": "detected",
       "source": "windows-cim",
@@ -70,25 +70,17 @@ $ localsutra doctor
         },
         {
           "tool": "powershell",
-          "result": "parsed"
+          "result": "failed_or_empty"
         }
       ]
     },
     "npu": {
-      "status": "detected",
-      "devices": [
-        {
-          "vendor": "intel",
-          "name": "Intel(R) AI Boost",
-          "source": "windows-pnp",
-          "detectionOnly": true
-        }
-      ],
-      "reason": "Detected by name or class only. No TOPS, memory or runtime support is claimed."
+      "status": "unknown",
+      "reason": "No NPU was detected by the available probes (Windows PnP, sycl-ls, Apple Silicon inference). Absence is not proven; capacity is never claimed."
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 155386040320,
+      "freeBytes": 155033665536,
       "scope": "working directory volume"
     },
     "tools": {
@@ -112,6 +104,6 @@ $ localsutra doctor
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "9c3ec7e66dfd28d4d5174b52fb2cd548176f6269973ac94461ea8007410368a0"
+    "sha256": "375968c7671f1283dfa666a63a003e0cbacb93f6ae4713773e64a9224ff1e024"
   }
 }

@@ -6,10 +6,17 @@
 # Security policy
 
 ## Reporting a vulnerability
-Use GitHub private vulnerability reporting: https://github.com/shahvatsalofficial/localsutra-ai/security/advisories/new . Do not open a public issue. Do not include model files, API keys, prompts, hardware inventories or system identifiers; send a minimal redacted proof of concept. Expect an acknowledgement within 7 days (volunteer project, no SLA).
+Use GitHub private vulnerability reporting: https://github.com/shahvatsalofficial/localsutra-ai/security/advisories/new . Do not open a public issue. Do not include model files, API keys, prompts, hardware inventories or system identifiers; send a minimal redacted proof of concept.
+
+Targets: acknowledge within 3 days, and a fix plan within 14 days. These are targets for a volunteer project, not a paid SLA.
+
+No PGP key is published.
 
 ## Supported versions
-Only the latest published `0.x` release receives fixes.
+latest 0.x.
+
+## Hall of thanks
+Empty until a real report exists.
 
 ## Scope
 In scope: endpoint validation bypass (SSRF, redirects, DNS/IP spellings), unbounded reads or resource exhaustion, installer path or symlink escape, overwrite of existing files, secret or prompt leakage into reports, report-seal bypass, report-server authentication bypass, HTML/Markdown report injection.

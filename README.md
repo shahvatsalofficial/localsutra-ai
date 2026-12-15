@@ -72,7 +72,7 @@ Reports land as matching `.json`, `.md`, and `.html` unless you pass `--format` 
 | **Runtime health** | `probe`, `diagnose`, `sanity` | Loopback Ollama/llama.cpp reachability, triage guides, opt-in smoke checks |
 | **Intel (offline)** | `intel`, `inventory`, `advisories`, `exposure`, `scan-model`, `secrets`, `cloud`, `datalayer`, `supplychain`, `brief`, `watch`, `ask` | Sealed bundle status, SBOM, advisories, exposure indicators, static scans—wording stays bundle-dated |
 | **Team & policy** | `fleet`, `check --policy`, `scan`, `history` | Fleet fit, declarative checks, repo SARIF/JUnit, local report diff |
-| **Evidence** | `audit`, `verify`, `why`, `privacy` | 44-check adversarial self-audit, report seal check, provenance for any field, endpoint inventory |
+| **Evidence** | `audit`, `verify`, `why`, `privacy`, `offline-check`, `keys` | 44-check adversarial self-audit, seal check, optional Ed25519 signature, endpoint inventory |
 | **Agents** | `install-skills` | Copies 20 portable `SKILL.md` files into Claude, Cursor, Codex, Gemini, Copilot, or OpenCode layouts |
 
 `benchmark` / `compare` run a **synthetic CPU loop**—explicitly not AI inference. `serve` exposes one sealed report on `127.0.0.1` with a bearer token (not a production service).

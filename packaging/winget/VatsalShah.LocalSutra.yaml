@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Vatsal Shah
+# Hash is SHA-256 of the GitHub tag archive v0.5.0.zip. Not submitted to winget-pkgs.
+PackageIdentifier: VatsalShah.LocalSutra
+PackageVersion: 0.5.0
+PackageLocale: en-US
+Publisher: Vatsal Shah
+PublisherUrl: https://github.com/shahvatsalofficial
+PackageName: LocalSutra
+PackageUrl: https://github.com/shahvatsalofficial/localsutra-ai
+License: Apache-2.0
+ShortDescription: Offline-first local AI readiness CLI
+ManifestType: singleton
+ManifestVersion: 1.6.0
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    InstallerUrl: https://github.com/shahvatsalofficial/localsutra-ai/archive/refs/tags/v0.5.0.zip
+    InstallerSha256: 2F6CABF50D7D3230EC09991527268C40517B4839AACA28639DBE2906EA20DF58

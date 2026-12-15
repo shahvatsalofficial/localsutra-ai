@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible LocalSutra issue with redacted evidence
+title: "Bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="brand/svg/logo-horizontal-dark.svg">
+          <img src="brand/svg/logo-horizontal-light.svg" alt="" width="220">
+        </picture>
+
+        Describe what you ran and what you saw. Do not paste secrets, tokens, API keys, prompts, private keys, or a hardware inventory. Vulnerabilities belong in a private advisory, not this form: https://github.com/shahvatsalofficial/localsutra-ai/security/advisories/new
+  - type: textarea
+    id: version
+    attributes:
+      label: Version, operating system, and Node
+      description: Node version and LocalSutra version if you have them. Skip hostnames and account names.
+      placeholder: Node v22.x, localsutra-ai 0.5.0, Windows
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction (no secrets)
+      description: Commands and a redacted fixture. Remove tokens before you paste.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual
+      description: What you expected, what happened, and the exit code if you saw one.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (redacted)
+      description: A short log or report excerpt with secrets already removed. Optional.
+    validations:
+      required: false
+  - type: textarea
+    id: limits
+    attributes:
+      label: Environment limitations
+      description: What you could not run, such as no local runtime or no GPU. Do not claim a result you did not observe.
+    validations:
+      required: false
+  - type: checkboxes
+    id: no_secrets
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed secrets, tokens, prompts, private keys, and hardware inventories from this report.
+          required: true

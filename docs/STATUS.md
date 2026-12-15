@@ -1,4 +1,4 @@
-# Status: verified, partial, planned (v0.5.0, 2026-12-13)
+# Status: verified, partial, planned (v0.6.0, 2026-12-16)
 
 Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, `npm run intel:cve-verify` and the GitHub Actions matrix. Numbers come from `docs/proof/` (regenerated, not hand-edited).
 
@@ -32,6 +32,17 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, 
 | HTML report share-safe view | `tests/report-look.test.mjs` | Redacts paths, addresses, model filenames |
 | CLI TTY banner | `tests/cli-banner.test.mjs` | Off for pipes, `NO_COLOR`, and `--json` |
 | FAQ source (15 questions) | `tests/faq-source.test.mjs` | Grade-8 short and long answers |
+| `offline-check`, `verify-install` | trust tests | Process sockets only; not a proof the machine is offline |
+| `airgap`, SEA prep, Dockerfile | air-gap tests | Prep blob is not a fused binary; image not pulled |
+| Ed25519 `keys` beside the SHA-256 seal | signature tests | Not Sigstore; unknown key does not fail the seal |
+| Local `ui` on 127.0.0.1 | `tests` for the dashboard | VS Code view not launched in the editor |
+| `localsutra-ai/api` plus `schemas/v1` | API contract tests | Report version stays in `schema` |
+| Results DB | results tests | Published entries: 0. Synthetic rows rejected |
+| Command contracts | contract tests | CLI does not record a kernel trace |
+| Privacy levels and salted prompt hash | privacy tests | Salt is not in the report and not a durable file |
+| `security-info`, security.txt, empty VEX | security-program tests | No CVE invented; no PGP key |
+| `issue`, `support-bundle` | support tests | Nothing is uploaded |
+| Signed `v0.5.0` tag-archive checksums | packaging tests | winget-pkgs and Ubuntu apt not submitted |
 
 ## Not implemented / not verified
 - Live inference against a real Ollama or llama.cpp model (live inference: not run).
@@ -43,7 +54,9 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, 
 - Independent third-party security review; accessibility audit with assistive technology.
 - Dashboard UI, authenticated multi-user service.
 - OpenSSF Gold badge (not claimed). Production Sigstore signing of intel bundles.
-- Lighthouse score for the docs site (not measured). Outside human test of the new pages (not run).
+- Lighthouse score for the docs site (not measured). Five human testers (not run). Native-speaker review of machine-draft quick starts (not done). Independent security review (not commissioned).
+- Ten seeds from three GPU families (0 community rows accepted).
+- winget-pkgs and Ubuntu apt listings (not submitted). POSIX report mode 0600 was not observed on Windows.
 - GitHub repository social preview upload in Settings (PNG is in `brand/png/github-social-preview-1280x640.png`; the Settings control is owner UI).
 
 ## Known limitations

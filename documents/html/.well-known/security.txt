@@ -1,0 +1,7 @@
+# RFC 9116 security.txt for LocalSutra AI.
+# The site lead copies this file to the GitHub Pages path named in Canonical.
+# No Encryption field: no PGP key is published.
+Contact: https://github.com/shahvatsalofficial/localsutra-ai/security/advisories/new
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://shahvatsalofficial.github.io/localsutra-ai/.well-known/security.txt
