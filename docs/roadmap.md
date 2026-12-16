@@ -29,7 +29,7 @@ Published package on npm for the look release: `localsutra-ai@0.5.0`. This file 
 - **Minor** (`0.6.0`): one epic. New commands or report fields land here. Before 1.0, a breaking change is also a minor, and `CHANGELOG.md` must say what broke.
 - **Major** (`1.0.0` and later): breaking changes after the deprecation window below. 1.0 is not scheduled on this page.
 
-The project does not claim OpenSSF Gold, an independent security review, or a measured Lighthouse score.
+An independent security review is not claimed. A Lighthouse desktop run of the local docs home is recorded in `docs/lighthouse-desktop.json`.
 
 ## Deprecation
 
@@ -39,4 +39,4 @@ Example: announced deprecated in 0.6.0, still present in 0.6.x, removable in 0.7
 
 ## What is not on this map
 
-Live inference, real multi-vendor GPU proof, native IDE skill activation, production Sigstore signing, and OpenSSF Gold stay unverified until a recorded run says otherwise. See `docs/STATUS.md`.
+Live inference, real multi-vendor GPU proof, native IDE skill activation, and production Sigstore signing stay unverified until a recorded run says otherwise. See `docs/STATUS.md`.

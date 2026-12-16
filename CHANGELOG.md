@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 - 2026-12-16
+- **Recorded script results.** Lighthouse 12.8.2 desktop on the local built docs home (`docs/lighthouse-desktop.json`, 2026-12-16T05:07:15.455Z): performance 56, accessibility 93, best-practices 96, SEO 100. That URL is `http://127.0.0.1:4173/`, not the public Pages site. `npm test`, `npm run audit` (44 checks), `npm run coverage` (floors lines 90 / branches 82 / functions 90), `npm run docs`, and `npm run proof` stay the checks those claims use.
+- **CI:** `macos-latest` is removed from the test matrix and from the weekly evidence matrix. The maintainer ships from Windows. Linux and Windows Node 22 and 24 stay the required checks. `ubuntu-24.04-arm` Node 22 stays and is not required.
+
 ## 0.6.0 - 2026-12-16
 - **Offline trust and everyday experience (epic 14yh2xk1ujm, E1–E16, one release).** Not split across versions.
 - **Trust:** `offline-check` watches this process for new sockets. `verify-install` hashes a manifest and exits 1 when a listed file changes. A CI job drops new outbound traffic after checkout, then runs doctor, help, offline-check, and verify. Checkout and Node setup still use the network.

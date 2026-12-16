@@ -1,13 +1,13 @@
 # LocalSutra AI — Hardware Profile
 
 **Schema:** localsutra.hardware.v1  
-**Integrity:** SHA-256 seal verified (373f33473cd9f66b…)  
+**Integrity:** SHA-256 seal verified (5fb9d17810d0772b…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 **OS / architecture:** win32/x64  
 **CPU:** Intel(R) Core(TM) Ultra 7 155U (14 logical)  
-**RAM total / free:** 33.77 GB / 3.71 GB  
-**Free disk (working volume):** 155.03 GB  
+**RAM total / free:** 33.77 GB / 2.81 GB  
+**Free disk (working volume):** 155.02 GB  
 **GPU:** Intel(R) Graphics 2.15 GB (driver 32.0.101.6874)  
 **NPU:** unknown: No NPU was detected by the available probes (Windows PnP, sycl-ls, Apple Silicon inference). Absence is not proven; capacity is never claimed.  
 
@@ -50,4 +50,4 @@
 _measured = read on this machine; runtime-reported = given by the runtime; estimated = computed with a stated formula and assumptions; user-supplied = you or the catalog gave it; structural = bookkeeping, not a measurement. Run localsutra why for any field._
 
 ---
-LocalSutra AI 0.6.0 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.6.1 · created by Vatsal Shah · Apache-2.0

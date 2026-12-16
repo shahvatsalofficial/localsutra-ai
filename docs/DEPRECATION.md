@@ -32,11 +32,11 @@ Supported runtimes: Node.js 22 and Node.js 24. `package.json` `engines` says `>=
 |---|---|
 | Linux (`ubuntu-latest`) | 22 and 24 |
 | Windows (`windows-latest`) | 22 and 24 |
-| macOS (`macos-latest`) | 24 |
+| Linux ARM (`ubuntu-24.04-arm`) | 22 |
 
-`documents/md/09-operations-and-release.md` says Linux and Windows are required checks on `main`, and macOS runs but is not a required check. This file does not read GitHub branch-protection settings.
+`documents/md/09-operations-and-release.md` says Linux and Windows are required checks on `main`. macOS is not a CI runner. The CLI still has macOS fixture parsers. This file does not read GitHub branch-protection settings.
 
-ARM and WSL2 are best-effort. They are not GitHub-required checks. The CI workflow does not list an ARM runner or a WSL2 job. A hardware profile may set `profile.wsl` when it detects WSL; that flag is not a CI platform.
+ARM and WSL2 are best-effort and are not GitHub-required checks. ARM is in the workflow. WSL2 is not a hosted job. A hardware profile may set `profile.wsl` when it detects WSL; that flag is not a CI platform.
 
 ## Exit codes
 

@@ -4,9 +4,9 @@ Regenerate: `npm run proof`. These files are machine output, not hand-written.
 
 | Field | Value |
 |---|---|
-| Tool | localsutra-ai 0.6.0 |
+| Tool | localsutra-ai 0.6.1 |
 | Node / platform | v24.15.0 · win32/x64 |
-| Recorded | 2026-12-15T20:17:32.716Z |
+| Recorded | 2026-12-16T05:23:38.928Z |
 | Tests | 818 |
 | Passed | 813 |
 | Failed | 0 |

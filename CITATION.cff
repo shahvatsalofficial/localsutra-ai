@@ -6,7 +6,7 @@ type: software
 authors:
   - family-names: Shah
     given-names: Vatsal
-version: 0.6.0
+version: 0.6.1
 date-released: 2026-12-16
 license: Apache-2.0
 url: "https://shahvatsalofficial.github.io/localsutra-ai/"

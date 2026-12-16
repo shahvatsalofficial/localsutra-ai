@@ -11,7 +11,7 @@
 
 | Job | What it does |
 |---|---|
-| `test` matrix | Linux Node 22/24, Windows Node 22/24, macOS Node 24: tests, `doctor`, `demo`, `audit`. Linux and Windows are required on `main`. macOS runs but is not a required check |
+| `test` matrix | Linux Node 22/24, Windows Node 22/24, and `ubuntu-24.04-arm` Node 22: tests, `doctor`, `demo`, `audit`. Linux and Windows are required on `main`. ARM is not a required check. macOS is not a runner |
 | `package` | `npm pack`, install the tarball in an empty project, run the CLI through the npm shim, check audit files and skill install |
 | `secrets-scan` | greps history for token patterns |
 | Artifact | audit report uploaded from Linux Node 22 |
@@ -28,7 +28,7 @@ A workflow file is not proof that it ran. Check the Actions tab for the real res
 | Pages | rebuild `documents/html` and deploy GitHub Pages |
 | Evidence | weekly plus manual `scripts/evidence-run.mjs` |
 | Release | tag on `main` only; npm publish with provenance |
-| OpenSSF Scorecard | repository supply-chain practices. A Scorecard run is not an OpenSSF Gold badge |
+| OpenSSF Scorecard | repository supply-chain practices. Gold is out of scope |
 
 Every action is pinned to a commit SHA, and tests fail if that changes.
 
