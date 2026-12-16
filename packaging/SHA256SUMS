@@ -1,5 +1,5 @@
-# LocalSutra AI tag v0.5.0 archives from GitHub. SHA-256 computed 2026-12-15.
+# LocalSutra AI tag v0.6.1 archives from GitHub. SHA-256 computed 2026-12-16.
 # These are the automatic tag archives, not files uploaded on the release page.
-# Homebrew core, the winget community repo, a Scoop bucket, and Ubuntu apt are not the hosts.
-2a7aa719ab32d71367061a94946aa1bd799d94a5119576a44368194931b60377  v0.5.0.tar.gz
-2f6cabf50d7d3230ec09991527268c40517b4839aaca28639dbe2906ea20df58  v0.5.0.zip
+# winget-pkgs and Ubuntu apt are not the hosts.
+97fadca0089f38b261ad86dcfee10f39a3c072ad409928f96f205428ddd3255c  v0.6.1.tar.gz
+d04470f0ff446ea0eb471497b6d98de658cc82788160b443dea781178cd52a64  v0.6.1.zip

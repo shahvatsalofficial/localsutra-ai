@@ -125,10 +125,10 @@ test('windows cmd installer copies a shim', {skip: process.platform !== 'win32'}
 
 test('channel digests match the signed tag-archive sums', () => {
   const sums = read('packaging/SHA256SUMS');
-  const tar = '2a7aa719ab32d71367061a94946aa1bd799d94a5119576a44368194931b60377';
-  const zip = '2f6cabf50d7d3230ec09991527268c40517b4839aaca28639dbe2906ea20df58';
-  assert.match(sums, new RegExp(`${tar}  v0\\.5\\.0\\.tar\\.gz`));
-  assert.match(sums, new RegExp(`${zip}  v0\\.5\\.0\\.zip`));
+  const tar = '97fadca0089f38b261ad86dcfee10f39a3c072ad409928f96f205428ddd3255c';
+  const zip = 'd04470f0ff446ea0eb471497b6d98de658cc82788160b443dea781178cd52a64';
+  assert.match(sums, new RegExp(`${tar}  v0\\.6\\.1\\.tar\\.gz`));
+  assert.match(sums, new RegExp(`${zip}  v0\\.6\\.1\\.zip`));
   assert.match(read('packaging/homebrew/localsutra.rb'), new RegExp(tar));
   assert.match(read('packaging/debian/DEBIAN/control'), new RegExp(tar));
   assert.match(read('packaging/scoop/localsutra.json'), new RegExp(zip));

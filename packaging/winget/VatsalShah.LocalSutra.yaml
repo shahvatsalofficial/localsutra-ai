@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Vatsal Shah
-# Hash is SHA-256 of the GitHub tag archive v0.5.0.zip. Not submitted to winget-pkgs.
+# Hash is SHA-256 of the GitHub tag archive v0.6.1.zip. Not submitted to winget-pkgs.
 PackageIdentifier: VatsalShah.LocalSutra
-PackageVersion: 0.5.0
+PackageVersion: 0.6.1
 PackageLocale: en-US
 Publisher: Vatsal Shah
 PublisherUrl: https://github.com/shahvatsalofficial
@@ -15,5 +15,5 @@ ManifestVersion: 1.6.0
 Installers:
   - Architecture: x64
     InstallerType: zip
-    InstallerUrl: https://github.com/shahvatsalofficial/localsutra-ai/archive/refs/tags/v0.5.0.zip
-    InstallerSha256: 2F6CABF50D7D3230EC09991527268C40517B4839AACA28639DBE2906EA20DF58
+    InstallerUrl: https://github.com/shahvatsalofficial/localsutra-ai/archive/refs/tags/v0.6.1.zip
+    InstallerSha256: D04470F0FF446EA0EB471497B6D98DE658CC82788160B443DEA781178CD52A64

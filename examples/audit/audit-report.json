@@ -1,7 +1,7 @@
 {
   "schema": "localsutra.audit.v1",
-  "toolVersion": "0.6.1",
-  "recordedAt": "2026-12-16T05:12:39.985Z",
+  "toolVersion": "0.6.2",
+  "recordedAt": "2026-12-16T19:17:00.665Z",
   "verdict": "APPROVED_WITH_EVIDENCE",
   "verdictRule": "BLOCKED_UNSAFE if any safety-gate check fails; REVIEW_REQUIRED if every check passed but some were skipped on this host; APPROVED_WITH_EVIDENCE if all ran and passed. Even then this is evidence for a human reviewer, not certification, and live model inference is always listed as not tested.",
   "environment": {
@@ -342,7 +342,7 @@
     },
     {
       "capability": "Synthetic CPU benchmark (not AI)",
-      "result": "5 runs, median 0.22 ms, stdev 0.32 ms"
+      "result": "5 runs, median 0.37 ms, stdev 0.43 ms"
     },
     {
       "capability": "Privacy boundary",
@@ -391,15 +391,15 @@
   ],
   "canonicalVersion": 1,
   "artifacts": {
-    "artifacts/hardware-profile.json": "f2e558cb9cb4ffd130f078447961a3c07c07be9e46dd491acded90026b2eb430",
+    "artifacts/hardware-profile.json": "ce17b7bfc38fca4aef5e63f4b6b7593059e49ab1b53c3ce505c36b7316e4abc8",
     "artifacts/model-fit-report.json": "8598860fc03070defb14d8a91a6f053f936fa1736691ae01962679df9c49a7dd",
-    "artifacts/runtime-diagnostics.json": "994ae29d953012bcb57654eb23513aaf1eacba894a6691d8ad568084b3bf2175",
-    "artifacts/benchmark-results.json": "e33214872e19376a723e93375ce64963b3129875a9b9222bc8e90e7cef870c86",
+    "artifacts/runtime-diagnostics.json": "33a477f9b89329d697270eb0d487736945cdeafff50f3ed5b2b7161546f9b0f4",
+    "artifacts/benchmark-results.json": "388582c6fc7cb7aa8854f9fae6cd953f8dfedfd1d86b7497c8ddfce97d6e5d6b",
     "artifacts/privacy-check.json": "1fa52c673672c9bb5f925d2e1ee93fa14d1fa816a34561361bfe9d4afbedad4b"
   },
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "81925b9c8a0318a984affc370f8b03af18b4edf27e045f162e7f81f0ecb0c51b"
+    "sha256": "e717cb7cf95e4d8e5290785026a49a5719475831ac3e26a6dba206178c97890d"
   }
 }

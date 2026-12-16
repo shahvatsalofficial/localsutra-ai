@@ -1,7 +1,7 @@
 # LocalSutra AI — Synthetic CPU Benchmark (not AI)
 
 **Schema:** localsutra.benchmark.v1  
-**Integrity:** SHA-256 seal verified (39e67baa6f6f8b23…)  
+**Integrity:** SHA-256 seal verified (5aa3a141d8a9f291…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 > **Verdict: NOT_AI_INFERENCE** — A synthetic CPU loop. It says nothing about model speed, tokens per second, GPU, power or quality.
@@ -14,8 +14,8 @@
 
 | Metric | N | Median | p95 | Min | Max | Stdev |
 |---|---|---|---|---|---|---|
-| Wall time | 5 | 0.400 ms | 24.369 ms | 0.370 ms | 24.369 ms | 10.718 ms |
-| CPU user | 5 | 0.000 ms | 15.000 ms | 0.000 ms | 15.000 ms | 6.708 ms |
+| Wall time | 5 | 0.256 ms | 0.768 ms | 0.235 ms | 0.768 ms | 0.255 ms |
+| CPU user | 5 | 0.000 ms | 16.000 ms | 0.000 ms | 16.000 ms | 7.155 ms |
 
 ## Limits
 
@@ -43,4 +43,4 @@
 _measured = read on this machine; runtime-reported = given by the runtime; estimated = computed with a stated formula and assumptions; user-supplied = you or the catalog gave it; structural = bookkeeping, not a measurement. Run localsutra why for any field._
 
 ---
-LocalSutra AI 0.6.1 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.6.2 · created by Vatsal Shah · Apache-2.0

@@ -22,7 +22,7 @@ node scripts/intel-cve-verify.mjs
 ## Metrics
 
 <!-- INTEL_CORPUS_METRICS:START -->
-Generated: 2026-12-16T05:25:39.512Z
+Generated: 2026-12-16T19:18:51.228Z
 Matcher: `reference`
 
 | Rule | TP | FP | FN | Precision | Recall |

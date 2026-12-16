@@ -12,66 +12,66 @@
   "statistics": {
     "wallMs": {
       "samples": 5,
-      "mean": 5.19524,
-      "median": 0.3997,
-      "p95": 24.3685,
-      "min": 0.3699,
-      "max": 24.3685,
-      "stdev": 10.718208480338493
+      "mean": 0.42468000000000006,
+      "median": 0.2557,
+      "p95": 0.7678,
+      "min": 0.2348,
+      "max": 0.7678,
+      "stdev": 0.2548559926703706
     },
     "cpuUserMs": {
       "samples": 5,
-      "mean": 3,
+      "mean": 3.2,
       "median": 0,
-      "p95": 15,
+      "p95": 16,
       "min": 0,
-      "max": 15,
-      "stdev": 6.708203932499369
+      "max": 16,
+      "stdev": 7.155417527999329
     },
     "rssBytes": {
       "samples": 5,
-      "mean": 72406630.4,
-      "median": 72404992,
-      "p95": 72413184,
-      "min": 72404992,
-      "max": 72413184,
-      "stdev": 3663.5737743356553
+      "mean": 71795507.2,
+      "median": 71806976,
+      "p95": 71815168,
+      "min": 71741440,
+      "max": 71815168,
+      "stdev": 30431.929337457397
     }
   },
   "samples": [
     {
-      "wallMs": 24.3685,
-      "cpuUserMs": 15,
+      "wallMs": 0.7678,
+      "cpuUserMs": 16,
+      "cpuSystemMs": 0,
+      "processRssBytes": 71741440,
+      "checksum": 35980960
+    },
+    {
+      "wallMs": 0.6292,
+      "cpuUserMs": 0,
       "cpuSystemMs": 15,
-      "processRssBytes": 72404992,
+      "processRssBytes": 71806976,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3699,
+      "wallMs": 0.2359,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 72404992,
+      "processRssBytes": 71806976,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3969,
+      "wallMs": 0.2348,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 72404992,
+      "processRssBytes": 71806976,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.3997,
+      "wallMs": 0.2557,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 72404992,
-      "checksum": 35980960
-    },
-    {
-      "wallMs": 0.4412,
-      "cpuUserMs": 0,
-      "cpuSystemMs": 0,
-      "processRssBytes": 72413184,
+      "processRssBytes": 71815168,
       "checksum": 35980960
     }
   ],
@@ -86,6 +86,6 @@
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "39e67baa6f6f8b23e9ab84670b59c1c37566c51154a3da322f9c05a21220d6c6"
+    "sha256": "5aa3a141d8a9f291a5a5f6614827e914db45cbf5809f4fce0e6480ed730604fb"
   }
 }
