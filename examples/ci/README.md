@@ -6,7 +6,7 @@
 
 | File | Use |
 |---|---|
-| `github-pr.yml` | GitHub pull request job: scan, upload SARIF for annotations, keep one updating PR comment |
+| `github-pr.yml` | GitHub pull request job: scan, upload SARIF for annotations, keep one updating PR comment when `comment` is true |
 | `gitlab-ci.yml` | GitLab merge request job with JUnit and SARIF artifacts |
 | `azure-pipelines.yml` | Azure Pipelines PR job with JUnit results |
 | `../../.pre-commit-hooks.yaml` | `pre-commit` hook `localsutra-scan` |

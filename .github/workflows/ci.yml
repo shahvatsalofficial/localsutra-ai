@@ -32,6 +32,8 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Unit, integration and security tests
         run: npm test
+      - name: Sticky comment dry run stays offline
+        run: node scripts/pr-comment.mjs --dry-run
       - name: Host doctor
         run: npm run doctor
       - name: Offline demo

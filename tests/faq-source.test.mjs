@@ -24,6 +24,7 @@ const REQUIRED_HEADINGS = [
   'Does it work on Windows, macOS, Linux and WSL? Which Node version?',
   'Is it free? What licence? Who makes it?',
   'How do I report a bug or a security problem without leaking data?',
+  'Can a pull request show one scan comment that updates in place?',
   "How is it different from other 'can I run this model' tools?",
 ];
 
@@ -59,7 +60,7 @@ function assertNoSafeSecureVerdict(short, long, heading) {
   }
 }
 
-test('docs/faq-source.md exists with all 15 FAQ items', () => {
+test('docs/faq-source.md exists with all 16 FAQ items', () => {
   assert.ok(fs.existsSync(FAQ_PATH), 'docs/faq-source.md is missing');
   const text = fs.readFileSync(FAQ_PATH, 'utf8');
   const sections = parseFaqSections(text);

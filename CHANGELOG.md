@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.0 - 2026-12-17
+- **Pull request comment.** `comment: true` posts one plain-language scan summary and edits that same comment on the next run. The default is off, so the scan makes no network call. A fork pull request, a missing token, or a missing pull request number keeps the job summary. The comment is size-capped, secret text is redacted, and the full report link must be an `https://github.com` URL. Example: `examples/ci/github-pr.yml`. This repository's CI runs `node scripts/pr-comment.mjs --dry-run` and does not post.
+
 ## 0.6.2 - 2026-12-17
 - **Five-person test:** out of scope. No tester count is recorded.
 - **Checksums:** `packaging/SHA256SUMS` now lists the `v0.6.1` tag archives (SHA-256 computed 2026-12-16) and is signed with the existing minisign public key `31CE738463D899B5`. In-repo Homebrew, Scoop, winget, and apt files point at those archives. winget-pkgs and Ubuntu were not given a submission.

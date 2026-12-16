@@ -28,6 +28,8 @@
 
 **Can I trust a report I received?** Run `localsutra verify`. A match proves the file is unchanged since sealing, not who made it.
 
-**Does it work offline?** Yes by default. Loopback commands stay on `127.0.0.1`. The only intentional outbound path is opt-in `intel --sync` to allow-listed hosts. Use `intel --import FILE` for air-gapped machines.
+**Does it work offline?** Yes by default. Loopback commands stay on `127.0.0.1`. The only intentional outbound path is opt-in `intel --sync` to allow-listed hosts. Use `intel --import FILE` for air-gapped machines. A pull request comment is also opt-in: leave `comment` false and the scan does not call GitHub. A fork pull request keeps the job summary.
+
+**Can CI show one scan comment?** Copy `examples/ci/github-pr.yml`. One comment is edited in place. The text is plain, size-capped, and links to the Actions run. Secrets are not printed.
 
 **How do I report a bug or vulnerability?** Bugs: GitHub issues. Vulnerabilities: private advisory (see `SECURITY.md`).

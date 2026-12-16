@@ -1,4 +1,4 @@
-# Status: verified, partial, planned (v0.6.2, 2026-12-17)
+# Status: verified, partial, planned (v0.7.0, 2026-12-17)
 
 Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, `npm run intel:cve-verify` and the GitHub Actions matrix. Numbers come from `docs/proof/` (regenerated, not hand-edited).
 
@@ -42,6 +42,7 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, 
 | Privacy levels and salted prompt hash | privacy tests | Salt is not in the report and not a durable file |
 | `security-info`, security.txt, empty VEX | security-program tests | No CVE invented; no PGP key |
 | `issue`, `support-bundle` | support tests | Nothing is uploaded |
+| Sticky pull request comment | `tests/pr-comment.test.mjs` | Opt-in only. Fork jobs keep the job summary. No live GitHub post from this repo's CI |
 | Signed `v0.6.1` tag-archive checksums | packaging tests | winget-pkgs and Ubuntu apt not submitted |
 
 ## Not implemented / not verified

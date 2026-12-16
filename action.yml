@@ -27,6 +27,26 @@ inputs:
     description: Where to write the Markdown summary (used for the job summary and a PR comment).
     required: false
     default: localsutra-summary.md
+  comment:
+    description: Set true to post one pull request comment and edit it on later runs. false makes no network call. A fork pull request always keeps the job summary.
+    required: false
+    default: 'false'
+  token:
+    description: Token used only when comment is true. Leave empty for fork pull requests.
+    required: false
+    default: ''
+  pr:
+    description: Pull request number. Empty skips the post.
+    required: false
+    default: ''
+  fork:
+    description: true when the head repository is a fork.
+    required: false
+    default: 'false'
+  report-url:
+    description: https://github.com link to the full report. Other URLs are dropped.
+    required: false
+    default: ''
   version:
     description: npm version of localsutra-ai to run (a semver or latest). Ignored when the action runs from its own checkout (uses ./).
     required: false
@@ -46,6 +66,7 @@ runs:
         LS_SARIF: ${{ inputs.sarif-file }}
         LS_SUMMARY: ${{ inputs.summary-file }}
         LS_VERSION: ${{ inputs.version }}
+        LS_COMMENT: ${{ inputs.comment }}
         LS_ACTION_PATH: ${{ github.action_path }}
         LS_WORKSPACE: ${{ github.workspace }}
       run: |
@@ -64,3 +85,16 @@ runs:
         set -e
         if [ -f "$LS_SUMMARY" ]; then cat "$LS_SUMMARY" >> "$GITHUB_STEP_SUMMARY"; fi
         exit $rc
+    - name: Sticky pull request comment
+      if: inputs.comment == 'true'
+      shell: bash
+      env:
+        LS_COMMENT: ${{ inputs.comment }}
+        LS_TOKEN: ${{ inputs.token }}
+        LS_PR: ${{ inputs.pr }}
+        LS_FORK: ${{ inputs.fork }}
+        LS_REPORT_URL: ${{ inputs.report-url }}
+        LS_REPOSITORY: ${{ github.repository }}
+        LS_SUMMARY: ${{ inputs.summary-file }}
+        LS_ACTION_PATH: ${{ github.action_path }}
+      run: node "$LS_ACTION_PATH/scripts/pr-comment.mjs" --file "$LS_SUMMARY" --post
