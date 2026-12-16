@@ -12,66 +12,66 @@
   "statistics": {
     "wallMs": {
       "samples": 5,
-      "mean": 0.42468000000000006,
-      "median": 0.2557,
-      "p95": 0.7678,
-      "min": 0.2348,
-      "max": 0.7678,
-      "stdev": 0.2548559926703706
+      "mean": 0.6572600000000001,
+      "median": 0.4949,
+      "p95": 1.0664,
+      "min": 0.3651,
+      "max": 1.0664,
+      "stdev": 0.3378246779026068
     },
     "cpuUserMs": {
       "samples": 5,
-      "mean": 3.2,
+      "mean": 0,
       "median": 0,
-      "p95": 16,
+      "p95": 0,
       "min": 0,
-      "max": 16,
-      "stdev": 7.155417527999329
+      "max": 0,
+      "stdev": 0
     },
     "rssBytes": {
       "samples": 5,
-      "mean": 71795507.2,
-      "median": 71806976,
-      "p95": 71815168,
-      "min": 71741440,
-      "max": 71815168,
-      "stdev": 30431.929337457397
+      "mean": 65156710.4,
+      "median": 65224704,
+      "p95": 65298432,
+      "min": 64921600,
+      "max": 65298432,
+      "stdev": 168524.39361944015
     }
   },
   "samples": [
     {
-      "wallMs": 0.7678,
-      "cpuUserMs": 16,
+      "wallMs": 1.0664,
+      "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 71741440,
+      "processRssBytes": 64921600,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.6292,
+      "wallMs": 0.4949,
       "cpuUserMs": 0,
-      "cpuSystemMs": 15,
-      "processRssBytes": 71806976,
+      "cpuSystemMs": 0,
+      "processRssBytes": 65040384,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.2359,
+      "wallMs": 0.3651,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 71806976,
+      "processRssBytes": 65224704,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.2348,
+      "wallMs": 0.383,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 71806976,
+      "processRssBytes": 65298432,
       "checksum": 35980960
     },
     {
-      "wallMs": 0.2557,
+      "wallMs": 0.9769,
       "cpuUserMs": 0,
       "cpuSystemMs": 0,
-      "processRssBytes": 71815168,
+      "processRssBytes": 65298432,
       "checksum": 35980960
     }
   ],
@@ -86,6 +86,6 @@
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "5aa3a141d8a9f291a5a5f6614827e914db45cbf5809f4fce0e6480ed730604fb"
+    "sha256": "27bab118718fdcd5a88093b47d77c7c5c1402c224879261618344dc4c4b7a564"
   }
 }

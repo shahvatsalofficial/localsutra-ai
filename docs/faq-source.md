@@ -86,6 +86,12 @@ Canonical FAQ text for README, GitHub Pages, `localsutra help`, and `llms.txt`. 
 
 **Long:** Strip prompts, API tokens, `.env` lines, and internal hostnames from logs and JSON reports. For security, follow `SECURITY.md`: private advisory form, small proof of concept, expect acknowledgement within about seven days with no SLA. Say which command and version you ran (`localsutra --version`). If you must share a report, run `verify` first and note whether the seal still matches.
 
+## Can a pull request show one scan comment that updates in place?
+
+**Short:** Yes, if you turn the comment input on: one comment is edited on the next push, and a fork pull request keeps the job summary instead of calling GitHub.
+
+**Long:** Copy `examples/ci/github-pr.yml`. The scan stays on the runner and writes a short table. Set `comment` to true only for a pull request from the same repository, and pass the job token. The hidden marker `<!-- localsutra-pr-comment -->` finds the old comment so a new one is not added. A fork token cannot write comments, so the same text stays in the job summary. The comment is size-capped and secret text is replaced before anything is sent. Leave `comment` false and no network call is made.
+
 ## How is it different from other 'can I run this model' tools?
 
 **Short:** It stays offline by default, labels every number as measured or estimated, bundles intel and exposure checks, and refuses to pretend a fit label means the model will load.

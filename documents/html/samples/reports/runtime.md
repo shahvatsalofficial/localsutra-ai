@@ -1,13 +1,13 @@
 # LocalSutra AI — Runtime Diagnostics
 
 **Schema:** localsutra.runtime.v1  
-**Integrity:** SHA-256 seal verified (7fe03f35d27d421c…)  
+**Integrity:** SHA-256 seal verified (061832b38d6a337a…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 > **Verdict: responding** — Ollama list endpoint responded; inference has not been tested
 
 **Runtime:** ollama  
-**Endpoint:** http://127.0.0.1:58285/api/tags  
+**Endpoint:** http://127.0.0.1:51047/api/tags  
 **Scope:** loopback_get_only  
 **Failure code:** none  
 **HTTP status:** 200  
@@ -35,4 +35,4 @@
 _measured = read on this machine; runtime-reported = given by the runtime; estimated = computed with a stated formula and assumptions; user-supplied = you or the catalog gave it; structural = bookkeeping, not a measurement. Run localsutra why for any field._
 
 ---
-LocalSutra AI 0.6.2 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.7.0 · created by Vatsal Shah · Apache-2.0
