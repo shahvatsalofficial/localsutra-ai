@@ -12,11 +12,9 @@ Budgets for the CI matrix, help startup, dependency list, a one-character canoni
 | `ubuntu-latest` | 24 |
 | `windows-latest` | 22 |
 | `windows-latest` | 24 |
-| `macos-latest` | 22 |
-| `macos-latest` | 24 |
 | `ubuntu-24.04-arm` | 22 |
 
-`ubuntu-24.04-arm` is a GitHub-hosted label. `macos-latest` is listed twice, once for Node 22 and once for Node 24.
+`ubuntu-24.04-arm` is a GitHub-hosted label. It is not a required check. `macos-latest` is not in this matrix. The maintainer ships from Windows.
 
 Not rows in this workflow:
 

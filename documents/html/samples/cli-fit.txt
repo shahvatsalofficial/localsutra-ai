@@ -4,7 +4,7 @@ $ localsutra fit --catalog fixtures/model-catalog.json --format md
 # LocalSutra AI — Model Fit Catalog
 
 **Schema:** localsutra.catalog.v1  
-**Integrity:** SHA-256 seal verified (440fa32fcd7219bd…)  
+**Integrity:** SHA-256 seal verified (52fd87369010aa7f…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 **Models:** 3  
@@ -18,9 +18,9 @@ $ localsutra fit --catalog fixtures/model-catalog.json --format md
 
 | Model | Params | Bits | Weights GB | Required GB | Free RAM GB | RAM fit | VRAM |
 |---|---|---|---|---|---|---|---|
-| EXAMPLE-3B-Q4 | 3B | 4 | 1.50 | 3.66 | 1.20 | does_not_fit | not_evaluated |
-| EXAMPLE-7B-Q4 | 7B | 4 | 3.50 | 6.23 | 1.20 | unknown | not_evaluated |
-| EXAMPLE-8B-Q8 | 8B | 8 | 8.00 | 12.80 | 1.20 | unknown | not_evaluated |
+| EXAMPLE-3B-Q4 | 3B | 4 | 1.50 | 3.66 | 3.14 | does_not_fit | not_evaluated |
+| EXAMPLE-7B-Q4 | 7B | 4 | 3.50 | 6.23 | 3.14 | unknown | not_evaluated |
+| EXAMPLE-8B-Q8 | 8B | 8 | 8.00 | 12.80 | 3.14 | unknown | not_evaluated |
 
 _fits_comfortably and tight are memory estimates, not a promise the model will run. unknown means the KV cache was not supplied. Speed and quality are unknown._
 
@@ -49,5 +49,5 @@ _fits_comfortably and tight are memory estimates, not a promise the model will r
 _measured = read on this machine; runtime-reported = given by the runtime; estimated = computed with a stated formula and assumptions; user-supplied = you or the catalog gave it; structural = bookkeeping, not a measurement. Run localsutra why for any field._
 
 ---
-LocalSutra AI 0.6.0 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.6.1 · created by Vatsal Shah · Apache-2.0
 

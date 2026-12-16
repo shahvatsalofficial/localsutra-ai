@@ -1,4 +1,4 @@
-# Status: verified, partial, planned (v0.6.0, 2026-12-16)
+# Status: verified, partial, planned (v0.6.1, 2026-12-16)
 
 Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, `npm run intel:cve-verify` and the GitHub Actions matrix. Numbers come from `docs/proof/` (regenerated, not hand-edited).
 
@@ -28,7 +28,7 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, 
 | Brief / watch / ask + MCP intel server | unit | Watch does not auto-install OS schedules |
 | Intel trust pack (sources doc, corpus eval, CVE verify, VEX) | unit + CI step | Production Sigstore signing: **not claimed** |
 | README light/dark `<picture>` lockup | `tests/readme-brand.test.mjs` | Assets from `brand/svg/` |
-| Pages theme, help, brand, path guide | `npm run docs`, `tests/docs.test.mjs` | Lighthouse score: **not measured** |
+| Pages theme, help, brand, path guide | `npm run docs`, `tests/docs.test.mjs` | Lighthouse 12.8.2 desktop, local docs home: performance 56, accessibility 93, best-practices 96, SEO 100 (`docs/lighthouse-desktop.json`) |
 | HTML report share-safe view | `tests/report-look.test.mjs` | Redacts paths, addresses, model filenames |
 | CLI TTY banner | `tests/cli-banner.test.mjs` | Off for pipes, `NO_COLOR`, and `--json` |
 | FAQ source (15 questions) | `tests/faq-source.test.mjs` | Grade-8 short and long answers |
@@ -53,8 +53,8 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, 
 - Model downloads, installers, third-party license scanning of model weights.
 - Independent third-party security review; accessibility audit with assistive technology.
 - Dashboard UI, authenticated multi-user service.
-- OpenSSF Gold badge (not claimed). Production Sigstore signing of intel bundles.
-- Lighthouse score for the docs site (not measured). Five human testers (not run). Native-speaker review of machine-draft quick starts (not done). Independent security review (not commissioned).
+- Production Sigstore signing of intel bundles.
+- Five human testers (not run). Native-speaker review of machine-draft quick starts (not done). Independent security review (not commissioned).
 - Ten seeds from three GPU families (0 community rows accepted).
 - winget-pkgs and Ubuntu apt listings (not submitted). POSIX report mode 0600 was not observed on Windows.
 - GitHub repository social preview upload in Settings (PNG is in `brand/png/github-social-preview-1280x640.png`; the Settings control is owner UI).

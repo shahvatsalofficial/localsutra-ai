@@ -1,0 +1,16 @@
+{
+  "tool": "lighthouse",
+  "version": "12.8.2",
+  "fetchedAt": "2026-12-16T05:07:15.455Z",
+  "url": "http://127.0.0.1:4173/",
+  "formFactor": "desktop",
+  "screenEmulation": "disabled",
+  "chrome": "local Google Chrome, headless",
+  "page": "documents/html index, served on this machine. Not the public GitHub Pages URL.",
+  "scores": {
+    "performance": 56,
+    "accessibility": 93,
+    "best-practices": 96,
+    "seo": 100
+  }
+}

@@ -6,7 +6,7 @@ Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in 
 
 | Thing | State | How to check |
 |---|---|---|
-| Version on `main` | 0.6.0 | `node -e "console.log(require('./package.json').version)"` |
+| Version on `main` | 0.6.1 | `node -e "console.log(require('./package.json').version)"` |
 | npm `latest` | 0.6.0 published; provenance logIndex `4424743242` | `npm view localsutra-ai version` |
 | GitHub Release | `v0.6.0` published | `gh release list` |
 | CI on `main` | 0.6.0 (macOS is not a required check) | `gh run list -w CI` |
@@ -18,10 +18,10 @@ Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in 
 
 ## Open items
 
-1. Not proven: live inference; real multi-vendor GPUs beyond fixtures; macOS MemAvailable on a Mac; IDE skill activation; production Sigstore intel signing; OpenSSF Gold.
+1. Not proven: live inference; real multi-vendor GPUs beyond fixtures; IDE skill activation; production Sigstore intel signing. macOS CI is not used.
 2. Intel honesty: never “safe/secure”; use “no known issue in bundle dated X”. No unsourced CVE-2026-* in shipping fixtures (`npm run intel:cve-verify`).
 3. Owner: keep macOS CI non-required until a runner exists.
-4. Trust epic `14yh2xk1ujm` merged in 0.6.0 (E1–E16, one version). Homebrew tap and Scoop bucket hash the `v0.6.0` tag archives. The checksum file inside the package still lists the signed `v0.5.0` archives. winget-pkgs and Ubuntu apt were not submitted. Published GPU rows: 0. Lighthouse not measured. `packages/core/errors.mjs` is absent, so the error catalogue has no `LS-E` rows. GitHub Settings social-preview upload is an owner step.
+4. Trust epic `14yh2xk1ujm` merged in 0.6.0 (E1–E16, one version). Homebrew tap and Scoop bucket hash the `v0.6.0` tag archives. The checksum file inside the package still lists the signed `v0.5.0` archives. winget-pkgs and Ubuntu apt were not submitted. Published GPU rows: 0. Lighthouse desktop on the local docs home is in `docs/lighthouse-desktop.json` (performance 56, accessibility 93, best-practices 96, SEO 100). `packages/core/errors.mjs` is absent, so the error catalogue has no `LS-E` rows. GitHub Settings social-preview upload is an owner step.
 
 ## Log
 

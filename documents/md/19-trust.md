@@ -11,11 +11,13 @@ Supply-chain facts that are in this repository, and the limits of those facts. A
 | Audit | The `audit` command exists (`npm run audit`, and `node packages/cli/index.mjs audit`). The release workflow runs that audit before publish. This page does not quote a pass count. |
 | Report seal | SHA-256 over the canonical report body. `verify` checks that seal. |
 
+## Measured
+
+- Lighthouse 12.8.2, desktop, screen emulation off, local Chrome headless, `http://127.0.0.1:4173/` (the built docs home, not the public Pages URL), fetched 2026-12-16T05:07:15.455Z: performance 56, accessibility 93, best-practices 96, SEO 100. The saved record is `docs/lighthouse-desktop.json`.
+
 ## What is not claimed
 
-- OpenSSF Gold is not claimed.
-- No Lighthouse number is claimed. None was measured for this page.
-- The seal is an integrity check. It shows whether the report bytes changed. It is not a signature and it does not name a signer. Signer identity stays out of scope until E8.
+- The seal is an integrity check. It shows whether the report bytes changed. It is not a signature and it does not name a signer. Signer identity is the `keys` command.
 - This page does not say the product is safe or secure.
 
 ## offline-check

@@ -44,7 +44,7 @@ When a change affects what people or assistants read, update the surfaces that c
 - [ ] `CHANGELOG.md`
 - [ ] `llms.txt` if an assistant-facing fact changed
 
-Behaviour claims belong in `docs/STATUS.md` only when a test or a proof file backs them. Do not claim OpenSSF Gold, a Lighthouse score, “safe”, or “secure”.
+Behaviour claims belong in `docs/STATUS.md` only when a test or a proof file backs them. Do not claim “safe” or “secure”. A Lighthouse score belongs there only when a saved run records the tool version, URL, and category scores.
 
 ## Reporting
 
