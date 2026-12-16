@@ -2,14 +2,14 @@
 
 Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in [`AGENTS.md`](AGENTS.md). Keep this file short: current facts, open items and a log. Check facts before relying on them. This file is public, so no secrets or personal data.
 
-## State on 2026-12-16
+## State on 2026-12-17
 
 | Thing | State | How to check |
 |---|---|---|
 | Version on `main` | 0.6.2 | `node -e "console.log(require('./package.json').version)"` |
-| npm `latest` | 0.6.1 published; provenance logIndex `4431694699` | `npm view localsutra-ai version` |
-| GitHub Release | `v0.6.1` published | `gh release list` |
-| CI on `main` | 0.6.1 (macOS is not a CI runner) | `gh run list -w CI` |
+| npm `latest` | 0.6.2 published; provenance logIndex `4440897121` | `npm view localsutra-ai version` |
+| GitHub Release | `v0.6.2` published | `gh release list` |
+| CI on `main` | 0.6.2 (macOS is not a CI runner) | `gh run list -w CI` |
 | Pages | rebuilds `documents/html` then uploads | `gh run list -w Pages` |
 | Branch protection on `main` | PR required, status checks required, admins enforced, no force-push/delete; 0 reviews (solo maintainer) | GitHub settings |
 | Secret scanning, push protection, Dependabot | enabled | repository Settings, Code security |
@@ -21,12 +21,13 @@ Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in 
 1. Not proven: live inference; real multi-vendor GPUs beyond fixtures; IDE skill activation; production Sigstore intel signing. macOS CI is not used.
 2. Intel honesty: never “safe/secure”; use “no known issue in bundle dated X”. No unsourced CVE-2026-* in shipping fixtures (`npm run intel:cve-verify`).
 3. macOS is not a CI runner. The maintainer ships from Windows. The CLI still has macOS fixture parsers.
-4. Trust epic `14yh2xk1ujm` merged in 0.6.0 (E1–E16, one version). Homebrew tap `888d61e` and Scoop bucket `55b1138` hash the `v0.6.1` tag archives. `packaging/SHA256SUMS` lists those same signed archives. winget-pkgs and Ubuntu apt were not submitted. Published GPU rows: 0. A five-person test is out of scope. Native-speaker review and an independent security review are not claimed. Lighthouse desktop on the local docs home is in `docs/lighthouse-desktop.json` (performance 56, accessibility 93, best-practices 96, SEO 100). `packages/core/errors.mjs` exports `LS-E001` through `LS-E017` for the existing catalogue. GitHub Settings social-preview upload is an owner step.
+4. Trust epic `14yh2xk1ujm` merged in 0.6.0 (E1–E16, one version). Homebrew tap `ee9bf79` and Scoop bucket `8494653` hash the `v0.6.2` tag archives. `packaging/SHA256SUMS` still lists the signed `v0.6.1` archives. winget-pkgs and Ubuntu apt were not submitted. Published GPU rows: 0. A five-person test is out of scope. Native-speaker review and an independent security review are not claimed. Lighthouse desktop on the local docs home is in `docs/lighthouse-desktop.json` (performance 56, accessibility 93, best-practices 96, SEO 100). `packages/core/errors.mjs` exports `LS-E001` through `LS-E017` for the existing catalogue. GitHub Settings social-preview upload is an owner step.
 
 ## Log
 
 Newest first. One line per work session: date, tool, what changed, what was not verified.
 
+- 2026-12-17, Cursor: 0.6.2 checksums and LS-E ids — PR #18 merged (`440fc72`), tag `v0.6.2`, Release run `49883579620`, npm provenance logIndex 4440897121. Five-person test out of scope. Native-speaker review, independent security review, and community GPU rows stay unclaimed. winget-pkgs and Ubuntu apt not submitted. Homebrew tap `ee9bf79`, Scoop bucket `8494653`.
 - 2026-12-16, Cursor: 0.6.1 claims patch — PR #16 merged (`1d617fc`), tag `v0.6.1`, npm `localsutra-ai@0.6.1` provenance logIndex 4431694699. Release run `49728251787`. macOS removed from CI. Lighthouse 12.8.2 desktop on the local docs home: performance 56, accessibility 93, best-practices 96, SEO 100. OpenSSF Gold stays out of scope. Homebrew tap `888d61e`, Scoop bucket `55b1138`.
 - 2026-12-16, Cursor: 0.6.0 trust epic shipped — PR #14 merged (`753a694`), tag `v0.6.0`, npm `localsutra-ai@0.6.0` provenance logIndex 4424743242. Epic 14yh2xk1ujm merged. OpenSSF Gold not claimed. Community GPU measurements: 0. winget-pkgs and Ubuntu apt not submitted. Homebrew tap `e7cf5df` and Scoop bucket `96aa59f` point at the v0.6.0 tag archives.
 - 2026-12-13, Cursor: 0.5.0 look-and-feel shipped — PR #9 merged (`cef29dd`), tag `v0.5.0`, npm `localsutra-ai@0.5.0` provenance logIndex 4381011059. Epic 14yh2xk1ujk merged. macOS CI passed after bandwidth skip. OpenSSF Gold not claimed. Lighthouse not measured.
