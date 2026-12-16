@@ -2,7 +2,7 @@
 
 Stable codes help scripts and humans pick a fix without guessing. The machine-readable list lives in [`docs/error-catalogue.json`](https://github.com/shahvatsalofficial/localsutra-ai/blob/main/docs/error-catalogue.json) (fields: `code`, `plain`, `action`).
 
-When `packages/core/errors.mjs` is present, its `ERROR_CATALOG` entries are merged into that JSON first (each may include an `LS-E` id). Until then, the catalogue lists **loopback failure codes** from `probe` / `measure` and **runtime text codes** from `diagnose`.
+`packages/core/errors.mjs` exports `ERROR_CATALOG`. Each row copies one existing catalogue code and its `LS-E` id (`LS-E001` through `LS-E017`). The codes are still the loopback failure codes from `probe` / `measure` and the runtime text codes from `diagnose`. No new failure condition was added.
 
 ## Exit codes (process)
 

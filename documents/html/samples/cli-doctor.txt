@@ -11,33 +11,33 @@ $ localsutra doctor
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 3221975040,
-    "memorySource": "windows-free-physical",
-    "systemMemoryBytesEstimate": 30545506304,
+    "freeRamBytes": 1142738944,
+    "memorySource": "os.freemem",
+    "systemMemoryBytesEstimate": 32624742400,
     "gpu": {
       "status": "detected",
-      "source": "vulkaninfo",
+      "source": "windows-cim",
       "devices": [
         {
           "vendor": "intel",
           "name": "Intel(R) Graphics",
-          "vramBytes": null,
+          "vramBytes": 2147479552,
           "freeVramBytes": null,
-          "driver": "101.6874",
+          "driver": "32.0.101.6874",
           "label": "runtime-reported",
-          "index": 0,
-          "deviceType": "integrated",
-          "apiVersion": "1.4.312"
+          "adapterRamBytes": 2147479552,
+          "vramReliable": false,
+          "vramNote": "AdapterRAM is a 32-bit field and is not reliable above 4 GiB; prefer a vendor tool."
         }
       ],
-      "vramBytes": null,
+      "vramBytes": 2147479552,
       "freeVramBytes": null,
       "totals": {
         "deviceCount": 1,
-        "vramBytes": null,
+        "vramBytes": 2147479552,
         "freeVramBytes": null,
-        "vramComplete": false,
-        "label": "unknown"
+        "vramComplete": true,
+        "label": "runtime-reported"
       },
       "probes": [
         {
@@ -66,7 +66,7 @@ $ localsutra doctor
         },
         {
           "tool": "powershell",
-          "result": "failed_or_empty"
+          "result": "parsed"
         },
         {
           "tool": "powershell",
@@ -88,7 +88,7 @@ $ localsutra doctor
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 155025391616,
+      "freeBytes": 154910220288,
       "scope": "working directory volume"
     },
     "tools": {
@@ -112,6 +112,6 @@ $ localsutra doctor
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "6db728aa5ed18f4b18693d815966a3b863e776087802a932d92437f9bd65ba40"
+    "sha256": "41e33df575e4dbc30e4046816cb3ef66032cd6ef196aebb7d9a3130ac8d34281"
   }
 }

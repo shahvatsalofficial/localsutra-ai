@@ -63,14 +63,14 @@ The script does not edit the shell profile. Add the `bin` directory to `PATH` yo
 
 ## Store packages
 
-Digests below are SHA-256 of the GitHub tag archives for `v0.5.0`, computed 2026-12-15. The release page itself has no uploaded zip. `packaging/SHA256SUMS` lists both hashes. `packaging/SHA256SUMS.minisig` is an Ed25519 signature in minisign's file format. Public key id `31CE738463D899B5` is in `packaging/minisign.pub`. The secret key is not in this repository.
+Digests below are SHA-256 of the GitHub tag archives for `v0.6.1`, computed 2026-12-16. The release page itself has no uploaded zip. `packaging/SHA256SUMS` lists both hashes. `packaging/SHA256SUMS.minisig` is an Ed25519 signature in minisign's file format. Public key id `31CE738463D899B5` is in `packaging/minisign.pub`. The secret key is not in this repository.
 
 | Channel | File | Digest state | Upstream listing |
 |---|---|---|---|
-| Homebrew | `packaging/homebrew/localsutra.rb` | tag `v0.5.0.tar.gz` | Tap: https://github.com/shahvatsalofficial/homebrew-localsutra |
-| winget | `packaging/winget/VatsalShah.LocalSutra.yaml` | tag `v0.5.0.zip` | Not submitted to winget-pkgs |
-| Scoop | `packaging/scoop/localsutra.json` | tag `v0.5.0.zip` | Bucket: https://github.com/shahvatsalofficial/scoop-localsutra |
-| apt | `packaging/debian/DEBIAN/control` | tag `v0.5.0.tar.gz` | Not an Ubuntu component |
+| Homebrew | `packaging/homebrew/localsutra.rb` | tag `v0.6.1.tar.gz` | Tap: https://github.com/shahvatsalofficial/homebrew-localsutra |
+| winget | `packaging/winget/VatsalShah.LocalSutra.yaml` | tag `v0.6.1.zip` | Not submitted to winget-pkgs |
+| Scoop | `packaging/scoop/localsutra.json` | tag `v0.6.1.zip` | Bucket: https://github.com/shahvatsalofficial/scoop-localsutra |
+| apt | `packaging/debian/DEBIAN/control` | tag `v0.6.1.tar.gz` | Not an Ubuntu component |
 
 `brew tap shahvatsalofficial/localsutra` then `brew install localsutra` uses the tap. `scoop bucket add localsutra https://github.com/shahvatsalofficial/scoop-localsutra` then `scoop install localsutra` uses the bucket. `winget install` and `apt install` do not see this package. winget-pkgs and Ubuntu were not given a submission. The winget zip is a Git tag archive, not a portable installer, so a winget-pkgs review would still need a separate installer zip.
 

@@ -42,4 +42,4 @@
 _measured = read on this machine; runtime-reported = given by the runtime; estimated = computed with a stated formula and assumptions; user-supplied = you or the catalog gave it; structural = bookkeeping, not a measurement. Run localsutra why for any field._
 
 ---
-LocalSutra AI 0.6.1 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.6.2 · created by Vatsal Shah · Apache-2.0

@@ -1,4 +1,4 @@
-# Status: verified, partial, planned (v0.6.1, 2026-12-16)
+# Status: verified, partial, planned (v0.6.2, 2026-12-17)
 
 Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, `npm run intel:cve-verify` and the GitHub Actions matrix. Numbers come from `docs/proof/` (regenerated, not hand-edited).
 
@@ -42,7 +42,7 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, 
 | Privacy levels and salted prompt hash | privacy tests | Salt is not in the report and not a durable file |
 | `security-info`, security.txt, empty VEX | security-program tests | No CVE invented; no PGP key |
 | `issue`, `support-bundle` | support tests | Nothing is uploaded |
-| Signed `v0.5.0` tag-archive checksums | packaging tests | winget-pkgs and Ubuntu apt not submitted |
+| Signed `v0.6.1` tag-archive checksums | packaging tests | winget-pkgs and Ubuntu apt not submitted |
 
 ## Not implemented / not verified
 - Live inference against a real Ollama or llama.cpp model (live inference: not run).
@@ -54,7 +54,7 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, 
 - Independent third-party security review; accessibility audit with assistive technology.
 - Dashboard UI, authenticated multi-user service.
 - Production Sigstore signing of intel bundles.
-- Five human testers (not run). Native-speaker review of machine-draft quick starts (not done). Independent security review (not commissioned).
+- Native-speaker review of machine-draft quick starts (not done). Independent security review (not commissioned). A five-person test is out of scope.
 - Ten seeds from three GPU families (0 community rows accepted).
 - winget-pkgs and Ubuntu apt listings (not submitted). POSIX report mode 0600 was not observed on Windows.
 - GitHub repository social preview upload in Settings (PNG is in `brand/png/github-social-preview-1280x640.png`; the Settings control is owner UI).

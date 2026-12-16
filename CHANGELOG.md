@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2 - 2026-12-17
+- **Five-person test:** out of scope. No tester count is recorded.
+- **Checksums:** `packaging/SHA256SUMS` now lists the `v0.6.1` tag archives (SHA-256 computed 2026-12-16) and is signed with the existing minisign public key `31CE738463D899B5`. In-repo Homebrew, Scoop, winget, and apt files point at those archives. winget-pkgs and Ubuntu were not given a submission.
+- **Error ids:** `packages/core/errors.mjs` exports `ERROR_CATALOG` with `LS-E001` through `LS-E017` for the 17 codes already in `docs/error-catalogue.json`. No new failure condition was added.
+- **Still not claimed:** native-speaker review, an independent security review, and community GPU rows. `data/results/published.json` still has 0 entries. The GPU table script rejects a synthetic row.
+
 ## 0.6.1 - 2026-12-16
 - **Recorded script results.** Lighthouse 12.8.2 desktop on the local built docs home (`docs/lighthouse-desktop.json`, 2026-12-16T05:07:15.455Z): performance 56, accessibility 93, best-practices 96, SEO 100. That URL is `http://127.0.0.1:4173/`, not the public Pages site. `npm test`, `npm run audit` (44 checks), `npm run coverage` (floors lines 90 / branches 82 / functions 90), `npm run docs`, and `npm run proof` stay the checks those claims use.
 - **CI:** `macos-latest` is removed from the test matrix and from the weekly evidence matrix. The maintainer ships from Windows. Linux and Windows Node 22 and 24 stay the required checks. `ubuntu-24.04-arm` Node 22 stays and is not required.
