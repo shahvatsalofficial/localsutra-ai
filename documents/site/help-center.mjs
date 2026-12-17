@@ -57,6 +57,11 @@ const FAQ_LAYOUT = [
     tryIt: 'npx localsutra-ai privacy',
   },
   {
+    heading: 'Does the docs site count visits?',
+    topic: 'safety',
+    tryIt: 'npx localsutra-ai privacy',
+  },
+  {
     heading: "What is a 'local AI model'? (picture and plain words)",
     topic: 'start',
     tryIt: 'npx localsutra-ai doctor',
@@ -332,7 +337,7 @@ ${cards}
 <script type="application/ld+json">${safeJson(jsonLd)}</script>
 <header class="hc-hero">
 <h1 id="help-center-title">Help center</h1>
-<p>Search fifteen plain-language answers about fit, privacy, intel bundles, and reports. Everything on this page works offline—no network calls.</p>
+<p>Search twenty plain-language answers about fit, privacy, intel bundles, and reports. Everything on this page works offline—no network calls.</p>
 </header>
 <div class="hc-toolbar">
 <label class="hc-search-wrap" for="hc-search"><span class="hc-search-ico" aria-hidden="true"></span>

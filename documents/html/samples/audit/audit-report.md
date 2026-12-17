@@ -1,13 +1,13 @@
 # LocalSutra AI — Independent Audit Report
 
 **Schema:** localsutra.audit.v1  
-**Integrity:** SHA-256 seal verified (90bf0dd219cac5b6…)  
+**Integrity:** SHA-256 seal verified (798995fe817d9bad…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 > **Verdict: APPROVED_WITH_EVIDENCE** — BLOCKED_UNSAFE if any safety-gate check fails; REVIEW_REQUIRED if every check passed but some were skipped on this host; APPROVED_WITH_EVIDENCE if all ran and passed. Even then this is evidence for a human reviewer, not certification, and live model inference is always listed as not tested.
 
 **Tool:** LocalSutra AI 0.8.0  
-**Recorded:** 2026-12-17T14:37:04.642Z  
+**Recorded:** 2026-12-17T19:11:23.173Z  
 **Environment:** Node v24.15.0 · win32/x64 · Intel(R) Core(TM) Ultra 7 155U  
 **Assurance checks:** 44 passed · 0 failed · 0 skipped of 44  
 
@@ -67,7 +67,7 @@
 | Hardware profile (this host) | win32/x64, 14 logical CPUs, GPU detected |
 | Model fit (fixture host, 8 GB free RAM, synthetic catalog) | undefined of 3 possibly fit; heuristic only |
 | Runtime probe (mock loopback Ollama, not a real runtime) | status responding; 1 model listed; inference not tested |
-| Synthetic CPU benchmark (not AI) | 5 runs, median 0.29 ms, stdev 0.15 ms |
+| Synthetic CPU benchmark (not AI) | 5 runs, median 0.81 ms, stdev 3.61 ms |
 | Privacy boundary | loopback endpoint allowed=true; runtime egress not_tested |
 
 ## Evidence tiers
@@ -93,10 +93,10 @@
 
 | File | SHA-256 |
 |---|---|
-| artifacts/hardware-profile.json | a8029f68513f54e43f57d7419bf6f31aa9a4c0db34cf80b3036add1fef20ea84 |
+| artifacts/hardware-profile.json | a2fd039e561b4789ef809f5f6a734468bff8e94abae91be1cb07c87b4435e70b |
 | artifacts/model-fit-report.json | 8598860fc03070defb14d8a91a6f053f936fa1736691ae01962679df9c49a7dd |
-| artifacts/runtime-diagnostics.json | ca80f51aa6b9042d961b5df6b49a0ec08070eeb6a5ede8b226d09f1cd45a8022 |
-| artifacts/benchmark-results.json | 86abf1bf33ed1ad4bb65662d624588cc93082d28b0ebb9e474c243f86d150978 |
+| artifacts/runtime-diagnostics.json | 56155e2a382a82f983eb92baf22c76ec83d261ac336862288f19e280d38ff092 |
+| artifacts/benchmark-results.json | 4e0b3f0518d49ed735aaffc3bf57eea1ade2f9c895b8b691310f68762995c980 |
 | artifacts/privacy-check.json | 1fa52c673672c9bb5f925d2e1ee93fa14d1fa816a34561361bfe9d4afbedad4b |
 
 _A SHA-256 seal detects change; it is not a signature and does not prove who produced the report. Only a human maintainer can approve a release._

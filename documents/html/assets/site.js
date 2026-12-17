@@ -29,4 +29,132 @@
     }, { rootMargin: '-80px 0px -70% 0px' });
     Object.keys(map).forEach(function (id) { var h = document.getElementById(id); if (h) io.observe(h); });
   }
+
+  // Optional docs visit count: Consent Mode defaults stay denied until Accept.
+  // Decline never loads GTM/GA. The CLI is unrelated and still sends nothing.
+  var cfg = window.__LS_ANALYTICS || {};
+  var KEY = cfg.key || 'ls-docs-analytics';
+  var GTM = cfg.gtm || 'GTM-KRFCN2HG';
+  var GA = cfg.ga || 'G-Y4PL5XP428';
+  var PRIVACY = (body.getAttribute('data-privacy-href') || '06-security-and-privacy.html') + '#optional-visit-count';
+  var gtmLoaded = false;
+  var banner = null;
+  var lastFocus = null;
+
+  function gtag() {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(arguments);
+  }
+  window.gtag = window.gtag || gtag;
+
+  function readChoice() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function writeChoice(value) {
+    try { localStorage.setItem(KEY, value); } catch (e) { /* private mode */ }
+  }
+  function loadGtm() {
+    if (gtmLoaded || document.querySelector('script[data-ls-gtm]')) {
+      gtmLoaded = true;
+      return;
+    }
+    gtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var first = document.getElementsByTagName('script')[0];
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM);
+    s.setAttribute('data-ls-gtm', GTM);
+    if (first && first.parentNode) first.parentNode.insertBefore(s, first);
+    else document.head.appendChild(s);
+  }
+  function grant() {
+    gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    writeChoice('1');
+    loadGtm();
+    gtag('event', 'localsutra_consent_granted', { send_to: GA });
+    hideBanner();
+  }
+  function deny() {
+    gtag('consent', 'update', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    writeChoice('0');
+    hideBanner();
+  }
+  function hideBanner() {
+    if (!banner) return;
+    banner.classList.remove('is-open');
+    banner.setAttribute('hidden', '');
+    body.classList.remove('consent-open');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  function showBanner(force) {
+    if (!banner) buildBanner();
+    if (!force && (readChoice() === '1' || readChoice() === '0')) return;
+    lastFocus = document.activeElement;
+    banner.removeAttribute('hidden');
+    requestAnimationFrame(function () { banner.classList.add('is-open'); });
+    body.classList.add('consent-open');
+    var prefer = banner.querySelector('[data-consent-decline]');
+    if (prefer) prefer.focus();
+  }
+  function buildBanner() {
+    banner = document.createElement('div');
+    banner.id = 'ls-consent';
+    banner.className = 'ls-consent';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-modal', 'false');
+    banner.setAttribute('aria-labelledby', 'ls-consent-title');
+    banner.setAttribute('aria-describedby', 'ls-consent-desc');
+    banner.setAttribute('hidden', '');
+    banner.innerHTML =
+      '<div class="ls-consent-card">' +
+        '<div class="ls-consent-mark" aria-hidden="true"></div>' +
+        '<div class="ls-consent-copy">' +
+          '<p class="ls-consent-kicker">Docs site only</p>' +
+          '<h2 id="ls-consent-title">Optional visit count</h2>' +
+          '<p id="ls-consent-desc">This docs site can use Google Tag Manager (' + GTM +
+            ') and Google Analytics 4 (' + GA +
+            ') to count page views. The CLI still sends nothing. Decline keeps the trackers off.</p>' +
+          '<p class="ls-consent-more"><a href="' + PRIVACY + '">Privacy details</a></p>' +
+        '</div>' +
+        '<div class="ls-consent-actions">' +
+          '<button type="button" class="ls-consent-btn ghost" data-consent-decline>Decline</button>' +
+          '<button type="button" class="ls-consent-btn primary" data-consent-accept>Accept analytics</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(banner);
+    banner.querySelector('[data-consent-accept]').addEventListener('click', grant);
+    banner.querySelector('[data-consent-decline]').addEventListener('click', deny);
+  }
+
+  var choice = readChoice();
+  if (choice === '1') {
+    gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    loadGtm();
+  } else if (choice !== '0') {
+    showBanner(false);
+  }
+
+  document.querySelectorAll('[data-consent-open]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      showBanner(true);
+    });
+  });
 })();

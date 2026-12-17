@@ -1,13 +1,13 @@
 # LocalSutra AI — Runtime Diagnostics
 
 **Schema:** localsutra.runtime.v1  
-**Integrity:** SHA-256 seal verified (b5085d97edea4056…)  
+**Integrity:** SHA-256 seal verified (80aac206c1dfcd4f…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 > **Verdict: responding** — Ollama list endpoint responded; inference has not been tested
 
 **Runtime:** ollama  
-**Endpoint:** http://127.0.0.1:63398/api/tags  
+**Endpoint:** http://127.0.0.1:65021/api/tags  
 **Scope:** loopback_get_only  
 **Failure code:** none  
 **HTTP status:** 200  

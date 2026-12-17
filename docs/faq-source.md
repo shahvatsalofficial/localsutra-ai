@@ -20,6 +20,12 @@ Canonical FAQ text for README, GitHub Pages, `localsutra help`, and `llms.txt`. 
 
 **Long:** Reports and profiles stay on disk where you write them unless you copy them yourself. Loopback probes talk only to `127.0.0.1` or `[::1]` on ports you allow. The one built-in outbound path is optional `intel --sync`, which fetches from allow-listed hosts when you run it. Installing the npm package the first time needs a network; day-to-day checks can run fully offline with a sealed intel bundle you import from USB.
 
+## Does the docs site count visits?
+
+**Short:** Only if you Accept on the Pages site. Decline keeps Google Tag Manager and Analytics off. The CLI still sends nothing.
+
+**Long:** The GitHub Pages docs can load Google Tag Manager (`GTM-KRFCN2HG`) and Google Analytics 4 (`G-Y4PL5XP428`) after Accept. Consent Mode starts with analytics storage denied. Decline never loads those scripts. Ads storage stays denied. Change the choice later from Visit-count settings in the footer. More: security and privacy.
+
 ## What is a 'local AI model'? (picture and plain words)
 
 **Short:** A local AI model is the weight file and runtime on your own computer that turns your text into answers without using a paid cloud API for every request.
