@@ -280,6 +280,50 @@
       "hosts": []
     },
     {
+      "name": "baseline",
+      "summary": "Writes or compares scan fingerprints. create saves the current findings. compare fails only when a new fingerprint appears. It does not open a socket.",
+      "example": "localsutra baseline create --path . --out scan-baseline",
+      "reads": [
+        "--path directory tree",
+        "--baseline JSON on compare"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [
+        "git"
+      ],
+      "programsNote": "git runs only when the underlying scan uses --changed-since. This command does not pass that flag today.",
+      "network": "none",
+      "hosts": []
+    },
+    {
+      "name": "bench",
+      "summary": "Opt-in loopback measurement of tokens per second and time-to-first-token. --simulate changes the memory estimate only and does not open a socket.",
+      "example": "localsutra bench --runtime ollama --model NAME",
+      "reads": [
+        "node:os host facts when --simulate is set",
+        "/proc/meminfo when --simulate is set"
+      ],
+      "writes": [
+        "--out report stem as .json, .md, and .html when the command returns a report"
+      ],
+      "programs": [],
+      "network": "none",
+      "hosts": [],
+      "networkWhen": [
+        {
+          "when": "--runtime",
+          "network": "loopback",
+          "hosts": [
+            "127.0.0.1",
+            "::1"
+          ]
+        }
+      ],
+      "networkNote": "No runtime means no socket. With --runtime the client POSTs only to http://127.0.0.1 or http://[::1]."
+    },
+    {
       "name": "brief",
       "summary": "Diffs two sealed intel snapshots on disk. It does not open a socket.",
       "example": "localsutra brief --previous previous.json --current current.json",

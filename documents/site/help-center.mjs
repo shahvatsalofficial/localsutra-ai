@@ -118,6 +118,21 @@ const FAQ_LAYOUT = [
     tryIt: 'npx localsutra-ai scan --summary-md localsutra-summary.md',
   },
   {
+    heading: 'Can one workflow line run the scan each week?',
+    topic: 'contribute',
+    tryIt: 'npx localsutra-ai scan --fail-on none --quiet',
+  },
+  {
+    heading: 'Can CI fail only when a scan finds something new?',
+    topic: 'contribute',
+    tryIt: 'npx localsutra-ai baseline compare --baseline scan-baseline.json',
+  },
+  {
+    heading: 'Can I measure tokens per second on this computer?',
+    topic: 'speed',
+    tryIt: 'npx localsutra-ai bench --simulate ram=32GB,vram=16GB',
+  },
+  {
     heading: "How is it different from other 'can I run this model' tools?",
     topic: 'start',
     tryIt: 'npx localsutra-ai audit --out my-audit',

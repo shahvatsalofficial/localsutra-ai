@@ -1,13 +1,13 @@
 # LocalSutra AI — Independent Audit Report
 
 **Schema:** localsutra.audit.v1  
-**Integrity:** SHA-256 seal verified (15375d16a5a68970…)  
+**Integrity:** SHA-256 seal verified (58a7c8652d19e7b2…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 > **Verdict: APPROVED_WITH_EVIDENCE** — BLOCKED_UNSAFE if any safety-gate check fails; REVIEW_REQUIRED if every check passed but some were skipped on this host; APPROVED_WITH_EVIDENCE if all ran and passed. Even then this is evidence for a human reviewer, not certification, and live model inference is always listed as not tested.
 
-**Tool:** LocalSutra AI 0.7.0  
-**Recorded:** 2026-12-16T19:51:34.225Z  
+**Tool:** LocalSutra AI 0.8.0  
+**Recorded:** 2026-12-17T14:35:28.963Z  
 **Environment:** Node v24.15.0 · win32/x64 · Intel(R) Core(TM) Ultra 7 155U  
 **Assurance checks:** 44 passed · 0 failed · 0 skipped of 44  
 
@@ -67,7 +67,7 @@
 | Hardware profile (this host) | win32/x64, 14 logical CPUs, GPU detected |
 | Model fit (fixture host, 8 GB free RAM, synthetic catalog) | undefined of 3 possibly fit; heuristic only |
 | Runtime probe (mock loopback Ollama, not a real runtime) | status responding; 1 model listed; inference not tested |
-| Synthetic CPU benchmark (not AI) | 5 runs, median 0.56 ms, stdev 0.25 ms |
+| Synthetic CPU benchmark (not AI) | 5 runs, median 0.30 ms, stdev 0.47 ms |
 | Privacy boundary | loopback endpoint allowed=true; runtime egress not_tested |
 
 ## Evidence tiers
@@ -93,13 +93,13 @@
 
 | File | SHA-256 |
 |---|---|
-| artifacts/hardware-profile.json | 37e4f4f41c92c4ea1f5fe7b92c2bdf3d4f9dc17129229359fe492b26475c008c |
+| artifacts/hardware-profile.json | 3b2e146b5cf68a67bc12a690fff0fed343fcec080b775e797ba5849ec16e6396 |
 | artifacts/model-fit-report.json | 8598860fc03070defb14d8a91a6f053f936fa1736691ae01962679df9c49a7dd |
-| artifacts/runtime-diagnostics.json | 0015ab456d569742c08db2dfcba79982c41c93d1ea5e2243dfb3739933ff0199 |
-| artifacts/benchmark-results.json | ed4533dada55d2923f77bc2f6a9473d0e8771fdcedf225cc9f6282f8ea10d559 |
+| artifacts/runtime-diagnostics.json | 53ecfd51e5bb0c65c8f8bbb3f724923b7889b9742bfabe2cb2f5575362467892 |
+| artifacts/benchmark-results.json | 2b33fefcb0d846f3663b7edf74527190146e66b0eccb63522fbddff83a1e2a2e |
 | artifacts/privacy-check.json | 1fa52c673672c9bb5f925d2e1ee93fa14d1fa816a34561361bfe9d4afbedad4b |
 
 _A SHA-256 seal detects change; it is not a signature and does not prove who produced the report. Only a human maintainer can approve a release._
 
 ---
-LocalSutra AI 0.7.0 · created by Vatsal Shah · Apache-2.0
+LocalSutra AI 0.8.0 · created by Vatsal Shah · Apache-2.0

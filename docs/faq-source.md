@@ -92,6 +92,24 @@ Canonical FAQ text for README, GitHub Pages, `localsutra help`, and `llms.txt`. 
 
 **Long:** Copy `examples/ci/github-pr.yml`. The scan stays on the runner and writes a short table. Set `comment` to true only for a pull request from the same repository, and pass the job token. The hidden marker `<!-- localsutra-pr-comment -->` finds the old comment so a new one is not added. A fork token cannot write comments, so the same text stays in the job summary. The comment is size-capped and secret text is replaced before anything is sent. Leave `comment` false and no network call is made.
 
+## Can one workflow line run the scan each week?
+
+**Short:** Yes. Call the reusable workflow, and turn on the weekly example only when you want one tracking issue.
+
+**Long:** Copy the five-line example in the README. The reusable workflow takes a path and a fail level, and it returns the finding count. It reads the repository and does not call the network by itself. The weekly file in `examples/ci/weekly.yml` stays idle until you set the repository variable `LOCALSUTRA_WEEKLY` to true or start it by hand. It then keeps a single issue and edits that issue on the next run.
+
+## Can CI fail only when a scan finds something new?
+
+**Short:** Yes. `baseline create` saves fingerprints, and `baseline compare` fails only when a new one appears.
+
+**Long:** Run `localsutra baseline create --path . --out scan-baseline`. Commit that file when you mean to accept the current findings. Later, `localsutra baseline compare --baseline scan-baseline.json` exits 0 while those fingerprints stay the same, and exits 1 when a new finding is at or above the fail level. The same tree produces the same fingerprints. Nothing is uploaded.
+
+## Can I measure tokens per second on this computer?
+
+**Short:** Yes, if you opt in. `bench` times a loopback runtime and leaves the number unknown when the runtime does not report one.
+
+**Long:** `localsutra bench --runtime ollama --model NAME` talks only to `127.0.0.1`. It records tokens per second when the runtime reports a count and a duration, and it records time-to-first-token from the first response chunk. `localsutra bench --simulate ram=32GB,vram=16GB` changes the memory estimate only. That simulation does not invent a speed. Prompt text is not stored. A measured tokens-per-second value is the one to quote for that model on that machine.
+
 ## How is it different from other 'can I run this model' tools?
 
 **Short:** It stays offline by default, labels every number as measured or estimated, bundles intel and exposure checks, and refuses to pretend a fit label means the model will load.

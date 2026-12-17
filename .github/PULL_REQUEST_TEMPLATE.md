@@ -3,6 +3,9 @@
   <img src="brand/svg/logo-horizontal-light.svg" alt="" width="220">
 </picture>
 
+## Required reviewers
+- vatsalshah-ai
+
 ## What and why
 
 ## Evidence

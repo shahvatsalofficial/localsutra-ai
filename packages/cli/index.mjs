@@ -235,6 +235,7 @@ export async function main(args = process.argv.slice(2)) {
   if (!SPECS[command]) throw new UsageError(`Unknown command: ${command}. Run "localsutra help".`);
   let tail = args.slice(1);
   if (command === 'explain' && tail[0] && !tail[0].startsWith('-')) tail = [`--code=${tail[0]}`, ...tail.slice(1)];
+  if (command === 'baseline' && tail[0] && !tail[0].startsWith('-')) tail = [`--action=${tail[0]}`, ...tail.slice(1)];
   const o = parse(tail, command);
   let report;
   switch (command) {

@@ -4,11 +4,11 @@ Regenerate: `npm run proof`. These files are machine output, not hand-written.
 
 | Field | Value |
 |---|---|
-| Tool | localsutra-ai 0.7.0 |
+| Tool | localsutra-ai 0.8.0 |
 | Node / platform | v24.15.0 · win32/x64 |
-| Recorded | 2026-12-16T19:53:25.051Z |
-| Tests | 824 |
-| Passed | 819 |
+| Recorded | 2026-12-17T19:10:22.712Z |
+| Tests | 831 |
+| Passed | 826 |
 | Failed | 0 |
 | Skipped | 5 |
 | Fuzz | 9500 hostile inputs, 0 unexpected crashes |

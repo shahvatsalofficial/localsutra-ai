@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 - 2026-12-17
+- **Reusable scan.** `.github/workflows/reusable-localsutra.yml` takes a path and a fail level and returns a finding count. Third-party actions stay pinned. The workflow reads the checkout and does not install packages.
+- **Weekly example.** `examples/ci/weekly.yml` is a Monday cron that stays idle until `LOCALSUTRA_WEEKLY` is true or you start it by hand. It keeps one tracking issue.
+- **Baseline.** `baseline create` writes scan fingerprints. `baseline compare` exits 1 only when a new finding is at or above the fail level. The same tree keeps the same fingerprints.
+- **Bench.** `bench --runtime ollama|llama|mlx` measures tokens per second only when the runtime reports a count and a duration, and records time-to-first-token from the first chunk. `--simulate ram=32GB,vram=16GB` changes the memory estimate and does not invent a speed. Loopback only. This Windows CI does not run an MLX server.
+
 ## 0.7.0 - 2026-12-17
 - **Pull request comment.** `comment: true` posts one plain-language scan summary and edits that same comment on the next run. The default is off, so the scan makes no network call. A fork pull request, a missing token, or a missing pull request number keeps the job summary. The comment is size-capped, secret text is redacted, and the full report link must be an `https://github.com` URL. Example: `examples/ci/github-pr.yml`. This repository's CI runs `node scripts/pr-comment.mjs --dry-run` and does not post.
 

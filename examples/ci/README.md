@@ -7,6 +7,8 @@
 | File | Use |
 |---|---|
 | `github-pr.yml` | GitHub pull request job: scan, upload SARIF for annotations, keep one updating PR comment when `comment` is true |
+| `weekly.yml` | Weekly example. Idle until `LOCALSUTRA_WEEKLY` is true. One issue, edited in place |
+| `../../.github/workflows/reusable-localsutra.yml` | Reusable `workflow_call` scan with a path, a fail level, and a finding count |
 | `gitlab-ci.yml` | GitLab merge request job with JUnit and SARIF artifacts |
 | `azure-pipelines.yml` | Azure Pipelines PR job with JUnit results |
 | `../../.pre-commit-hooks.yaml` | `pre-commit` hook `localsutra-scan` |

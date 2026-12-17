@@ -1,7 +1,7 @@
 {
   "schema": "localsutra.runtime.v1",
   "runtime": "ollama",
-  "endpoint": "http://127.0.0.1:64915/api/tags",
+  "endpoint": "http://127.0.0.1:65021/api/tags",
   "networkScope": "loopback_get_only",
   "status": "responding",
   "failureCode": null,
@@ -22,6 +22,6 @@
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "58651fe4d5f782d883109ec57bae2590243db54071773ffcce87b7f32a736ebb"
+    "sha256": "80aac206c1dfcd4faa0338c2764d35dfde11a8af781bc43a617560387feb7349"
   }
 }

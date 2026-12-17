@@ -1,6 +1,6 @@
 {
   "name": "localsutra-ai",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "LocalSutra AI: offline-first local AI readiness and Intel CLI. Hardware/fit/speed, Ollama/llama.cpp loopback diagnostics, inventory/advisories/exposure/scan-model/secrets/cloud/datalayer/supplychain, evidence labels, audit reports, 20 Agent Skills. Zero npm dependencies; only intel --sync may use allow-listed network.",
   "author": {"name": "Vatsal Shah", "url": "https://github.com/shahvatsalofficial"},
   "license": "Apache-2.0",
@@ -34,6 +34,6 @@
   "repository": {"type": "git", "url": "git+https://github.com/shahvatsalofficial/localsutra-ai.git"},
   "bugs": {"url": "https://github.com/shahvatsalofficial/localsutra-ai/issues"},
   "keywords": ["local-ai", "local-llm", "ollama", "llama.cpp", "gguf", "model-fit", "can-i-run-this-model", "vram", "hardware-profile", "benchmark", "privacy", "offline", "agent-skills", "claude-code", "cursor", "codex", "github-copilot", "gemini-cli", "cli", "audit", "evidence"],
-  "files": ["packages", "types", "skills", "agents", ".claude/agents", "brand", "fixtures", "schemas", "rules", "policies", "workflows", "docs", "documents/md", "man", "data", "advisories", "examples", "scripts/install.sh", "scripts/install.ps1", "scripts/install.cmd", "scripts/sbom.mjs", "scripts/pr-comment.mjs", "sbom.cdx.json", "packaging/minisign.pub", "packaging/SHA256SUMS", "packaging/SHA256SUMS.minisig", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md", "SECURITY.md", "llms.txt"],
+  "files": ["packages", "types", "skills", "agents", ".claude/agents", "brand", "fixtures", "schemas", "rules", "policies", "workflows", "docs", "documents/md", "man", "data", "advisories", "examples", "scripts/install.sh", "scripts/install.ps1", "scripts/install.cmd", "scripts/sbom.mjs", "scripts/pr-comment.mjs", "scripts/reusable-scan.mjs", "scripts/weekly-issue.mjs", "sbom.cdx.json", "packaging/minisign.pub", "packaging/SHA256SUMS", "packaging/SHA256SUMS.minisig", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md", "SECURITY.md", "llms.txt"],
   "publishConfig": {"access": "public", "provenance": true}
 }

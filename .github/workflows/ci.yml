@@ -34,6 +34,8 @@ jobs:
         run: npm test
       - name: Sticky comment dry run stays offline
         run: node scripts/pr-comment.mjs --dry-run
+      - name: Weekly issue dry run stays offline
+        run: node scripts/weekly-issue.mjs --dry-run
       - name: Host doctor
         run: npm run doctor
       - name: Offline demo
@@ -47,6 +49,11 @@ jobs:
           name: audit-report
           path: audit-out
           retention-days: 14
+  reusable:
+    name: reusable workflow
+    uses: ./.github/workflows/reusable-localsutra.yml
+    with:
+      fail-on: none
   package:
     name: npm pack and clean install
     runs-on: ubuntu-latest
