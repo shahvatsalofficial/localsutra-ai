@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Vatsal Shah
+#
+# Example only. Copy into the repository you want to scan.
+# The weekly job does nothing until you set the repository variable LOCALSUTRA_WEEKLY to true
+# or run the workflow by hand. One issue is created, then edited in place.
+name: LocalSutra weekly
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  scan:
+    if: github.event_name == 'workflow_dispatch' || vars.LOCALSUTRA_WEEKLY == 'true'
+    uses: shahvatsalofficial/localsutra-ai/.github/workflows/reusable-localsutra.yml@TAG
+    with:
+      fail-on: none
+  issue:
+    needs: scan
+    if: github.event_name == 'workflow_dispatch' || vars.LOCALSUTRA_WEEKLY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: shahvatsalofficial/localsutra-ai
+          ref: v0.8.0
+          persist-credentials: false
+      - name: Update the single tracking issue
+        env:
+          LS_WEEKLY: 'true'
+          LS_FINDINGS: ${{ needs.scan.outputs.findings }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/weekly-issue.mjs --post

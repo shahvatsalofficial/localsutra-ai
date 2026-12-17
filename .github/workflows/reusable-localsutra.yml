@@ -1,0 +1,47 @@
+name: LocalSutra reusable scan
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Directory to scan, relative to the repository root
+        required: false
+        type: string
+        default: '.'
+      fail-on:
+        description: error, warning, or none
+        required: false
+        type: string
+        default: error
+    outputs:
+      findings:
+        description: Finding count from the quiet scan line
+        value: ${{ jobs.scan.outputs.findings }}
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      findings: ${{ steps.run.outputs.findings }}
+    steps:
+      - name: Checkout the repository to scan
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: caller
+      - name: Checkout LocalSutra
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: shahvatsalofficial/localsutra-ai
+          ref: ${{ github.repository == 'shahvatsalofficial/localsutra-ai' && github.sha || 'v0.8.0' }}
+          persist-credentials: false
+          path: tool
+      - id: run
+        shell: bash
+        env:
+          LS_ROOT: ${{ github.workspace }}/caller
+          LS_PATH: ${{ inputs.path }}
+          LS_FAIL_ON: ${{ inputs.fail-on }}
+          LS_CLI: ${{ github.workspace }}/tool/packages/cli/index.mjs
+        run: node "${GITHUB_WORKSPACE}/tool/scripts/reusable-scan.mjs"

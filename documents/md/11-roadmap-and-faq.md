@@ -32,4 +32,10 @@
 
 **Can CI show one scan comment?** Copy `examples/ci/github-pr.yml`. One comment is edited in place. The text is plain, size-capped, and links to the Actions run. Secrets are not printed.
 
+**Can one workflow line run the scan each week?** Use the reusable workflow in the README. The weekly example stays idle until `LOCALSUTRA_WEEKLY` is true.
+
+**Can CI fail only on new findings?** `baseline create` stores fingerprints. `baseline compare` exits 1 only for a new fingerprint.
+
+**Can I measure tokens per second here?** `bench --runtime ollama --model NAME` is opt-in and loopback only. `--simulate ram=32GB,vram=16GB` changes memory and does not invent a speed.
+
 **How do I report a bug or vulnerability?** Bugs: GitHub issues. Vulnerabilities: private advisory (see `SECURITY.md`).

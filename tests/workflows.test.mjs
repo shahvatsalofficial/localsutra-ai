@@ -16,6 +16,10 @@ test('the expected workflows exist', () => {
 test('every action is pinned to a full commit SHA with a version comment', () => {
   for (const [file, text] of Object.entries(flows)) {
     for (const [line, ref] of text.matchAll(/uses:\s*(\S+).*$/gm)) {
+      if (ref.startsWith('./.github/workflows/')) {
+        assert.match(ref, /^\.\/\.github\/workflows\/[A-Za-z0-9._-]+\.yml$/, `${file}: ${ref}`);
+        continue;
+      }
       assert.match(ref, /@[0-9a-f]{40}$/, `${file}: ${ref}`);
       assert.match(line, /# v\d+\.\d+\.\d+/, `${file}: ${ref} has no version comment`);
     }

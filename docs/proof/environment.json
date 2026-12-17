@@ -1,12 +1,12 @@
 {
   "tool": "localsutra-ai",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "node": "v24.15.0",
   "platform": "win32/x64",
   "os": "10.0.26300",
-  "recordedAt": "2026-12-16T19:53:25.051Z",
-  "tests": 824,
-  "pass": 819,
+  "recordedAt": "2026-12-17T19:10:22.712Z",
+  "tests": 831,
+  "pass": 826,
   "fail": 0,
   "skipped": 5,
   "exitCode": 0

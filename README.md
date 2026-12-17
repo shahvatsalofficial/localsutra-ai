@@ -164,6 +164,28 @@ The scan does not call GitHub unless you opt in. Copy this workflow into the rep
 
 One comment is edited on the next push. A fork pull request keeps the job summary. The comment is size-capped and does not print secrets. Replace `@TAG` with a pinned commit before you rely on it.
 
+## One workflow line
+
+Call the reusable scan from the repository you want to check. The workflow reads files and does not install packages.
+
+```yaml
+jobs:
+  scan:
+    uses: shahvatsalofficial/localsutra-ai/.github/workflows/reusable-localsutra.yml@TAG
+    with:
+      fail-on: error
+```
+
+Replace `@TAG` with a pinned commit. A weekly run that opens one issue is in [`examples/ci/weekly.yml`](examples/ci/weekly.yml). It stays idle until you set `LOCALSUTRA_WEEKLY` to true or start it by hand.
+
+## Accept current findings
+
+`localsutra baseline create --out scan-baseline` writes fingerprints. `localsutra baseline compare --baseline scan-baseline.json` exits 1 only when a new finding is at or above the fail level. The same tree keeps the same fingerprints.
+
+## Measure speed on this machine
+
+`localsutra bench --runtime ollama --model NAME` times a loopback server when you opt in. Tokens per second are stored only when the runtime reports a count and a duration. `localsutra bench --simulate ram=32GB,vram=16GB` changes the memory estimate and leaves speed unknown.
+
 ## FAQ (short)
 
 **Will a 7B model fit?** Run `fit`; without KV bytes the answer may be `unknown`. Load the model locally, then use `infer` for measured timing.

@@ -1,4 +1,4 @@
-# Status: verified, partial, planned (v0.7.0, 2026-12-17)
+# Status: verified, partial, planned (v0.8.0, 2026-12-17)
 
 Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, `npm run intel:cve-verify` and the GitHub Actions matrix. Numbers come from `docs/proof/` (regenerated, not hand-edited).
 
@@ -43,6 +43,9 @@ Source of truth for verification: `npm test`, `npm run proof`, `npm run audit`, 
 | `security-info`, security.txt, empty VEX | security-program tests | No CVE invented; no PGP key |
 | `issue`, `support-bundle` | support tests | Nothing is uploaded |
 | Sticky pull request comment | `tests/pr-comment.test.mjs` | Opt-in only. Fork jobs keep the job summary. No live GitHub post from this repo's CI |
+| Reusable scan workflow | `tests/weekly-issue.test.mjs` | `workflow_call` inputs and outputs. Weekly issue stays opt-in |
+| Scan baseline | `tests/baseline.test.mjs` | Compare fails only on a new fingerprint |
+| Loopback bench | `tests/bench-runtime.test.mjs` | Tokens per second only from runtime counters. 32 GB RAM / 16 GB GPU is a memory simulation |
 | Signed `v0.6.1` tag-archive checksums | packaging tests | winget-pkgs and Ubuntu apt not submitted |
 
 ## Not implemented / not verified

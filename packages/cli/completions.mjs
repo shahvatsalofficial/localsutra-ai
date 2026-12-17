@@ -6,7 +6,7 @@
 export const COMMAND_NAMES = Object.freeze([
   'doctor', 'fit', 'probe', 'infer', 'benchmark', 'compare', 'privacy', 'audit',
   'verify', 'install-skills', 'uninstall-skills', 'serve', 'demo',
-  'advisories', 'ask', 'brief', 'check', 'cloud', 'completions', 'cost', 'datalayer',
+  'advisories', 'ask', 'baseline', 'bench', 'brief', 'check', 'cloud', 'completions', 'cost', 'datalayer',
   'diagnose', 'explain', 'exposure', 'fleet', 'help', 'history', 'intel', 'inventory',
   'measure', 'modelinfo', 'next', 'publish-check', 'recommend', 'sanity', 'scan',
   'scan-model', 'secrets', 'speed', 'supplychain', 'watch', 'whatif', 'why'
