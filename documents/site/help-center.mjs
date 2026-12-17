@@ -113,6 +113,11 @@ const FAQ_LAYOUT = [
     tryIt: 'npx localsutra-ai --version',
   },
   {
+    heading: 'Can a pull request show one scan comment that updates in place?',
+    topic: 'contribute',
+    tryIt: 'npx localsutra-ai scan --summary-md localsutra-summary.md',
+  },
+  {
     heading: "How is it different from other 'can I run this model' tools?",
     topic: 'start',
     tryIt: 'npx localsutra-ai audit --out my-audit',
