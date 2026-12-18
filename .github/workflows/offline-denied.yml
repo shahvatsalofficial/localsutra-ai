@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2025 Vatsal Shah
 name: Offline denied
 on:
   push:
@@ -6,34 +8,33 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: offline-denied-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   offline-denied:
     name: commands with new outbound denied
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
-      # Checkout and setup-node already ran. Reject new outbound packets.
-      # Loopback stays open. ESTABLISHED,RELATED stays open so the runner can
-      # finish this job on the connection it already has. intel --sync is not run.
-      - name: Drop new outbound traffic
+      # Isolate only the CLI in an empty netns (loopback only). Do NOT iptables the
+      # whole runner — REJECT on OUTPUT drops new Actions service sockets and the
+      # job hangs until cancel/timeout (seen as fail on Dependabot PRs).
+      - name: doctor, help, offline-check and verify (netns, no egress)
         run: |
           set -euo pipefail
-          sudo iptables -A OUTPUT -o lo -j ACCEPT
-          sudo iptables -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
-          sudo iptables -A OUTPUT -j REJECT
-          sudo ip6tables -A OUTPUT -o lo -j ACCEPT
-          sudo ip6tables -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
-          sudo ip6tables -A OUTPUT -j REJECT
-      - name: doctor, help, offline-check and verify
-        run: |
-          set -euo pipefail
-          node packages/cli/index.mjs doctor >/dev/null
-          node packages/cli/index.mjs help >/dev/null
-          node packages/cli/index.mjs offline-check
-          node packages/cli/index.mjs verify --report examples/audit/audit-report.json
+          sudo unshare --net bash -c "
+            set -euo pipefail
+            ip link set lo up
+            cd \"$GITHUB_WORKSPACE\"
+            timeout 90 node packages/cli/index.mjs doctor >/dev/null
+            timeout 90 node packages/cli/index.mjs help >/dev/null
+            timeout 90 node packages/cli/index.mjs offline-check
+            timeout 90 node packages/cli/index.mjs verify --report examples/audit/audit-report.json
+          "
