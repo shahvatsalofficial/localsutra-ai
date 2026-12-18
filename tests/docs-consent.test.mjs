@@ -39,3 +39,17 @@ test('docs consent boot denies analytics until Accept and names the live GTM/GA 
   assert.match(privacy, /16573932714/);
   assert.match(privacy, /The CLI still sends nothing/);
 });
+
+test('docs theme tokens cover auto dark so cards stay readable', () => {
+  const css = readFileSync(path.join(ROOT, 'documents/site/site.css'), 'utf8');
+  assert.match(css, /\[data-theme=dark\]/);
+  assert.match(css, /prefers-color-scheme:dark/);
+  assert.match(css, /\[data-theme=auto\]/);
+  assert.match(css, /--surface:#171D33/);
+  assert.match(css, /IBM Plex Sans/);
+  assert.doesNotMatch(css, /font:[^;]*\b(Roboto|Inter)\b/);
+  const build = readFileSync(path.join(ROOT, 'documents/build.mjs'), 'utf8');
+  assert.match(build, /FONT_LINKS/);
+  assert.match(build, /\['05-user-guide\.html', 'Docs'\]/);
+  assert.doesNotMatch(build, /\['index\.html', 'Home'\]/);
+});
