@@ -4,7 +4,7 @@ $ localsutra fit --catalog fixtures/model-catalog.json --format md
 # LocalSutra AI — Model Fit Catalog
 
 **Schema:** localsutra.catalog.v1  
-**Integrity:** SHA-256 seal verified (c9d1a3e701a9c9c4…)  
+**Integrity:** SHA-256 seal verified (284fcd1005f23d59…)  
 **Trust boundary:** Loopback only. No cloud calls, no telemetry. Unknown and not-run values are not successes.  
 
 **Models:** 3  
@@ -18,9 +18,9 @@ $ localsutra fit --catalog fixtures/model-catalog.json --format md
 
 | Model | Params | Bits | Weights GB | Required GB | Free RAM GB | RAM fit | VRAM |
 |---|---|---|---|---|---|---|---|
-| EXAMPLE-3B-Q4 | 3B | 4 | 1.50 | 3.66 | 0.65 | does_not_fit | not_evaluated |
-| EXAMPLE-7B-Q4 | 7B | 4 | 3.50 | 6.23 | 0.65 | unknown | not_evaluated |
-| EXAMPLE-8B-Q8 | 8B | 8 | 8.00 | 12.80 | 0.65 | unknown | not_evaluated |
+| EXAMPLE-3B-Q4 | 3B | 4 | 1.50 | 3.66 | 0.27 | does_not_fit | not_evaluated |
+| EXAMPLE-7B-Q4 | 7B | 4 | 3.50 | 6.23 | 0.27 | unknown | not_evaluated |
+| EXAMPLE-8B-Q8 | 8B | 8 | 8.00 | 12.80 | 0.27 | unknown | not_evaluated |
 
 _fits_comfortably and tight are memory estimates, not a promise the model will run. unknown means the KV cache was not supplied. Speed and quality are unknown._
 

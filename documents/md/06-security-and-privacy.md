@@ -28,6 +28,9 @@
 ## Privacy
 Data inventory (also printed by `localsutra privacy`): OS/CPU/RAM, GPU name/VRAM/driver (if present), free disk, model ids, prompt hashes. Stored only in files you choose to write. Prompt and response text: not stored. No data leaves the machine except requests you ask for, to `127.0.0.1`.
 
+## Optional visit count
+This **docs site** (GitHub Pages at https://shahvatsalofficial.github.io/localsutra-ai/) can use Google Tag Manager (`GTM-KRFCN2HG`) and Google Analytics 4 (`G-Y4PL5XP428`, stream id `16573932714`, stream name LocalSutra AI) to count page views after you Accept. Consent Mode defaults keep analytics storage denied until then. Decline keeps the trackers off and never loads those scripts. The CLI still sends nothing. Ads storage stays denied. Re-open the choice from **Visit-count settings** in the footer.
+
 ## What this does **not** protect
 - Egress by Ollama, llama.cpp or any model runtime. A loopback address does not prove a runtime is offline. Use firewall rules or an external network monitor and test while disconnected.
 - A malicious model or runtime lying in its own counters.

@@ -11,9 +11,9 @@ $ localsutra doctor
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 604155904,
+    "freeRamBytes": 271949824,
     "memorySource": "os.freemem",
-    "systemMemoryBytesEstimate": 33163325440,
+    "systemMemoryBytesEstimate": 33495531520,
     "gpu": {
       "status": "detected",
       "source": "windows-cim",
@@ -88,7 +88,7 @@ $ localsutra doctor
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 155984314368,
+      "freeBytes": 155984244736,
       "scope": "working directory volume"
     },
     "tools": {
@@ -112,6 +112,6 @@ $ localsutra doctor
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "04dc059450fe3d9891b66f5e13168636e8cccbed34ceddac31e94f0dd9a75d56"
+    "sha256": "c245ccdb639f055c00befc2b33e1249e966969441b53a457c6e1ce3ebc7f43cd"
   }
 }

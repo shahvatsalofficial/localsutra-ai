@@ -4,10 +4,10 @@
   "node": "v24.15.0",
   "platform": "win32/x64",
   "os": "10.0.26300",
-  "recordedAt": "2026-12-17T14:36:43.229Z",
+  "recordedAt": "2026-12-17T19:10:22.712Z",
   "tests": 831,
-  "pass": 825,
-  "fail": 1,
+  "pass": 826,
+  "fail": 0,
   "skipped": 5,
-  "exitCode": 1
+  "exitCode": 0
 }

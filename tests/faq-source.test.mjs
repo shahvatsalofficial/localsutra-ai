@@ -13,6 +13,7 @@ const REQUIRED_HEADINGS = [
   'What is LocalSutra AI, in one sentence?',
   'Is it safe to run? What does it read and what does it never do?',
   'Does it send my data anywhere? Do I need internet?',
+  'Does the docs site count visits?',
   "What is a 'local AI model'? (picture and plain words)",
   'Can my computer run a model? How do I find out in 1 minute?',
   "What does 'fits comfortably', 'tight' and 'does not fit' mean?",
@@ -63,7 +64,7 @@ function assertNoSafeSecureVerdict(short, long, heading) {
   }
 }
 
-test('docs/faq-source.md exists with all 19 FAQ items', () => {
+test('docs/faq-source.md exists with all 20 FAQ items', () => {
   assert.ok(fs.existsSync(FAQ_PATH), 'docs/faq-source.md is missing');
   const text = fs.readFileSync(FAQ_PATH, 'utf8');
   const sections = parseFaqSections(text);

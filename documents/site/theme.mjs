@@ -26,7 +26,7 @@ export function brandCss() {
 :root[data-theme="auto"]{--bg:var(--ls-deep);--text:var(--ls-fog);--accent:var(--ls-glow);--panel:#171B33;--line:#2A3060;--hero-bg:var(--ls-deep);--hero-text:var(--ls-fog);--hero-accent:var(--ls-glow);color-scheme:dark}
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-underline-offset:3px}
 :root[data-theme="dark"] a,:root[data-theme="mix"] .site-header a{color:var(--ls-glow)}
 @media (prefers-color-scheme:dark){:root[data-theme="auto"] a{color:var(--ls-glow)}}

@@ -8,33 +8,33 @@
     "cpuLogical": 14,
     "cpuModel": "Intel(R) Core(TM) Ultra 7 155U",
     "ramBytes": 33767481344,
-    "freeRamBytes": 479674368,
-    "memorySource": "windows-free-physical",
-    "systemMemoryBytesEstimate": 33287806976,
+    "freeRamBytes": 1202520064,
+    "memorySource": "os.freemem",
+    "systemMemoryBytesEstimate": 32564961280,
     "gpu": {
       "status": "detected",
-      "source": "windows-cim",
+      "source": "vulkaninfo",
       "devices": [
         {
           "vendor": "intel",
           "name": "Intel(R) Graphics",
-          "vramBytes": 2147479552,
+          "vramBytes": null,
           "freeVramBytes": null,
-          "driver": "32.0.101.6874",
+          "driver": "101.6874",
           "label": "runtime-reported",
-          "adapterRamBytes": 2147479552,
-          "vramReliable": false,
-          "vramNote": "AdapterRAM is a 32-bit field and is not reliable above 4 GiB; prefer a vendor tool."
+          "index": 0,
+          "deviceType": "integrated",
+          "apiVersion": "1.4.312"
         }
       ],
-      "vramBytes": 2147479552,
+      "vramBytes": null,
       "freeVramBytes": null,
       "totals": {
         "deviceCount": 1,
-        "vramBytes": 2147479552,
+        "vramBytes": null,
         "freeVramBytes": null,
-        "vramComplete": true,
-        "label": "runtime-reported"
+        "vramComplete": false,
+        "label": "unknown"
       },
       "probes": [
         {
@@ -63,29 +63,21 @@
         },
         {
           "tool": "powershell",
-          "result": "parsed"
+          "result": "failed_or_empty"
         },
         {
           "tool": "powershell",
-          "result": "parsed"
+          "result": "failed_or_empty"
         }
       ]
     },
     "npu": {
-      "status": "detected",
-      "devices": [
-        {
-          "vendor": "intel",
-          "name": "Intel(R) AI Boost",
-          "source": "windows-pnp",
-          "detectionOnly": true
-        }
-      ],
-      "reason": "Detected by name or class only. No TOPS, memory or runtime support is claimed."
+      "status": "unknown",
+      "reason": "No NPU was detected by the available probes (Windows PnP, sycl-ls, Apple Silicon inference). Absence is not proven; capacity is never claimed."
     },
     "storage": {
       "status": "measured",
-      "freeBytes": 155984289792,
+      "freeBytes": 155984175104,
       "scope": "working directory volume"
     },
     "tools": {
@@ -109,6 +101,6 @@
   "evidence": {
     "algorithm": "sha256",
     "canonicalVersion": 1,
-    "sha256": "aa2d6c853260f950ca28400b9895866139194d0b0f25730a0d3ecee3593fe350"
+    "sha256": "71df3a12edf10d60a8b3240ef409b3e20e351ad5b9e9f2c58bde58aeb5da7601"
   }
 }
