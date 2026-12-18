@@ -157,4 +157,21 @@
       showBanner(true);
     });
   });
+
+  // One orchestrated scroll reveal for landing sections (respects reduced motion via CSS).
+  var revealNodes = document.querySelectorAll('.section, .stats, .band');
+  if (revealNodes.length && 'IntersectionObserver' in window) {
+    revealNodes.forEach(function (n) { n.classList.add('ls-reveal'); });
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          rio.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    revealNodes.forEach(function (n) { rio.observe(n); });
+  } else {
+    revealNodes.forEach(function (n) { n.classList.add('is-in'); });
+  }
 })();
