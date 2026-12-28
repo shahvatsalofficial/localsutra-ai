@@ -2,7 +2,7 @@
 
 Maintainer: Vatsal Shah. One person maintains this repository. There is no triage rota and no named on-call rotation.
 
-Versions follow semantic versioning (`MAJOR.MINOR.PATCH`). One ClickUp epic ships in one version. A patch release fixes that version. It does not start the next epic. The decision record is [adr/0001-one-epic-one-release.md](adr/0001-one-epic-one-release.md).
+Versions follow semantic versioning (`MAJOR.MINOR.PATCH`). One JIRA epic ships in one version. A patch release fixes that version. It does not start the next epic. The decision record is [adr/0001-one-epic-one-release.md](adr/0001-one-epic-one-release.md).
 
 ## Shipped
 

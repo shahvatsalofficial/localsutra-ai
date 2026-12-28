@@ -5,6 +5,7 @@
 
 ## Required reviewers
 - vatsalshah-ai
+- vatsalshah12
 
 ## What and why
 
@@ -19,3 +20,8 @@
 - [ ] Pages updated (`documents/md/`, then `npm run docs`; do not hand-edit `documents/html`)
 - [ ] `CHANGELOG.md` updated
 - [ ] `llms.txt` updated if an assistant-facing fact changed
+
+## Gold review
+
+- Request review from `vatsalshah-ai` and `vatsalshah12`.
+- OpenSSF Gold needs a second unrelated contributor and two-person review. Do not claim Gold.

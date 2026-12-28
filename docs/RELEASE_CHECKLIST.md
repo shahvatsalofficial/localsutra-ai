@@ -21,7 +21,7 @@ It updates `package.json`, `packages/core/version.mjs`, `.claude-plugin/plugin.j
 - `npm pack --dry-run` lists only intended files.
 - README and Pages show brand assets from `brand/` / `docs/brand/` (synced from the owner brand kit).
 - Read the diff. Look at the built site in a browser if documentation changed.
-- One ClickUp epic per release: do not split a planned epic across multiple npm versions.
+- One JIRA epic per release: do not split a planned epic across multiple npm versions.
 
 ## 3. Merge
 5. Commit, push the branch, open a pull request.
@@ -55,3 +55,5 @@ Publish a new patch version and `npm deprecate` the bad one. Do not unpublish a 
 
 ## Sign-off
 A human maintainer approves each release. No tool approves a release.
+
+Track work in JIRA project `OSC` only. Comment the `OSC` issue after merge or release. Transition to Done only when acceptance is true. Do not use ClickUp.

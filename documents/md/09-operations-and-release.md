@@ -33,7 +33,7 @@ A workflow file is not proof that it ran. Check the Actions tab for the real res
 Every action is pinned to a commit SHA, and tests fail if that changes.
 
 ## Release process
-The full steps live in `docs/RELEASE_CHECKLIST.md` and are the same for Claude Code, Cursor, Antigravity and people. One ClickUp epic ships in one version. Do not split it across releases.
+The full steps live in `docs/RELEASE_CHECKLIST.md` and are the same for Claude Code, Cursor, Antigravity and people. One JIRA epic ships in one version. Do not split it across releases.
 
 | Step | Action | Who |
 |---|---|---|

@@ -13,7 +13,7 @@ Each item is small and should stay a docs-only pull request unless the line says
 5. `documents/md/04-technical-reference.md` lists probe failure codes and stops before diagnose codes that are already in `docs/error-catalogue.json` (`cuda-oom`, `cuda-malloc`, `system-memory`, `addr-in-use`, `runner-terminated`, `no-cuda-device`, `conn-refused`, `load-failed`). Propose a row or a link to `documents/md/18-error-codes.md` for each code that is still missing. Do not invent a code.
 6. If `documents/md/11-roadmap-and-faq.md` still marks 0.4.0 as "shipping" and 0.5 as "research", propose a table that matches `docs/roadmap.md`: 0.4.0 intel shipped, 0.5.0 look shipped, 0.6.0 trust in progress. Do not mark 0.6.0 or EE done.
 7. The Docs list in `llms.txt` does not link `docs/roadmap.md`, `CONTRIBUTING.md`, or `CODE_OF_CONDUCT.md`. Propose adding those three links.
-8. `documents/md/09-operations-and-release.md` already says one ClickUp epic ships in one version. Propose a link to `docs/adr/0001-one-epic-one-release.md`.
+8. `documents/md/09-operations-and-release.md` already says one JIRA epic ships in one version. Propose a link to `docs/adr/0001-one-epic-one-release.md`.
 9. Proofread `documents/md/17-troubleshooting.md`. If you find a typo, propose a one-line fix. If you find none, say so in the pull request. Do not invent a typo to have something to change.
 10. Proofread `documents/md/01-executive-summary.md` the same way: one real typo, or an explicit note that you found none.
 11. Proofread `documents/md/05-user-guide.md` the same way.
