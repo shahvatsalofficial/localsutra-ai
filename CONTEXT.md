@@ -2,6 +2,8 @@
 
 Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in [`AGENTS.md`](AGENTS.md). Keep this file short: current facts, open items and a log. Check facts before relying on them. This file is public, so no secrets or personal data.
 
+Track work in JIRA project `OSC` on `https://vatsalshahofficial.atlassian.net` only. Do not use ClickUp. Old ClickUp IDs below are history.
+
 ## State on 2026-12-18
 
 | Thing | State | How to check |
@@ -27,6 +29,7 @@ Shared memory between Claude Code, Cursor, Antigravity and people. Rules are in 
 
 Newest first. One line per work session: date, tool, what changed, what was not verified.
 
+- 2026-12-27, Cursor: Antigravity pointer now says track work in JIRA OSC only. Do not use ClickUp. No product code change. npm stays 0.8.0.
 - 2026-12-18, Cursor: 0.8.0 reusable scan, baseline, loopback bench — PR #23 merged (`c78c8c0`), tag `v0.8.0`, Release run `50136860182`, npm provenance logIndex 4452217191, GitHub attestation logIndex 4452216628. Pages run `50136699432`. ClickUp `14yh2xk2193`, `14yh2xk219h`, `14yh2xk219w` merged. Homebrew tap `d57d921`, Scoop bucket `a3ac7a6`. Signed checksums still list `v0.6.1`.
 - 2026-12-17, Cursor: 0.7.0 sticky pull request comment — PR #20 merged (`3c63517`), tag `v0.7.0`, Release run `49891387302`, npm provenance logIndex 4441491160, GitHub attestation logIndex 4441490439. Pages run `49891289750`. Comment is opt-in; forks keep the job summary. Homebrew tap `a32e0c6` and Scoop bucket `bc556d1` hash the `v0.7.0` tag archives. Signed checksums still list `v0.6.1`. winget-pkgs and Ubuntu apt were not submitted.
 - 2026-12-17, Cursor: 0.6.2 checksums and LS-E ids — PR #18 merged (`440fc72`), tag `v0.6.2`, Release run `49883579620`, npm provenance logIndex 4440897121. Five-person test out of scope. Native-speaker review, independent security review, and community GPU rows stay unclaimed. winget-pkgs and Ubuntu apt not submitted. Homebrew tap `ee9bf79`, Scoop bucket `8494653`.

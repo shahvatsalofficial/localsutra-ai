@@ -25,7 +25,7 @@ npm run docs
 | 0.5.0 | Look epic. Shipped. |
 | 0.6.0 | Trust epic (EE). In progress. Not released. |
 
-Semantic versions are `MAJOR.MINOR.PATCH`. One ClickUp epic is one minor version. A deprecated command, flag, or field stays for one minor version after the changelog notice, then it may be removed. The record is `docs/adr/0001-one-epic-one-release.md`. The table with the deprecation example is `docs/roadmap.md`.
+Semantic versions are `MAJOR.MINOR.PATCH`. One JIRA epic is one minor version. A deprecated command, flag, or field stays for one minor version after the changelog notice, then it may be removed. The record is `docs/adr/0001-one-epic-one-release.md`. The table with the deprecation example is `docs/roadmap.md`.
 
 ## Reporting
 

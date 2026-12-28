@@ -2,6 +2,10 @@
 description: LocalSutra AI shared project rules
 alwaysApply: true
 ---
+
+Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
 All rules are shared with other tools. Do not add rules here.
 
 Before any work, read `AGENTS.md`, then `CONTEXT.md`, at the repository root. Branch names start with `cursor/`. Update `CONTEXT.md` before you stop.
+
+Track work in JIRA project `OSC` on `https://vatsalshahofficial.atlassian.net` only. Do not use ClickUp. Do not paste steering into JIRA.
